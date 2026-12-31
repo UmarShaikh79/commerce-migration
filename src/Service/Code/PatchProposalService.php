@@ -282,7 +282,7 @@ class PatchProposalService
 
             $system = $this->promptBuilder->getSystemPrompt();
             $known = $this->attempt($rule, $finding, $view, $model, $system);
-            $hint = $this->memory->hint($known->getPlace(), $known->getRule(), $known->getStamp());
+            $hint = $this->memory->hint($known->getPlace(), $known->getStamp());
             if (strlen($prompt . $hint) <= self::MAX_PROMPT_CHARACTERS) {
                 $prompt .= $hint;
             }

@@ -305,7 +305,7 @@ decisions, reads typed sentences and, with `--patches`, proposes code changes. W
 ollama pull gpt-oss:20b
 ```
 
-With `--patches` the tool remembers, per project, what its checks rejected and tells the model on the next run.
+With `--patches` the tool remembers, per project, what its checks rejected, and tells the model when it asks again about a place that failed.
 After you merge changes you have read, `bin/migrate remember /path/to/old-store` lets a later run reuse them
 ([page 39](docs/areas/39-failure-memory.md)). `--no-memory` switches memory off.
 

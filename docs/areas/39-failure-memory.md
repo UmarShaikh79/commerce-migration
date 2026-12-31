@@ -32,9 +32,11 @@ read at all is not stored.
 | Found for this place, newest first | Then |
 |---|---|
 | `applied`, and the file is exactly as it was then | The change is used again without asking the model, after every check |
-| `rejected` | The request says what was rejected and why |
-| `rejected` elsewhere under this rule | The request lists at most three of those reasons |
-| Nothing, or a different `stamp` | As before |
+| `rejected`, with no answer that passed since | The request says what was rejected and why |
+| Anything else, nothing, or a different `stamp` | Asked exactly as before |
+
+So memory changes only the requests for places that got no usable answer. Reasons from other places are not passed
+on: that was tried, and on a real module it rescued two places and lost five.
 
 A later `rejected` of the same file cancels an earlier `applied`. A reused change does not count against `--limit`.
 

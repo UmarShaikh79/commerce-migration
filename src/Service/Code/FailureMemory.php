@@ -15,14 +15,13 @@ use CommerceMigration\ResourceModel\Code\AttemptFile;
 use CommerceMigration\Service\Ai\SecretRedactor;
 
 /**
- * What earlier runs learned about a project. The model learns nothing itself: what the checks rejected is told
- * to it again, and a change a person confirmed is used again. Every answer still goes through every check.
+ * What earlier runs learned about a project. The model learns nothing itself: where a place got no usable answer,
+ * what the checks rejected there is told to it again, and a change a person confirmed is used again. Every answer still goes through every check.
  * With no file it remembers nothing.
  */
 class FailureMemory
 {
     /** The model's context is small. */
-    private const MAX_LESSONS = 3;
     private const MAX_SHOWN_BYTES = 600;
     private const MAX_REASON_BYTES = 300;
 
@@ -111,42 +110,38 @@ class FailureMemory
     }
 
     /**
+     * Only a place that ended without a usable answer gets a hint. Any other is asked exactly as before, so
+     * memory cannot lose what already passes. Reasons from other places are never passed on: in a real run they
+     * led the model away from answers it had right.
+     *
      * @return string What to add to the request for these lines, or nothing.
      */
-    public function hint(string $place, string $rule, string $stamp): string
+    public function hint(string $place, string $stamp): string
     {
         $last = null;
-        $lessons = [];
         foreach ($this->attempts as $attempt) {
-            if (!$this->isRejection($attempt, $stamp)) {
+            if (!$this->isFor($attempt, $place, $stamp)) {
                 continue;
             }
 
-            if ($attempt->getPlace() === $place) {
+            if ($attempt->getOutcome() === Attempt::REJECTED) {
                 $last = $attempt;
                 continue;
             }
 
-            if ($attempt->getRule() === $rule) {
-                $lessons[$this->short($attempt->getProblem(), self::MAX_REASON_BYTES)] = true;
+            if ($attempt->getOutcome() !== Attempt::DECLINED) {
+                $last = null;
             }
         }
 
-        if ($last !== null) {
-            return self::LABEL . 'This answer for these lines was rejected before: '
-                . $this->short($last->getProblem(), self::MAX_REASON_BYTES)
-                . "\nIt was:\n" . $this->short($last->getCode(), self::MAX_SHOWN_BYTES)
-                . "\nDo not repeat it.";
-        }
-
-        if ($lessons === []) {
+        if ($last === null) {
             return '';
         }
 
-        $recent = array_slice(array_keys($lessons), -self::MAX_LESSONS);
-
-        return self::LABEL . "Answers for other places were rejected for these reasons, avoid them:\n- "
-            . implode("\n- ", $recent);
+        return self::LABEL . 'This answer for these lines was rejected before: '
+            . $this->short($last->getProblem(), self::MAX_REASON_BYTES)
+            . "\nIt was:\n" . $this->short($last->getCode(), self::MAX_SHOWN_BYTES)
+            . "\nDo not repeat it.";
     }
 
     /**
@@ -201,14 +196,14 @@ class FailureMemory
     }
 
     /**
-     * Looks back for the same line. Between a refusal and a confirmation the order matters, so the search stops
-     * at the opposite of the two: what was said before it has to be said again.
+     * Looks back for the same line. Between a refusal and an answer that passed the order matters, so the search
+     * stops at the other kind: what was said before it has to be said again.
      */
     private function isKnown(Attempt $attempt): bool
     {
         $row = $this->mapper->toRow($attempt);
-        $opposites = [Attempt::APPLIED => Attempt::REJECTED, Attempt::REJECTED => Attempt::APPLIED];
-        $opposite = $opposites[$attempt->getOutcome()] ?? '';
+        $passed = [Attempt::PROPOSED, Attempt::HELD, Attempt::APPLIED];
+        $opposites = $attempt->getOutcome() === Attempt::REJECTED ? $passed : [Attempt::REJECTED];
         foreach (array_reverse($this->attempts) as $known) {
             if (!$this->isFor($known, $attempt->getPlace(), $attempt->getStamp())) {
                 continue;
@@ -218,7 +213,7 @@ class FailureMemory
                 return true;
             }
 
-            if ($known->getOutcome() === $opposite) {
+            if (in_array($known->getOutcome(), $opposites, true)) {
                 return false;
             }
         }
@@ -251,14 +246,5 @@ class FailureMemory
         }
 
         return $attempt->getSource() === $source;
-    }
-
-    private function isRejection(Attempt $attempt, string $stamp): bool
-    {
-        if ($attempt->getOutcome() !== Attempt::REJECTED) {
-            return false;
-        }
-
-        return $attempt->getStamp() === $stamp;
     }
 }

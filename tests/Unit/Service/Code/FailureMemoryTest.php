@@ -154,6 +154,31 @@ final class FailureMemoryTest extends TestCase
         self::assertSame("{\"mine\": 1}\n", file_get_contents($this->work . '/notes.jsonl'));
     }
 
+    public function testAPlaceThatPassedIsAskedAsBefore(): void
+    {
+        $answers = [self::LINE, $this->right()];
+        $this->migrate('one', $answers);
+        $first = $this->asked;
+        foreach (['two', 'three'] as $run) {
+            $this->asked = [];
+            $this->migrate($run, $answers);
+
+            self::assertSame($first, $this->asked);
+        }
+    }
+
+    public function testReasonsFromAnotherPlaceAreNotPassedOn(): void
+    {
+        $this->write(self::LINE . "\n        \$id++;\n" . self::LINE);
+        $this->migrate('one', self::LINE);
+
+        foreach ($this->asked as $request) {
+            self::assertStringNotContainsString('other places', $request);
+        }
+
+        self::assertStringNotContainsString('rejected before', $this->asked[2]);
+    }
+
     public function testALinkAsMemoryFileIsRefused(): void
     {
         touch($this->work . '/real.jsonl');
@@ -241,16 +266,22 @@ final class FailureMemoryTest extends TestCase
         return $tester->getDisplay();
     }
 
-    private function migrate(string $run, string $code, array $options = []): int
+    /**
+     * @param string|string[] $code One answer for every request, or one for each in turn.
+     */
+    private function migrate(string $run, string|array $code, array $options = []): int
     {
+        $answers = (array) $code;
+        $given = 0;
         $model = $this->createStub(ModelClientInterface::class);
-        $model->method('complete')->willReturnCallback(function (string $used, string $system, string $user) use ($code) {
+        $model->method('complete')->willReturnCallback(function (string $used, string $system, string $user) use ($answers, &$given) {
             // The real client cannot send text that is not UTF-8.
             if (preg_match('//u', $user) !== 1) {
                 throw new ModelException('Malformed UTF-8');
             }
 
             $this->asked[] = $user;
+            $code = $answers[$given++] ?? end($answers);
 
             return (new ModelReply())->setContent(
                 json_encode(['status' => 'patch', 'reason' => 'made up', 'new_code' => $code])
