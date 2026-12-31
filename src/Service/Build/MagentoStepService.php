@@ -23,11 +23,13 @@ use CommerceMigration\Service\Apply\ProcessRunner;
 class MagentoStepService
 {
     private const TRIES = 2;
+    private const LOG = '/var/log/system.log';
 
     public function __construct(
         private readonly ProcessRunner $runner,
         private readonly ErrorParser $errors,
         private readonly CompileFixer $fixer,
+        private readonly KnownFix $known,
         private readonly MethodRange $methods,
         private readonly ProjectCommits $commits
     ) {
@@ -54,16 +56,14 @@ class MagentoStepService
         BuildResult $result,
         callable $say
     ): bool {
+        // The console folds long errors to the width of a terminal, which would cut file names apart.
+        putenv('COLUMNS=100000');
         $call = [...$php, 'bin/magento', ...$arguments, '--no-interaction'];
-        [$code, $output] = $this->runner->run($call, $project);
+        [$code, $output] = $this->attempt($project, $call);
         while ($code !== 0) {
             $error = $this->errors->execute($output, $project);
-            if (!$this->mayFix($model, $maxFixes, $result)) {
-                break;
-            }
-
             $say('Fixing: ' . ($error->getFile() ?: 'an error with no file') . ' line ' . $error->getLine());
-            $next = $this->fix($project, $call, $error, $model, $result, $say);
+            $next = $this->fix($project, $call, $error, $model, $maxFixes, $result, $say);
             if ($next === null) {
                 break;
             }
@@ -80,16 +80,30 @@ class MagentoStepService
         return false;
     }
 
-    private function mayFix(string $model, int $maxFixes, BuildResult $result): bool
+    /**
+     * Magento may hide the real error behind a later one and write it only to its log, so what the step added to
+     * the log is read along with what it printed.
+     *
+     * @return array{0: int, 1: string}
+     */
+    private function attempt(string $project, array $call): array
     {
-        if ($model === '') {
-            return false;
+        $log = $project . self::LOG;
+        clearstatcache(true, $log);
+        $before = is_file($log) ? (int) filesize($log) : 0;
+        [$code, $output] = $this->runner->run($call, $project);
+        if ($code === 0 || !is_file($log)) {
+            return [$code, $output];
         }
 
-        return count($result->getFixed()) < $maxFixes;
+        $added = (string) file_get_contents($log, false, null, $before);
+
+        return [$code, $output . "\n" . $added];
     }
 
     /**
+     * A rule where one fits, the model otherwise.
+     *
      * @return array{0: int, 1: string}|null The step's new result, or null when the error stays.
      */
     private function fix(
@@ -97,39 +111,86 @@ class MagentoStepService
         array $call,
         CompileError $error,
         string $model,
+        int $maxFixes,
         BuildResult $result,
         callable $say
     ): ?array {
-        $rejected = '';
-        for ($try = 1; $try <= self::TRIES; $try++) {
-            try {
-                [$content, $reason] = $this->fixer->execute($project, $error, $model, $rejected);
-            } catch (ModelException | BoundaryException | PatchException $exception) {
-                $rejected = $exception->getMessage();
-                continue;
-            }
-
-            $path = $project . '/' . $error->getFile();
-            $before = (string) file_get_contents($path);
-            file_put_contents($path, $content);
-            $next = $this->runner->run($call, $project);
-            if ($this->isProved($project, $error, $content, $next)) {
-                $result->setFixed([...$result->getFixed(), $error->getFile() . ': ' . $reason]);
-                $this->commits->save($project, [$error->getFile()], 'Fix by the model: ' . $error->getFile());
-                $say('Fixed.');
-
+        $known = $this->known->execute($project, $error);
+        if ($known !== null) {
+            $next = $this->keepIfProved($project, $call, $error, $known, $result, $say);
+            if ($next !== null) {
                 return $next;
             }
+        }
 
-            file_put_contents($path, $before);
-            $left = $this->errors->execute($next[1], $project)->getMessage();
-            $rejected = 'After your change the step still stopped there: ' . substr($left, 0, 300);
+        $rejected = $this->whyNotTheModel($model, $maxFixes, $result);
+        if ($rejected === '') {
+            for ($try = 1; $try <= self::TRIES; $try++) {
+                try {
+                    $answer = $this->fixer->execute($project, $error, $model, $rejected);
+                } catch (ModelException | BoundaryException | PatchException $exception) {
+                    $rejected = $exception->getMessage();
+                    continue;
+                }
+
+                $next = $this->keepIfProved($project, $call, $error, $answer, $result, $say);
+                if ($next !== null) {
+                    $result->setByModel([...$result->getByModel(), $error->getFile()]);
+
+                    return $next;
+                }
+
+                $rejected = 'The step still stopped there after your change.';
+            }
         }
 
         $result->setUnfixed(trim($error->getFile() . ' line ' . $error->getLine() . ': ' . $rejected));
         $say('Not fixed: ' . $rejected);
 
         return null;
+    }
+
+    private function whyNotTheModel(string $model, int $maxFixes, BuildResult $result): string
+    {
+        if ($model === '') {
+            return 'No rule fits this error, and the model is switched off.';
+        }
+
+        if (count($result->getByModel()) >= $maxFixes) {
+            return 'The model has made as many fixes as --max-fixes allows.';
+        }
+
+        return '';
+    }
+
+    /**
+     * @param array{0: string, 1: string} $answer New file content and what was done.
+     * @return array{0: int, 1: string}|null The step's new result, or null after putting the file back.
+     */
+    private function keepIfProved(
+        string $project,
+        array $call,
+        CompileError $error,
+        array $answer,
+        BuildResult $result,
+        callable $say
+    ): ?array {
+        [$content, $reason] = $answer;
+        $path = $project . '/' . $error->getFile();
+        $before = (string) file_get_contents($path);
+        file_put_contents($path, $content);
+        $next = $this->attempt($project, $call);
+        if (!$this->isProved($project, $error, $content, $next)) {
+            file_put_contents($path, $before);
+
+            return null;
+        }
+
+        $result->setFixed([...$result->getFixed(), $error->getFile() . ': ' . $reason]);
+        $this->commits->save($project, [$error->getFile()], 'Fix: ' . $error->getFile());
+        $say('Fixed.');
+
+        return $next;
     }
 
     /**
@@ -142,9 +203,10 @@ class MagentoStepService
             return true;
         }
 
+        // The same words in another file are another error: one mistake is often made in several places.
         $now = $this->errors->execute($next[1], $project);
-        if ($now->getMessage() === $error->getMessage()) {
-            return false;
+        if ($now->getFile() === '') {
+            return $now->getMessage() !== $error->getMessage();
         }
 
         if ($now->getFile() !== $error->getFile()) {

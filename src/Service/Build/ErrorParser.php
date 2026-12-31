@@ -16,7 +16,9 @@ use CommerceMigration\Data\Build\CompileError;
  */
 class ErrorParser
 {
-    private const FATAL = '#(?:Fatal error|Parse error):\s+(.+?) in (/\S+\.php) on line (\d+)#';
+    /** Magento stops on deprecations and warnings too, and prints them without "error". */
+    private const FATAL = '#(?:Fatal error|Parse error|Deprecated Functionality|Warning|Notice):\s+'
+        . '(.+?) in (/\S+\.php) on line (\d+)#';
 
     /**
      * @param string $output
@@ -32,6 +34,7 @@ class ErrorParser
 
         $root = realpath($project) . '/';
         $file = (string) realpath($match[2]);
+        // The log puts its own date and level before the words of the error.
         $error->setMessage(trim($match[1]))->setLine((int) $match[3]);
         if (!str_starts_with($file, $root)) {
             return $error;

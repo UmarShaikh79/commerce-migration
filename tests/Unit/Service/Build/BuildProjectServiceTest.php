@@ -164,9 +164,67 @@ PHP);
 
         self::assertSame(0, $this->build(false), $this->tester->getDisplay());
         self::assertStringContainsString('return 0;', $this->fileInNew('Command.php'));
-        self::assertStringContainsString('Fixed by the model', $this->report());
+        self::assertStringContainsString('Fixed: read each commit', $this->report());
         $log = (string) shell_exec('git -C ' . escapeshellarg($this->new) . ' log --format=%s');
-        self::assertStringContainsString('Fix by the model: app/code/Acme/Shop/Command.php', $log);
+        self::assertStringContainsString('Fix: app/code/Acme/Shop/Command.php', $log);
+    }
+
+    public function testTheSameMistakeInTwoFilesIsFixedOneAfterTheOther(): void
+    {
+        $this->brokenModule();
+        $code = (string) file_get_contents($this->old . '/' . self::MODULE . '/Command.php');
+        $this->write($this->old . '/' . self::MODULE . '/Second.php', str_replace('Command', 'Second', $code));
+        $this->write($this->new . '/bin/magento', <<<'PHP'
+<?php
+foreach (['Command', 'Second'] as $name) {
+    $file = getcwd() . '/app/code/Acme/Shop/' . $name . '.php';
+    if ($argv[1] === 'setup:di:compile' && !str_contains(file_get_contents($file), 'run(): int')) {
+        echo 'PHP Fatal error:  run() must be compatible in ' . $file . ' on line 4';
+        exit(1);
+    }
+}
+PHP);
+        $this->answer("    public function run(): int\n    {\n        return 0;\n    }");
+
+        self::assertSame(0, $this->build(false), $this->tester->getDisplay());
+        self::assertStringContainsString('return 0;', $this->fileInNew('Second.php'));
+    }
+
+    public function testADynamicPropertyIsDeclaredWithoutAskingTheModel(): void
+    {
+        $this->brokenModule();
+        $this->write($this->new . '/bin/magento', <<<'PHP'
+<?php
+$file = getcwd() . '/app/code/Acme/Shop/Command.php';
+if ($argv[1] === 'setup:di:compile' && !str_contains(file_get_contents($file), 'public $factory;')) {
+    echo 'Deprecated Functionality: Creation of dynamic property Acme\Shop\Command::$factory is deprecated in '
+        . $file . ' on line 5';
+    exit(1);
+}
+PHP);
+        $this->answer('never asked');
+
+        self::assertSame(0, $this->build(false), $this->tester->getDisplay());
+        self::assertStringContainsString("{\n    /** @var mixed */\n    public \$factory;", $this->fileInNew('Command.php'));
+    }
+
+    public function testAnErrorThatIsOnlyInTheLogIsFound(): void
+    {
+        $this->brokenModule();
+        $this->write($this->new . '/var/log/system.log', "older line\n");
+        $this->write($this->new . '/bin/magento', <<<'PHP'
+<?php
+$file = getcwd() . '/app/code/Acme/Shop/Command.php';
+if ($argv[1] === 'setup:di:compile' && !str_contains(file_get_contents($file), 'run(): int')) {
+    file_put_contents('var/log/system.log', 'main.CRITICAL: Deprecated Functionality: old form in ' . $file
+        . " on line 4\n", FILE_APPEND);
+    echo 'Class "Acme\Shop\Command\Interceptor" does not exist';
+    exit(1);
+}
+PHP);
+        $this->answer("    public function run(): int\n    {\n        return 0;\n    }");
+
+        self::assertSame(0, $this->build(false), $this->tester->getDisplay());
     }
 
     public function testAFixThatLeavesTheErrorIsUndone(): void

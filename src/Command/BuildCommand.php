@@ -39,8 +39,8 @@ class BuildCommand extends Command
         $this->addOption('output', 'o', InputOption::VALUE_REQUIRED, 'Folder for the report.');
         $this->addOption('no-compile', null, InputOption::VALUE_NONE, 'Stop before setup:di:compile.');
         $this->addOption('model', null, InputOption::VALUE_REQUIRED, 'Local model that fixes errors.', 'gpt-oss:20b');
-        $this->addOption('no-model', null, InputOption::VALUE_NONE, 'List errors and change nothing to fix them.');
-        $this->addOption('max-fixes', null, InputOption::VALUE_REQUIRED, 'Errors the model may fix in one run.', '25');
+        $this->addOption('no-model', null, InputOption::VALUE_NONE, 'Fix only what a built-in rule can.');
+        $this->addOption('max-fixes', null, InputOption::VALUE_REQUIRED, 'Errors the model may fix in one run; rules are not counted.', '25');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

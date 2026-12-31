@@ -31,7 +31,7 @@ class BuildReportWriter
         }
 
         $lines = ['# Build report', '', $this->verdict($result)];
-        $this->section($lines, 'Fixed by the model: read each commit before use', $result->getFixed());
+        $this->section($lines, 'Fixed: read each commit before use', $result->getFixed());
         $this->section($lines, 'Waiting for you', array_values(array_filter([$result->getUnfixed()])));
         $this->section($lines, 'Class names changed to ours: check the behaviour', $result->getRenamed());
         $this->section($lines, 'Themes copied', $result->getThemes());

@@ -155,6 +155,8 @@ Each slice is tried on a real project before the next starts.
 - 2026-12-31: slices C and D built in a first form. A fix changes one method of the store's own code and is kept if the step gets past the error. Names are changed only where our module has a class at the same place. Themes are copied after compile passes. Not built: other actions than changing a method, extension overrides (E), the database step and page check inside `build` (B). To be reviewed.
 - 2026-12-31: tightened: a fix keeps the method's name, visibility, parameters and every call, adds no exit, @ or catch, and returns what it declares (`MethodIntactValidator`). Evals in `evals/fixes`.
 - 2026-12-31: first try of the model on a real project got no answer within ten minutes on a 16 GB machine that was also running other heavy programs. The fix loop is not proven with the model. To be reviewed.
+- 2026-12-31: run on a real project with scripted answers in place of the model, which found three faults in the loop (error forms, the same error in two files, folded console output); fixed. An undeclared property is now declared by rule. To be reviewed.
+- 2026-12-31: a console command that returns no exit code is fixed by rule. Rules run without the model, also with `--no-model`, and do not count against `--max-fixes`. To be reviewed.
 - 2026-12-31: first draft.
 - 2026-12-31: the owner set the order of work and asked for needed Commerce features to be brought in on the way.
 - 2026-12-31: the owner asked for gpt-oss to drive the run: sections 4 and 5, decision 3.

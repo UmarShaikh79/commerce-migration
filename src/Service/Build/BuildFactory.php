@@ -94,6 +94,8 @@ class BuildFactory
             ]
         );
 
-        return new MagentoStepService($runner, new ErrorParser(), $fixer, new MethodRange(), new ProjectCommits($runner));
+        $commits = new ProjectCommits($runner);
+
+        return new MagentoStepService($runner, new ErrorParser(), $fixer, new KnownFix(new MethodRange()), new MethodRange(), $commits);
     }
 }

@@ -28,6 +28,7 @@ final class BuildResult extends AbstractData
     private const OUTPUT = 'output';
     private const RENAMED = 'renamed';
     private const FIXED = 'fixed';
+    private const BY_MODEL = 'by_model';
     private const UNFIXED = 'unfixed';
     private const THEMES = 'themes';
     private const THEME_BLOCKERS = 'theme_blockers';
@@ -333,6 +334,25 @@ final class BuildResult extends AbstractData
     public function setDeployed(bool $deployed): self
     {
         $this->set(self::DEPLOYED, $deployed);
+
+        return $this;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getByModel(): array
+    {
+        return $this->get(self::BY_MODEL) ?? [];
+    }
+
+    /**
+     * @param string[] $byModel Files the model fixed, which --max-fixes counts.
+     * @return self
+     */
+    public function setByModel(array $byModel): self
+    {
+        $this->set(self::BY_MODEL, $byModel);
 
         return $this;
     }
