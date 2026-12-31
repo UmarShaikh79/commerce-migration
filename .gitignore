@@ -6,3 +6,4 @@
 !tests/fixtures/**/*.sql
 /.idea/
 /config/database.yaml
+/evals/results/

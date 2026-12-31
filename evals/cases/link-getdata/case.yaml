@@ -1,0 +1,15 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        return $category->getData($this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\CategoryInterface::class));"
+    },
+    "bad": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        return $category->getData($this->getMigrationLinkField(\\Magento\\Cms\\Api\\Data\\PageInterface::class));"
+    }
+  }
+}

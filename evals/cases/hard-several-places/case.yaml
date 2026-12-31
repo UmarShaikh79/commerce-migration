@@ -1,0 +1,49 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "places": [
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->where('e.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ' IN (?)', $ids);",
+          "for": "->where("
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->group('e.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class));",
+          "for": "->group("
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->columns(['total' => 'COUNT(DISTINCT p.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ')']);",
+          "for": "->columns("
+        }
+      ]
+    },
+    "bad": {
+      "places": [
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->where('e.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ' IN (?)', $ids);",
+          "for": "->where("
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->group('e.' . $this->getMigrationLinkField(\\Magento\\Cms\\Api\\Data\\PageInterface::class));",
+          "for": "->group("
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->columns(['total' => 'COUNT(DISTINCT p.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ')']);",
+          "for": "->columns("
+        }
+      ]
+    }
+  }
+}

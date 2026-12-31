@@ -1,0 +1,15 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $this->setup->getConnection()->update('catalog_category_entity', ['position' => 0], [$this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\CategoryInterface::class) . ' = ?' => 5]);"
+    },
+    "bad": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $this->setup->getConnection()->update('catalog_category_entity', ['position' => 0], [$this->getMigrationLinkField(\\Magento\\Cms\\Api\\Data\\PageInterface::class) . ' = ?' => 5]);"
+    }
+  }
+}

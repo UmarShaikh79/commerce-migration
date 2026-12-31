@@ -1,0 +1,15 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $select->where('main.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\CategoryInterface::class) . ' = ?', $id);"
+    },
+    "bad": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $select->where('main.' . $this->getMigrationLinkField(\\Magento\\Cms\\Api\\Data\\PageInterface::class) . ' = ?', $id);"
+    }
+  }
+}

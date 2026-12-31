@@ -1,0 +1,6 @@
+{
+  "require": {
+    "magento/product-enterprise-edition": "2.4.0",
+    "magento/extension-b2b": "*"
+  }
+}

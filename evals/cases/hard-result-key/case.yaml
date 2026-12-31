@@ -1,0 +1,37 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "places": [
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->from('catalog_product_entity', [$this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class), 'sku']);",
+          "for": "->from("
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "            $result[$row['sku']] = $row[$this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class)];",
+          "for": "$row["
+        }
+      ]
+    },
+    "bad": {
+      "places": [
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->from('catalog_product_entity', [$this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class), 'sku']);",
+          "for": "->from("
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "            $result[$row['sku']] = $row[$this->getMigrationLinkField(\\Magento\\Cms\\Api\\Data\\PageInterface::class)];",
+          "for": "$row["
+        }
+      ]
+    }
+  }
+}

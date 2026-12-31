@@ -1,0 +1,15 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $select->join(['v' => 'catalog_product_entity_varchar'], 'v.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ' = e.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class), ['value']);"
+    },
+    "bad": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $select->join(['v' => 'catalog_product_entity_varchar'], 'v.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ' = e.entity_id', ['value']);"
+    }
+  }
+}

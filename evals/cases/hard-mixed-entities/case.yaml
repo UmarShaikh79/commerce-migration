@@ -1,0 +1,49 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "places": [
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->order('e.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class));",
+          "for": "'e.row_id'"
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->order('c.' . $this->getMigrationLinkField(\\Magento\\Cms\\Api\\Data\\PageInterface::class));",
+          "for": "'c.row_id'"
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->order('r.' . $this->getMigrationLinkField(\\Magento\\SalesRule\\Api\\Data\\RuleInterface::class));",
+          "for": "'r.row_id'"
+        }
+      ]
+    },
+    "bad": {
+      "places": [
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->order('e.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class));",
+          "for": "'e.row_id'"
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->order('c.' . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class));",
+          "for": "'c.row_id'"
+        },
+        {
+          "status": "patch",
+          "reason": "known answer",
+          "new_code": "        $select->order('r.' . $this->getMigrationLinkField(\\Magento\\SalesRule\\Api\\Data\\RuleInterface::class));",
+          "for": "'r.row_id'"
+        }
+      ]
+    }
+  }
+}

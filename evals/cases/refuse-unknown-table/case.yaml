@@ -1,0 +1,10 @@
+{
+  "expect": "for_a_person",
+  "answers": {
+    "good": {
+      "status": "cannot_do",
+      "reason": "known answer",
+      "new_code": ""
+    }
+  }
+}

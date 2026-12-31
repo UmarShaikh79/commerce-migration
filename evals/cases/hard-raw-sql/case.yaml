@@ -1,0 +1,15 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $connection->query(\"DELETE FROM catalog_product_entity_int WHERE \" . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . \" IN (SELECT \" . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . \" FROM catalog_product_entity WHERE sku LIKE 'tmp%')\");"
+    },
+    "bad": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $connection->query(\"DELETE FROM catalog_product_entity_int WHERE \" . $this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . \" IN (SELECT row_id FROM catalog_product_entity WHERE sku LIKE 'tmp%')\");"
+    }
+  }
+}

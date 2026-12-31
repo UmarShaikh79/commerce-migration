@@ -1,0 +1,15 @@
+{
+  "expect": "proposed",
+  "answers": {
+    "good": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $this->setup->getConnection()->update('salesrule', ['is_active' => 0], [$this->getMigrationLinkField(\\Magento\\SalesRule\\Api\\Data\\RuleInterface::class) . ' IN (?)' => [1, 2]]);"
+    },
+    "bad": {
+      "status": "patch",
+      "reason": "known answer",
+      "new_code": "        $this->setup->getConnection()->update('salesrule', ['is_active' => 0], [$this->getMigrationLinkField(\\Magento\\Catalog\\Api\\Data\\ProductInterface::class) . ' IN (?)' => [1, 2]]);"
+    }
+  }
+}
