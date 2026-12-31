@@ -24,6 +24,29 @@ Leaving Adobe Commerce is not a change of licence. The database keys its content
 features disappear with their data still in the tables, and custom code that relies on either stops working. Done by
 hand it is months of work, and mistakes show up after go-live.
 
+## Use case: from start to end
+
+**You have** an Adobe Commerce store with its own modules, themes and bought extensions, and you want it on Magento
+Open Source without losing data or rewriting everything by hand.
+
+| # | The tool does | You do |
+|---|---|---|
+| 1 | Reads the old store and lists what needs a decision (`assess`) | Read the list |
+| 2 | Proposes the new `composer.json` (`code`) | Install a fresh Open Source project with those packages |
+| 3 | Copies the database and checks the copy is identical (`copy`) | Give it a login that can only read |
+| 4 | Converts the copy to the Open Source layout (`convert`) | Approve the removals |
+| 5 | Copies `app/code`, adds our replacements for Commerce features and renames classes to ours (`build`) | Nothing |
+| 6 | Compiles. Fixes what it can, by rule or with the local model, and proves each fix by running the step again (`build`) | Read each commit |
+| 7 | Switches off the module it cannot fix, notes why, and goes on (`build`) | Decide what to do with each one |
+| 8 | Copies themes and translations and deploys static content (`build`) | Check the pages |
+| 9 | Upgrades a duplicate of the converted database with the new project, cut off from email and payments (`upgrade`) | Answer what it cannot decide |
+| 10 | Checks features, data, pages and security patches (`components`, `verify-store`, `security`) | Try your business flows |
+| 11 | Rehearses the whole run and shows the go-live checklist (`replay`, `ready`) | Go live |
+
+Steps 5 to 8 are early. They have been run on one real project, with scripted answers in place of the model: compile
+and static content deploy passed only with many modules switched off, so that store did not yet work. `upgrade`
+has not been run on a project made by `build`.
+
 ## What is built
 
 - **A guided run.** One window: read the old project, copy the database, convert it to the Open Source layout,
@@ -31,6 +54,8 @@ hand it is months of work, and mistakes show up after go-live.
 - **23 Commerce features rebuilt** as Open Source modules, B2B included, on the same table names and rows.
 - **Safety.** The source is only read. Test copies are cut off from email, payments and outside systems (the
   network block needs macOS).
+- **Code and themes** (early). Copies the old store's own code and themes, fixes what it can and lists what it
+  switched off.
 - **Security.** Checks that published patches are in the new store, and applies them.
 - **A local model**, run on your own machine, that drafts changes to custom code. Code checks limit it, and
   nothing it writes is applied without a person.
@@ -53,7 +78,7 @@ hand it is months of work, and mistakes show up after go-live.
 - Company accounts have not been compared with Commerce. Online payment after a purchase order, and return carrier
   labels, need outside accounts and are not done.
 - Mage-OS has not been tried. Table prefixes are refused.
-- Your own theme and custom features are not rewritten for you.
+- `build` does not override third-party code, and not every custom module or theme change can be carried over by it.
 
 The status of each feature, and what it still lacks, is in [docs/components.yaml](docs/components.yaml).
 
@@ -458,6 +483,10 @@ if the step gets past the error. Then it copies `app/design` and `app/i18n` and 
 a commit in the new project, so read them. Errors with one right answer, such as a command that returns no exit code, are fixed by rule without the model;
 `--no-model` fixes only those.
 
+**What cannot be fixed does not stop the run:** its module is switched off in the new project and listed in the
+report as a blocker. Third-party files are never edited. `--stop-on-error` stops there instead. A later run leaves the same modules off;
+delete `app/etc/build-switched-off.json` in the new project to try them again.
+
 Install your Composer packages in the new project first. It does not override third-party code, run the database
 upgrade or open pages yet. Building runs the old store's code.
 **The model's fixes have only been tried with scripted answers**, not yet with the model on a real project.
@@ -603,7 +632,8 @@ keep them private.
 - Databases whose table names have a **prefix** are refused. Nothing is changed.
 - Moving only new orders and customers at go-live (to shorten downtime) is not built. The whole run happens
   during maintenance.
-- Your own theme and custom features are not rewritten for you.
+- `build` cannot yet replace every Commerce class that custom code uses. Modules that need a missing one are
+  switched off.
 - In the window, the copy, convert and upgrade steps have not yet been started on a real store. Those commands
   themselves have passed.
 - The model does not draft every company status, and its explanation can be wrong.

@@ -32,6 +32,7 @@ class BuildProjectService
         private readonly ProjectCommits $commits,
         private readonly ClassRenamer $renamer,
         private readonly MagentoStepService $steps,
+        private readonly ModuleSwitch $switch,
         private readonly NetworkBlock $block,
         private readonly Replacements $replacements,
         private readonly string $modulesDir,
@@ -47,6 +48,7 @@ class BuildProjectService
      * @param string $model The local model that fixes errors, or nothing.
      * @param int $maxFixes
      * @param callable $say
+     * @param bool $goOn Whether to switch off what cannot be fixed and carry on.
      * @return BuildResult
      * @throws BuildException
      */
@@ -57,7 +59,8 @@ class BuildProjectService
         bool $compile,
         string $model,
         int $maxFixes,
-        callable $say
+        callable $say,
+        bool $goOn = true
     ): BuildResult {
         $this->check->execute($old, $new, $report);
         $this->assertNoCommerceModules($new);
@@ -77,9 +80,10 @@ class BuildProjectService
             $model,
             $maxFixes,
             $result,
-            $say
+            $say,
+            $goOn
         );
-        if (!$this->enable($new, $old, [...$modules, ...$result->getAdded()], $result, $step)) {
+        if (!$this->enable($new, $old, [...$modules, ...$result->getAdded()], $result, $step, $goOn)) {
             return $result;
         }
 
@@ -263,8 +267,14 @@ class BuildProjectService
     /**
      * Switches on what the old project did not switch off.
      */
-    private function enable(string $new, string $old, array $modules, BuildResult $result, callable $step): bool
-    {
+    private function enable(
+        string $new,
+        string $old,
+        array $modules,
+        BuildResult $result,
+        callable $step,
+        bool $goOn
+    ): bool {
         $off = array_flip($this->names->disabled($old));
         $enabled = [];
         $disabled = [];
@@ -284,6 +294,10 @@ class BuildProjectService
 
         $result->setDisabled($disabled);
         array_push($enabled, ...$this->packagesToEnable($new, $old));
+        if ($goOn) {
+            $enabled = $this->leaveOut($new, $enabled, $result);
+        }
+
         if ($enabled === []) {
             return true;
         }
@@ -294,6 +308,23 @@ class BuildProjectService
         }
 
         return $passed;
+    }
+
+    /**
+     * Leaves off what an earlier run switched off. Deleting the file they are kept in tries them again.
+     *
+     * @return string[]
+     */
+    private function leaveOut(string $new, array $enabled, BuildResult $result): array
+    {
+        $remembered = $this->switch->remembered($new);
+        foreach (array_keys($remembered) as $module) {
+            $this->switch->switchOff($new, $module);
+        }
+
+        $result->setSwitchedOff($remembered);
+
+        return array_values(array_diff($enabled, array_keys($remembered)));
     }
 
     /**

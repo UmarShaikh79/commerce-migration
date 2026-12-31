@@ -34,4 +34,26 @@ class ErrorParserTest extends TestCase
     {
         return [['PHP Fatal error'], ['Parse error'], ['Deprecated Functionality'], ['Warning']];
     }
+
+    public function testAClassThatDoesNotLoadWhileCompileReadsItIsRead(): void
+    {
+        $project = dirname(__DIR__, 4);
+        $output = "There is an error in $project/src/Service/Build/ErrorParser.php at line: 12\n"
+            . 'Class "Gone" not found#0 somewhere';
+
+        $error = (new ErrorParser())->execute($output, $project);
+
+        self::assertSame('src/Service/Build/ErrorParser.php', $error->getFile());
+        self::assertSame(12, $error->getLine());
+        self::assertSame('Class "Gone" not found', $error->getMessage());
+    }
+
+    public function testTheClassThatCouldNotBeGeneratedIsNamed(): void
+    {
+        $output = 'Class Acme\Shop\Add\Interceptor generation error: the directory is read-only' . str_repeat("\nmore", 200);
+
+        $error = (new ErrorParser())->execute($output, __DIR__);
+
+        self::assertSame('Class Acme\Shop\Add\Interceptor generation error', $error->getMessage());
+    }
 }

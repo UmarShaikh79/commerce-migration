@@ -28,6 +28,7 @@ final class BuildResult extends AbstractData
     private const OUTPUT = 'output';
     private const RENAMED = 'renamed';
     private const FIXED = 'fixed';
+    private const SWITCHED_OFF = 'switched_off';
     private const BY_MODEL = 'by_model';
     private const UNFIXED = 'unfixed';
     private const THEMES = 'themes';
@@ -353,6 +354,25 @@ final class BuildResult extends AbstractData
     public function setByModel(array $byModel): self
     {
         $this->set(self::BY_MODEL, $byModel);
+
+        return $this;
+    }
+
+    /**
+     * @return array<string, string> Module name to why it could not stay on.
+     */
+    public function getSwitchedOff(): array
+    {
+        return $this->get(self::SWITCHED_OFF) ?? [];
+    }
+
+    /**
+     * @param array<string, string> $switchedOff
+     * @return self
+     */
+    public function setSwitchedOff(array $switchedOff): self
+    {
+        $this->set(self::SWITCHED_OFF, $switchedOff);
 
         return $this;
     }

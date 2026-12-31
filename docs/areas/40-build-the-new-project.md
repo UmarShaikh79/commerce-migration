@@ -41,7 +41,10 @@ only when this one passes.
 | 6. Database | `upgrade` on the converted test copy | Yes | It passes |
 | 7. Pages | Home, category, product, cart, checkout, account, admin | Yes | Each opens with no error |
 
-A step that does not pass stops the run. Running the command again continues from that step.
+An error that cannot be fixed switches its module off in the new project, records it as a go-live blocker and the
+run goes on; `--stop-on-error` stops there. Magento's own modules are never switched off. Running the command again
+leaves the same modules off, which are kept in
+`app/etc/build-switched-off.json` of the new project; deleting that file tries them again.
 
 ### Bringing what a module or theme needs
 
@@ -121,7 +124,8 @@ decide that.
 
 ## 8. Rules
 
-1. No module is switched off and no package is dropped without your approval.
+1. No package is dropped without your approval. A module is switched off only in the new project, when its error
+   cannot be fixed, and is listed as a blocker.
 2. The model never edits `composer.json`, `config.php`, a vendor file or a database.
 3. Credentials in `auth.json` are used by Composer only.
 4. `composer install` is the only step that goes to the network. Magento commands run with other machines blocked,
@@ -157,6 +161,7 @@ Each slice is tried on a real project before the next starts.
 - 2026-12-31: first try of the model on a real project got no answer within ten minutes on a 16 GB machine that was also running other heavy programs. The fix loop is not proven with the model. To be reviewed.
 - 2026-12-31: run on a real project with scripted answers in place of the model, which found three faults in the loop (error forms, the same error in two files, folded console output); fixed. An undeclared property is now declared by rule. To be reviewed.
 - 2026-12-31: a console command that returns no exit code is fixed by rule. Rules run without the model, also with `--no-model`, and do not count against `--max-fixes`. To be reviewed.
+- 2026-12-31: the owner asked that the run not stop at what it cannot fix: the module is switched off and listed. Third-party files are never edited or given to the model. To be reviewed.
 - 2026-12-31: first draft.
 - 2026-12-31: the owner set the order of work and asked for needed Commerce features to be brought in on the way.
 - 2026-12-31: the owner asked for gpt-oss to drive the run: sections 4 and 5, decision 3.

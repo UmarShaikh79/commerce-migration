@@ -57,6 +57,7 @@ class BuildFactory
             $commits,
             new ClassRenamer($files, $replacements, $toolDir . '/magento'),
             $this->createSteps($toolDir, $model),
+            new ModuleSwitch(new ModuleNames()),
             new NetworkBlock(new EnvironmentAddresses()),
             $replacements,
             $toolDir . '/magento',
@@ -96,6 +97,14 @@ class BuildFactory
 
         $commits = new ProjectCommits($runner);
 
-        return new MagentoStepService($runner, new ErrorParser(), $fixer, new KnownFix(new MethodRange()), new MethodRange(), $commits);
+        return new MagentoStepService(
+            $runner,
+            new ErrorParser(),
+            $fixer,
+            new KnownFix(new MethodRange()),
+            new ModuleSwitch(new ModuleNames()),
+            new MethodRange(),
+            $commits
+        );
     }
 }

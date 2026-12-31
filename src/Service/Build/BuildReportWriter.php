@@ -31,6 +31,12 @@ class BuildReportWriter
         }
 
         $lines = ['# Build report', '', $this->verdict($result)];
+        $off = $result->getSwitchedOff();
+        $this->section($lines, 'Switched off to get further: each one blocks go-live', array_map(
+            static fn (string $module, string $why): string => $module . ': ' . $why,
+            array_keys($off),
+            $off
+        ));
         $this->section($lines, 'Fixed: read each commit before use', $result->getFixed());
         $this->section($lines, 'Waiting for you', array_values(array_filter([$result->getUnfixed()])));
         $this->section($lines, 'Class names changed to ours: check the behaviour', $result->getRenamed());
@@ -63,11 +69,13 @@ class BuildReportWriter
             return 'Stopped at: ' . $result->getStoppedAt() . '.';
         }
 
+        $off = count($result->getSwitchedOff());
+        $with = $off === 0 ? '.' : ' with ' . $off . ' modules switched off. The store is not complete without them.';
         if ($result->getDeployed()) {
-            return 'Compile and static content deploy passed.';
+            return 'Compile and static content deploy passed' . $with;
         }
 
-        return $result->getCompiled() ? 'Compile passed.' : 'Compile was not run.';
+        return ($result->getCompiled() ? 'Compile passed' : 'Compile was not run') . $with;
     }
 
     private function section(array &$lines, string $title, array $items): void

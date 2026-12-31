@@ -227,13 +227,61 @@ PHP);
         self::assertSame(0, $this->build(false), $this->tester->getDisplay());
     }
 
+    public function testThirdPartyCodeIsSwitchedOffAndTheRunGoesOn(): void
+    {
+        $this->write($this->new . '/app/etc/config.php', "<?php return ['modules' => ['Vendor_Bought' => 1]];");
+        $this->write($this->new . '/vendor/vendor/bought/Broken.php', '<?php');
+        $this->write($this->new . '/bin/magento', <<<'PHP'
+<?php
+$config = require getcwd() . '/app/etc/config.php';
+if ($argv[1] === 'setup:di:compile' && ($config['modules']['Vendor_Bought'] ?? 1)) {
+    echo 'PHP Fatal error:  old form in ' . getcwd() . '/vendor/vendor/bought/Broken.php on line 1';
+    exit(1);
+}
+PHP);
+        $this->answer('never asked');
+
+        self::assertSame(1, $this->build(false), $this->tester->getDisplay());
+        self::assertStringContainsString('Compile passed with 1 modules switched off', $this->report());
+        self::assertStringContainsString('Vendor_Bought: vendor/vendor/bought/Broken.php', $this->report());
+        self::assertStringContainsString('Vendor_Bought', $this->fileInProject('app/etc/build-switched-off.json'));
+        self::assertSame('<?php', file_get_contents($this->new . '/vendor/vendor/bought/Broken.php'));
+    }
+
+    public function testALaterRunRemembersWhatWasSwitchedOff(): void
+    {
+        $this->write($this->new . '/app/etc/config.php', "<?php return ['modules' => []];");
+        $this->write($this->new . '/app/etc/build-switched-off.json', '{"Acme_Shop": "did not compile"}');
+        $this->magento(0);
+
+        self::assertSame(1, $this->build(), $this->tester->getDisplay());
+        self::assertStringContainsString('Acme_Shop: did not compile', $this->report());
+        self::assertSame(['Acme_Shop' => 0], (require $this->new . '/app/etc/config.php')['modules']);
+    }
+
+    private function fileInProject(string $file): string
+    {
+        return (string) file_get_contents($this->new . '/' . $file);
+    }
+
+    public function testMagentoItselfIsNeverSwitchedOff(): void
+    {
+        $file = '/vendor/magento/module-store/Broken.php';
+        $this->write($this->new . $file, '<?php');
+        $this->write($this->new . '/bin/magento', "<?php\nif (\$argv[1] === 'setup:di:compile') {\n"
+            . "    echo 'PHP Fatal error:  bad in ' . getcwd() . '$file on line 1';\n    exit(1);\n}\n");
+
+        self::assertSame(1, $this->build());
+        self::assertStringContainsString('Stopped at: Compile.', $this->report());
+    }
+
     public function testAFixThatLeavesTheErrorIsUndone(): void
     {
         $this->brokenModule();
         $this->answer("    public function run()\n    {\n        // still broken\n    }");
         $before = file_get_contents($this->old . '/' . self::MODULE . '/Command.php');
 
-        self::assertSame(1, $this->build(false));
+        self::assertSame(1, $this->build(false, true));
         self::assertSame($before, $this->fileInNew('Command.php'));
         self::assertStringContainsString('Waiting for you', $this->report());
     }
@@ -243,7 +291,7 @@ PHP);
         $this->brokenModule();
         $this->answer("    public function run(): int\n    {\n        return exec('x');\n    }");
 
-        self::assertSame(1, $this->build(false));
+        self::assertSame(1, $this->build(false, true));
         self::assertStringNotContainsString('exec', $this->fileInNew('Command.php'));
         self::assertStringContainsString('Rejected by the checks', $this->report());
     }
@@ -287,13 +335,14 @@ PHP);
         return (string) file_get_contents($this->new . '/' . self::MODULE . '/' . $name);
     }
 
-    private function build(bool $withoutModel = true): int
+    private function build(bool $withoutModel = true, bool $stopOnError = false): int
     {
         return $this->tester->execute([
             'old' => $this->old,
             'new' => $this->new,
             '--output' => $this->work . '/report',
             '--no-model' => $withoutModel,
+            '--stop-on-error' => $stopOnError,
         ]);
     }
 

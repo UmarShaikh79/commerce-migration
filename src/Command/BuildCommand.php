@@ -40,6 +40,7 @@ class BuildCommand extends Command
         $this->addOption('no-compile', null, InputOption::VALUE_NONE, 'Stop before setup:di:compile.');
         $this->addOption('model', null, InputOption::VALUE_REQUIRED, 'Local model that fixes errors.', 'gpt-oss:20b');
         $this->addOption('no-model', null, InputOption::VALUE_NONE, 'Fix only what a built-in rule can.');
+        $this->addOption('stop-on-error', null, InputOption::VALUE_NONE, 'Stop rather than switch a module off.');
         $this->addOption('max-fixes', null, InputOption::VALUE_REQUIRED, 'Errors the model may fix in one run; rules are not counted.', '25');
     }
 
@@ -56,7 +57,8 @@ class BuildCommand extends Command
                 !$input->getOption('no-compile'),
                 $input->getOption('no-model') ? '' : (string) $input->getOption('model'),
                 (int) $input->getOption('max-fixes'),
-                static fn (string $line) => $output->writeln($line)
+                static fn (string $line) => $output->writeln($line),
+                !$input->getOption('stop-on-error')
             );
         } catch (BuildException $exception) {
             $output->writeln('<error>' . $exception->getMessage() . '</error>');
@@ -67,6 +69,10 @@ class BuildCommand extends Command
         $output->writeln($this->reportWriter->verdict($result));
         $output->writeln('Report: ' . $this->reportWriter->execute($result, $folder));
 
-        return $result->getStoppedAt() === '' ? Command::SUCCESS : Command::FAILURE;
+        if ($result->getStoppedAt() !== '' || $result->getSwitchedOff() !== []) {
+            return Command::FAILURE;
+        }
+
+        return Command::SUCCESS;
     }
 }

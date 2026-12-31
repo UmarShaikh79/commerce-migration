@@ -30,6 +30,7 @@ class MagentoStepService
         private readonly ErrorParser $errors,
         private readonly CompileFixer $fixer,
         private readonly KnownFix $known,
+        private readonly ModuleSwitch $modules,
         private readonly MethodRange $methods,
         private readonly ProjectCommits $commits
     ) {
@@ -44,6 +45,7 @@ class MagentoStepService
      * @param int $maxFixes Errors the model may work on in this run.
      * @param BuildResult $result
      * @param callable $say
+     * @param bool $goOn Whether to switch off what cannot be fixed and carry on.
      * @return bool Whether the step passed.
      */
     public function execute(
@@ -54,7 +56,8 @@ class MagentoStepService
         string $model,
         int $maxFixes,
         BuildResult $result,
-        callable $say
+        callable $say,
+        bool $goOn = true
     ): bool {
         // The console folds long errors to the width of a terminal, which would cut file names apart.
         putenv('COLUMNS=100000');
@@ -64,6 +67,11 @@ class MagentoStepService
             $error = $this->errors->execute($output, $project);
             $say('Fixing: ' . ($error->getFile() ?: 'an error with no file') . ' line ' . $error->getLine());
             $next = $this->fix($project, $call, $error, $model, $maxFixes, $result, $say);
+            if ($next === null && $goOn) {
+                $call = $this->without($project, $call, $error, $result, $say);
+                $next = $call === null ? null : $this->attempt($project, $call);
+            }
+
             if ($next === null) {
                 break;
             }
@@ -72,6 +80,8 @@ class MagentoStepService
         }
 
         if ($code === 0) {
+            $result->setUnfixed('');
+
             return true;
         }
 
@@ -102,6 +112,36 @@ class MagentoStepService
     }
 
     /**
+     * Switches off the module the error comes from.
+     *
+     * @return string[]|null The step's command without it, or null when there is nothing to switch off.
+     */
+    private function without(string $project, array $call, CompileError $error, BuildResult $result, callable $say): ?array
+    {
+        $off = [];
+        foreach ($this->modules->find($project, $error) as $module) {
+            if (!$this->modules->switchOff($project, $module)) {
+                continue;
+            }
+
+            $off[] = $module;
+            $why = $error->getFile() === '' ? $error->getMessage() : $error->getFile() . ': ' . $error->getMessage();
+            $result->setSwitchedOff($result->getSwitchedOff() + [$module => substr($why, 0, 400)]);
+            $this->modules->remember($project, $module, substr($why, 0, 400));
+            $say('Switched off ' . $module . ' and going on.');
+        }
+
+        if ($off === []) {
+            return null;
+        }
+
+        $this->modules->forgetGenerated($project);
+        $this->commits->save($project, ['app/etc/config.php', ModuleSwitch::MEMORY], 'Switch off: ' . implode(', ', $off));
+
+        return array_values(array_diff($call, $off));
+    }
+
+    /**
      * A rule where one fits, the model otherwise.
      *
      * @return array{0: int, 1: string}|null The step's new result, or null when the error stays.
@@ -115,6 +155,14 @@ class MagentoStepService
         BuildResult $result,
         callable $say
     ): ?array {
+        // A vendor file is never edited, so there is nothing to ask the model.
+        if (str_starts_with($error->getFile(), 'vendor/')) {
+            $result->setUnfixed($error->getFile() . ' is third-party code, which is not edited.');
+            $say('Third-party code: ' . $error->getFile());
+
+            return null;
+        }
+
         $known = $this->known->execute($project, $error);
         if ($known !== null) {
             $next = $this->keepIfProved($project, $call, $error, $known, $result, $say);
