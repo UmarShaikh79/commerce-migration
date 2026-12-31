@@ -25,12 +25,26 @@ class OutputGuard
      */
     public function prepare(string $projectPath, string $outputDir): void
     {
-        if (preg_match('#(^|/)\.\.(/|$)#', $outputDir) === 1) {
+        $this->assertOutsideProject($projectPath, $outputDir);
+        if (!is_dir($outputDir)) {
+            mkdir($outputDir, 0700, true);
+        }
+    }
+
+    /**
+     * @param string $projectPath
+     * @param string $folder It need not exist yet. Nothing is created.
+     * @return void
+     * @throws AssessException
+     */
+    public function assertOutsideProject(string $projectPath, string $folder): void
+    {
+        if (preg_match('#(^|/)\.\.(/|$)#', $folder) === 1) {
             throw new AssessException('The report folder must not contain "..".');
         }
 
         $project = stat((string) realpath($projectPath));
-        $existing = $outputDir;
+        $existing = $folder;
         while (!file_exists($existing)) {
             if (is_link($existing)) {
                 throw new AssessException('The report folder goes through a broken link.');
@@ -40,9 +54,6 @@ class OutputGuard
         }
 
         $this->assertOutside((string) realpath($existing), $project);
-        if (!is_dir($outputDir)) {
-            mkdir($outputDir, 0700, true);
-        }
     }
 
     /**

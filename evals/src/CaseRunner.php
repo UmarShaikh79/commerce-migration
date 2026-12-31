@@ -29,8 +29,12 @@ final class CaseRunner
         $this->toolDir = $toolDir;
     }
 
-    public function execute(EvalCase $case, ModelClientInterface $client, string $model): Verdict
-    {
+    public function execute(
+        EvalCase $case,
+        ModelClientInterface $client,
+        string $model,
+        string $memoryDir = ''
+    ): Verdict {
         $work = sys_get_temp_dir() . '/eval-' . bin2hex(random_bytes(4));
         $project = $work . '/project';
         $run = $work . '/run';
@@ -39,7 +43,11 @@ final class CaseRunner
 
         $command = (new CodeFactory())->createCommand($this->toolDir, $client);
         $tester = new CommandTester($command);
-        $status = $tester->execute([
+        // Without a folder for it nothing is remembered, so that two runs can be compared.
+        $memory = $memoryDir === ''
+            ? ['--no-memory' => true]
+            : ['--memory' => $memoryDir . '/' . $case->getName() . '.jsonl'];
+        $status = $tester->execute($memory + [
             'project' => $project,
             '--patches' => true,
             '--model' => $model,

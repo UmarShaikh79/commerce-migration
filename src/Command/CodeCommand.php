@@ -10,10 +10,13 @@ declare(strict_types=1);
 namespace CommerceMigration\Command;
 
 use CommerceMigration\Exception\AssessException;
+use CommerceMigration\Exception\BoundaryException;
 use CommerceMigration\Exception\ModelException;
 use CommerceMigration\Service\Assess\AssessProjectService;
 use CommerceMigration\Service\Code\CodeReportWriter;
 use CommerceMigration\Service\Code\ComposerProposalService;
+use CommerceMigration\Service\Code\FailureMemory;
+use CommerceMigration\Service\Code\MemoryLocator;
 use CommerceMigration\Service\Code\PatchProposalService;
 use CommerceMigration\Service\Code\SchemaReferenceService;
 use CommerceMigration\Service\Code\ThemeOverrideService;
@@ -90,6 +93,9 @@ class CodeCommand extends Command
         $this->addOption('model', null, InputOption::VALUE_REQUIRED, 'Ollama model on this machine.', 'gpt-oss:20b');
         $this->addOption('limit', null, InputOption::VALUE_REQUIRED, 'Most places sent to the model.', '10');
         $this->addOption('output', 'o', InputOption::VALUE_REQUIRED, 'Run folder, outside the project.');
+        $memory = 'File holding what earlier runs on this project learned. Default: under work/memory.';
+        $this->addOption('memory', null, InputOption::VALUE_REQUIRED, $memory);
+        $this->addOption('no-memory', null, InputOption::VALUE_NONE, 'Neither read nor write that file.');
         $installed = 'An installed Open Source project, to check replaced packages against.';
         $this->addOption('target', null, InputOption::VALUE_REQUIRED, $installed);
     }
@@ -114,7 +120,7 @@ class CodeCommand extends Command
                 $model = (string) $input->getOption('model');
                 $limit = (int) $input->getOption('limit');
                 $patchDir = $target . '/patches';
-                $patches = $this->patchProposal->execute($root, $assessment, $rule, $model, $limit, $patchDir);
+                $patches = $this->patchProposal->execute($root, $assessment, $rule, $model, $limit, $patchDir, $this->memory($input, $root));
             }
 
             $unused = [];
@@ -128,7 +134,7 @@ class CodeCommand extends Command
             }
 
             $report = $this->reportWriter->execute($composer, $patches, $target, $unused, $schema, $themes);
-        } catch (AssessException | ModelException $exception) {
+        } catch (AssessException | BoundaryException | ModelException $exception) {
             $output->writeln('<error>' . $exception->getMessage() . '</error>');
 
             return Command::FAILURE;
@@ -137,6 +143,17 @@ class CodeCommand extends Command
         $output->writeln('Report: ' . $report);
 
         return Command::SUCCESS;
+    }
+
+    private function memory(InputInterface $input, string $root): FailureMemory
+    {
+        if ($input->getOption('no-memory')) {
+            return new FailureMemory();
+        }
+
+        $locator = new MemoryLocator($this->toolDir, $this->outputGuard);
+
+        return new FailureMemory($locator->locate($root, (string) $input->getOption('memory')));
     }
 
     /**

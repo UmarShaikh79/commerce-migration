@@ -73,7 +73,7 @@ final class PatchProposalServiceTest extends TestCase
         $tester = new CommandTester($factory->createCommand(self::TOOL_DIR, $this->model()));
         $tester->execute([
             'project' => $this->work . '/project',
-            '--patches' => true,
+            '--patches' => true, '--no-memory' => true,
             '--limit' => (string) $limit,
             '--output' => $this->work . '/output',
         ]);

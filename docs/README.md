@@ -54,3 +54,4 @@ The rules in `rules/` follow these pages.
 - [36. How the local model talks to you](areas/36-model-answers.md)
 - [37. Guided run](areas/37-guided-run.md)
 - [38. The conversation window](areas/38-conversation-shell.md)
+- [39. Failure memory](areas/39-failure-memory.md)

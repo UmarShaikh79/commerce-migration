@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace CommerceMigration\Service\Code;
 
 use CommerceMigration\Data\Assess\Assessment;
+use CommerceMigration\Data\Code\Attempt;
 use CommerceMigration\Data\Code\PatchProposal;
 use CommerceMigration\Data\Finding;
 use CommerceMigration\Data\PatchContext;
+use CommerceMigration\Data\Proposal;
 use CommerceMigration\Data\Rule;
 use CommerceMigration\Exception\BoundaryException;
 use CommerceMigration\Exception\ModelException;
@@ -40,6 +42,11 @@ class PatchProposalService
     private const MAX_ATTEMPTS = 2;
 
     private const RULES = ['custom.key.link_field', 'custom.setup.patch'];
+
+    private FailureMemory $memory;
+
+    /** @var array<int, \CommerceMigration\Data\Code\Attempt> Proposal object id => what it was made from. */
+    private array $made = [];
 
     /** Larger prompts would be cut off by the model's context without any error. */
     private const MAX_PROMPT_CHARACTERS = 20000;
@@ -111,6 +118,7 @@ class PatchProposalService
      * @param string $model
      * @param int $limit Most places sent to the model in this run.
      * @param string $patchDir
+     * @param FailureMemory|null $memory What earlier runs learned; none means nothing is remembered.
      * @return PatchProposal[]
      */
     public function execute(
@@ -119,8 +127,11 @@ class PatchProposalService
         Rule $rule,
         string $model,
         int $limit,
-        string $patchDir
+        string $patchDir,
+        ?FailureMemory $memory = null
     ): array {
+        $this->memory = $memory ?? new FailureMemory();
+        $this->made = [];
         $proposals = [];
         $asked = 0;
         $unanswered = 0;
@@ -132,6 +143,14 @@ class PatchProposalService
                 if ($blocker !== '') {
                     $open++;
                     $proposals[] = $this->record($finding, $blocker);
+                    continue;
+                }
+
+                // A confirmed change costs no request, so it counts against neither limit.
+                $reused = $this->reused($root, $finding, $rule, $model);
+                if ($reused !== null) {
+                    $proposals[] = $reused;
+                    $accepted[] = $reused;
                     continue;
                 }
 
@@ -262,6 +281,12 @@ class PatchProposalService
             }
 
             $system = $this->promptBuilder->getSystemPrompt();
+            $known = $this->attempt($rule, $finding, $view, $model, $system);
+            $hint = $this->memory->hint($known->getPlace(), $known->getRule(), $known->getStamp());
+            if (strlen($prompt . $hint) <= self::MAX_PROMPT_CHARACTERS) {
+                $prompt .= $hint;
+            }
+
             $record->setPromptHash(hash('sha256', $system . $prompt));
             $schema = $this->proposalMapper->getSchema();
             $correction = '';
@@ -270,31 +295,19 @@ class PatchProposalService
                 $proposal = $this->proposalMapper->map($reply->getContent());
                 if ($proposal->getStatus() === ProposalMapper::STATUS_CANNOT_DO) {
                     $record->setNote('The model declined: ' . $proposal->getReason());
+                    $this->keep($known, Attempt::DECLINED, '', $proposal->getReason());
 
                     return $record;
                 }
 
                 $written = $proposal->getNewCode();
                 $proposal->setNewCode($this->encoding->write($written, $source));
-                $problems = $this->patchGate->check($rule, $finding, $source, $proposal);
-                $problem = $this->safety->changeProblem($source, $finding, $proposal->getNewCode());
-                if ($problem !== '') {
-                    $problems[] = $problem;
-                }
-
-                $patched = $this->lineRange->replace($source, $finding, $proposal->getNewCode());
-                if ($this->injector->namedInString($patched)) {
-                    $problems[] = 'The call sits inside a quoted string. Close the quote and concatenate it.';
-                }
-
-                if (!$this->safety->onlyColumnChanged($source, $patched)) {
-                    $problems[] = 'Only the column name may change. Concatenate the call and keep everything else.';
-                }
-
+                $problems = $this->problems($rule, $finding, $source, $proposal);
                 if ($problems === []) {
                     break;
                 }
 
+                $this->keep($known, Attempt::REJECTED, $written, implode(' ', $problems));
                 $correction = "\n\nYour last answer was rejected: " . implode(' ', $problems)
                     . "\nIt was:\n" . $written . "\nAnswer again with that fixed.";
             }
@@ -313,8 +326,110 @@ class PatchProposalService
         $record->setStatus(self::PROPOSED);
         $record->setNote(($attempt > 1 ? 'Second answer. ' : '') . $proposal->getReason());
         $record->setNewCode($proposal->getNewCode());
+        $this->made[spl_object_id($record)] = $known->setCode($written);
 
         return $record;
+    }
+
+    /**
+     * @return string[] Why the change cannot be used; none when it can.
+     */
+    private function problems(Rule $rule, Finding $finding, string $source, Proposal $proposal): array
+    {
+        $problems = $this->patchGate->check($rule, $finding, $source, $proposal);
+        $problem = $this->safety->changeProblem($source, $finding, $proposal->getNewCode());
+        if ($problem !== '') {
+            $problems[] = $problem;
+        }
+
+        $patched = $this->lineRange->replace($source, $finding, $proposal->getNewCode());
+        if ($this->injector->namedInString($patched)) {
+            $problems[] = 'The call sits inside a quoted string. Close the quote and concatenate it.';
+        }
+
+        if (!$this->safety->onlyColumnChanged($source, $patched)) {
+            $problems[] = 'Only the column name may change. Concatenate the call and keep everything else.';
+        }
+
+        return $problems;
+    }
+
+    /**
+     * A change a person confirmed for this very file, after the same checks as a new answer.
+     */
+    private function reused(string $root, Finding $finding, Rule $rule, string $model): ?PatchProposal
+    {
+        try {
+            $path = $this->pathGuard->resolve($root, $finding->getFile(), $rule);
+            $source = (string) file_get_contents($path);
+            $view = $this->encoding->read($source);
+            $system = $this->promptBuilder->getSystemPrompt();
+            $known = $this->attempt($rule, $finding, $view, $model, $system);
+            $written = $this->memory->appliedCode($known->getPlace(), $known->getStamp(), $known->getSource());
+            if ($written === '') {
+                return null;
+            }
+
+            $proposal = new Proposal();
+            $proposal->setStatus(ProposalMapper::STATUS_PATCH);
+            $proposal->setNewCode($this->encoding->write($written, $source));
+            if ($this->problems($rule, $finding, $source, $proposal) !== []) {
+                return null;
+            }
+        } catch (BoundaryException | PatchException $exception) {
+            return null;
+        }
+
+        $record = $this->record($finding, 'Reused the change a person confirmed before; the model was not asked.');
+        $record->setModel($model);
+        $record->setStatus(self::PROPOSED);
+        $record->setNewCode($proposal->getNewCode());
+        $this->made[spl_object_id($record)] = $known->setCode($written);
+
+        return $record;
+    }
+
+    /**
+     * Names the place by its rule, file, function, marked lines and where they sit in the function, so that the
+     * same text twice is two places. The stamp changes with the model, the prompt and the rule, which makes old
+     * entries stale.
+     */
+    private function attempt(Rule $rule, Finding $finding, string $view, string $model, string $system): Attempt
+    {
+        $function = $this->injector->functionAround($view, $finding->getStartLine());
+        $place = implode("\0", [
+            $rule->getId(),
+            $finding->getFile(),
+            $function,
+            $this->lineRange->read($view, $finding),
+            $this->offset($view, $function, $finding),
+        ]);
+
+        return (new Attempt())
+            ->setRule((string) $rule->getId())
+            ->setStamp(hash('sha256', $model . $system . $rule->getInstruction()))
+            ->setPlace(hash('sha256', $place))
+            ->setFile((string) $finding->getFile())
+            ->setSource(hash('sha256', $view));
+    }
+
+    /**
+     * @return int Lines from the start of the function, or of the file when the line is in none.
+     */
+    private function offset(string $view, string $function, Finding $finding): int
+    {
+        if ($function === '') {
+            return $finding->getStartLine();
+        }
+
+        $start = substr_count((string) strstr($view, $function, true), "\n") + 1;
+
+        return $finding->getStartLine() - $start;
+    }
+
+    private function keep(Attempt $known, string $outcome, string $code, string $problem): void
+    {
+        $this->memory->remember((clone $known)->setOutcome($outcome)->setCode($code)->setProblem($problem));
     }
 
     /**
@@ -349,6 +464,7 @@ class PatchProposalService
             }
 
             $this->diffWriter->execute($file, $source, $changed, $patchDir);
+            $this->keepProposed($accepted, $changed);
         } catch (PatchException $exception) {
             $this->returnToPerson($accepted, $exception->getMessage());
         }
@@ -378,6 +494,24 @@ class PatchProposalService
         foreach ($accepted as $proposal) {
             $proposal->setStatus(self::FOR_A_PERSON);
             $proposal->setNote($note);
+            $made = $this->made[spl_object_id($proposal)] ?? null;
+            if ($made !== null) {
+                $this->keep($made, Attempt::HELD, $made->getCode(), $note);
+            }
+        }
+    }
+
+    /**
+     * Each answer is kept with what the whole file looks like with it, which is what "remember" looks for.
+     *
+     * @param PatchProposal[] $accepted
+     */
+    private function keepProposed(array $accepted, string $changed): void
+    {
+        foreach ($accepted as $proposal) {
+            $made = $this->made[spl_object_id($proposal)];
+            $made->setResult(hash('sha256', $changed));
+            $this->keep($made, Attempt::PROPOSED, $made->getCode(), '');
         }
     }
 }

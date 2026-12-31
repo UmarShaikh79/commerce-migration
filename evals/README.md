@@ -10,6 +10,7 @@ php evals/run.php --self-test        # proves the checks with known answers, no 
 php evals/run.php                    # every case with gpt-oss:20b (Ollama must be running)
 php evals/run.php link setup         # only cases whose name starts with these
 php evals/run.php --model=name link  # another local model
+php evals/run.php --memory=FOLDER    # keep failure memory there; run twice to see what it rescues
 ```
 
 Run only the cases for the rule, prompt, check or model you changed.

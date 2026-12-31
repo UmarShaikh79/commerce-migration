@@ -53,7 +53,12 @@ final class CodeCommandTest extends TestCase
         $factory = new CodeFactory();
         $command = $factory->createCommand(self::TOOL_DIR, $this->model());
         $tester = new CommandTester($command);
-        $status = $tester->execute(['project' => self::PROJECT, '--patches' => true, '--output' => self::$outputDir]);
+        $status = $tester->execute([
+            'project' => self::PROJECT,
+            '--patches' => true,
+            '--no-memory' => true,
+            '--output' => self::$outputDir,
+        ]);
 
         self::assertSame(0, $status);
         self::assertSame(self::$queryBefore, file_get_contents(self::PROJECT . '/' . self::QUERY));
@@ -124,7 +129,12 @@ final class CodeCommandTest extends TestCase
         $model->method('complete')->willThrowException(new ModelException('timed out'));
         $factory = new CodeFactory();
         $tester = new CommandTester($factory->createCommand(self::TOOL_DIR, $model));
-        $status = $tester->execute(['project' => self::PROJECT, '--patches' => true, '--output' => self::$outputDir]);
+        $status = $tester->execute([
+            'project' => self::PROJECT,
+            '--patches' => true,
+            '--no-memory' => true,
+            '--output' => self::$outputDir,
+        ]);
 
         self::assertSame(0, $status);
         self::assertStringContainsString('did not answer: timed out', file_get_contents(self::$outputDir . '/code-report.md'));
@@ -137,7 +147,13 @@ final class CodeCommandTest extends TestCase
         $model->expects($this->never())->method('complete');
         $factory = new CodeFactory();
         $tester = new CommandTester($factory->createCommand(self::TOOL_DIR, $model));
-        $tester->execute(['project' => self::PROJECT, '--patches' => true, '--limit' => '0', '--output' => self::$outputDir]);
+        $tester->execute([
+            'project' => self::PROJECT,
+            '--patches' => true,
+            '--no-memory' => true,
+            '--limit' => '0',
+            '--output' => self::$outputDir,
+        ]);
 
         self::assertStringContainsString('the --limit was reached', file_get_contents(self::$outputDir . '/code-report.md'));
     }

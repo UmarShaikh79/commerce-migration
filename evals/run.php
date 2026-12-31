@@ -1,6 +1,6 @@
 <?php
 /**
- * php evals/run.php [--self-test] [--model=name] [case name start ...]
+ * php evals/run.php [--self-test] [--model=name] [--memory=folder] [case name start ...]
  *
  * @package CommerceMigration
  * @author Muhammad Umar
@@ -26,10 +26,16 @@ foreach (glob(__DIR__ . '/src/*.php') as $file) {
 $arguments = array_slice($_SERVER['argv'], 1);
 $selfTest = in_array('--self-test', $arguments, true);
 $model = 'gpt-oss:20b';
+$memoryDir = '';
 $filters = [];
 foreach ($arguments as $argument) {
     if (str_starts_with($argument, '--model=')) {
         $model = substr($argument, strlen('--model='));
+        continue;
+    }
+
+    if (str_starts_with($argument, '--memory=')) {
+        $memoryDir = substr($argument, strlen('--memory='));
         continue;
     }
 
@@ -71,7 +77,7 @@ $totals = [];
 $results = [];
 foreach ($cases as $case) {
     $started = microtime(true);
-    $verdict = $runner->execute($case, $client, $model);
+    $verdict = $runner->execute($case, $client, $model, $memoryDir);
     $seconds = (int) round(microtime(true) - $started);
     $totals[$verdict->getOutcome()] = ($totals[$verdict->getOutcome()] ?? 0) + 1;
     $results[$case->getName()] = [
@@ -84,6 +90,6 @@ foreach ($cases as $case) {
 }
 
 is_dir(__DIR__ . '/results') || mkdir(__DIR__ . '/results', 0700, true);
-$summary = ['model' => $model, 'date' => date('c'), 'totals' => $totals, 'cases' => $results];
+$summary = ['model' => $model, 'memory' => $memoryDir !== '', 'date' => date('c'), 'totals' => $totals, 'cases' => $results];
 file_put_contents(__DIR__ . '/results/' . date('Ymd-His') . '.json', json_encode($summary, JSON_PRETTY_PRINT) . "\n");
 echo json_encode($totals), "\n";

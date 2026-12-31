@@ -4,6 +4,9 @@
 |---|---|
 | Only a loopback Ollama address; cloud and remotely served models refused | `Service/Ai/LocalEndpointGuard` |
 | Model receives a rule, one file and the marked lines; no tools | `Service/Ai/PromptBuilder`, `OllamaClient` |
+| Earlier rejections are added to a request as data; they never skip a check | `Service/Code/FailureMemory` |
+| Only a change a person merged and confirmed is reused, and only for the same file | `Command/RememberCommand` |
+| The memory file is never taken from a patches folder or written inside the project | `Service/Code/MemoryLocator` |
 | Secrets masked; a secret in the marked lines sends the case to a person | `Service/Ai/SecretRedactor` |
 | Model returns only status, reason, new_code. It cannot name a file or a line | `Mapper/ProposalMapper` |
 | Only files matching the rule, no traversal or symlinks | `Service/Patch/PathGuard` |

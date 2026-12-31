@@ -29,7 +29,7 @@ It is the default, not the only choice: `--model=` takes another model installed
 
 | When | It receives | It does not receive |
 |---|---|---|
-| `code --patches` | A rule, one code file (or one function) and the marked lines | The database |
+| `code --patches` | A rule, one code file (or one function), the marked lines and what was rejected before | The database |
 | Theme templates | The theme's template and the replacement's template | The database |
 | `draft` and follow-up questions | Lines of your code about one company status, and your question | The database |
 | A sentence typed in the window | The sentence and the list of words it may choose from | The database |
@@ -53,7 +53,8 @@ The tool does not set up encryption for database connections. Use one machine, a
 - **Ollama** is separate software. Start it with `OLLAMA_NO_CLOUD=1` to switch off its cloud features.
 - **The new store** is a full Magento store. While run by `upgrade` or `serve` on macOS it cannot connect to other
   machines. Run any other way, or on another system, it can: use a firewall.
-- **Your MySQL copies, `work/` folder and logs** hold real store data. Data is not anonymised.
+- **Your MySQL copies, `work/` folder and logs** hold real store data. Data is not anonymised. `work/memory/` holds
+  lines of your code and the model's answers ([page 39](areas/39-failure-memory.md)).
 
 ## Check it yourself
 
