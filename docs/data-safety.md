@@ -43,7 +43,7 @@ catch every secret**. The model cannot open files, run commands or connect to an
 |---|---|---|
 | Ollama | This machine only. Other addresses and cloud models are refused | The text above |
 | MySQL | The servers named in your database files | All of your store's data |
-| Store pages (`verify-store --url`) | Addresses on this machine only; a redirect from such a page is followed | A page request |
+| Store pages (`verify-store --url`) | Addresses on this machine only, redirects included | A page request |
 
 The tool does not set up encryption for database connections. Use one machine, a socket or a private tunnel.
 
