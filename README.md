@@ -43,6 +43,7 @@ hand it is months of work, and mistakes show up after go-live.
 | Copy, convert, upgrade and store checks | Run as commands on copies of real stores on a test machine |
 | 8 features | Compared side by side with a running Commerce store |
 | 15 more features | Tried on a test store, not compared side by side |
+| Theme files that override Commerce features | Passed on made-up [evals](evals/README.md). Run on real stores, no theme file was rewritten: each was listed for a person, with the reason |
 
 ## What is not tested or not finished
 
