@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_model_service_quote_submit_success">
+        <observer name="commerce_company_order_link" instance="CommerceMigration\Company\Observer\LinkOrder"/>
+    </event>
+    <event name="payment_method_is_active">
+        <observer name="commerce_company_payment" instance="CommerceMigration\Company\Observer\FilterPayment"/>
+    </event>
+</config>

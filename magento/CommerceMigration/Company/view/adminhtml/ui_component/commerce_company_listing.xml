@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">commerce_company_listing.commerce_company_listing_data_source</item>
+        </item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="add">
+                <url path="*/*/new"/>
+                <class>primary</class>
+                <label translate="true">Add New Company</label>
+            </button>
+        </buttons>
+        <spinner>commerce_company_columns</spinner>
+        <deps>
+            <dep>commerce_company_listing.commerce_company_listing_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="commerce_company_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">entity_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>CommerceMigration_Company::companies</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="commerce_company_listing_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <listingToolbar name="listing_top">
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters"/>
+        <massaction name="listing_massaction">
+            <action name="status_1">
+                <settings>
+                    <url path="commerce_company/company/massStatus">
+                        <param name="status">1</param>
+                    </url>
+                    <type>status_1</type>
+                    <label translate="true">Set Active</label>
+                    <confirm>
+                        <title translate="true">Set Active</title>
+                        <message translate="true">Change the status of the selected companies?</message>
+                    </confirm>
+                </settings>
+            </action>
+            <action name="status_2">
+                <settings>
+                    <url path="commerce_company/company/massStatus">
+                        <param name="status">2</param>
+                    </url>
+                    <type>status_2</type>
+                    <label translate="true">Reject</label>
+                    <confirm>
+                        <title translate="true">Reject</title>
+                        <message translate="true">Change the status of the selected companies?</message>
+                    </confirm>
+                </settings>
+            </action>
+            <action name="status_3">
+                <settings>
+                    <url path="commerce_company/company/massStatus">
+                        <param name="status">3</param>
+                    </url>
+                    <type>status_3</type>
+                    <label translate="true">Block</label>
+                    <confirm>
+                        <title translate="true">Block</title>
+                        <message translate="true">Change the status of the selected companies?</message>
+                    </confirm>
+                </settings>
+            </action>
+            <action name="status_0">
+                <settings>
+                    <url path="commerce_company/company/massStatus">
+                        <param name="status">0</param>
+                    </url>
+                    <type>status_0</type>
+                    <label translate="true">Set Pending</label>
+                    <confirm>
+                        <title translate="true">Set Pending</title>
+                        <message translate="true">Change the status of the selected companies?</message>
+                    </confirm>
+                </settings>
+            </action>
+            <action name="delete">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="confirm" xsi:type="array">
+                            <item name="title" xsi:type="string" translate="true">Delete companies</item>
+                            <item name="message" xsi:type="string" translate="true">Delete the chosen companies with their roles and structure? Customer accounts and orders stay.</item>
+                        </item>
+                    </item>
+                </argument>
+                <settings>
+                    <url path="commerce_company/company/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+    <columns name="commerce_company_columns">
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>entity_id</indexField>
+            </settings>
+        </selectionsColumn>
+        <column name="entity_id" sortOrder="10">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+        <column name="company_name" sortOrder="20">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Company Name</label>
+            </settings>
+        </column>
+        <column name="status" component="Magento_Ui/js/grid/columns/select" sortOrder="30">
+            <settings>
+                <options class="CommerceMigration\Company\Model\Source\Status"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Status</label>
+            </settings>
+        </column>
+        <column name="company_email" sortOrder="40">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Email</label>
+            </settings>
+        </column>
+        <column name="telephone" sortOrder="50">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Phone</label>
+            </settings>
+        </column>
+        <column name="city" sortOrder="60">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">City</label>
+            </settings>
+        </column>
+        <column name="country_id" component="Magento_Ui/js/grid/columns/select" sortOrder="70">
+            <settings>
+                <options class="Magento\Directory\Model\Config\Source\Country"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Country</label>
+            </settings>
+        </column>
+        <column name="customer_group_id" component="Magento_Ui/js/grid/columns/select" sortOrder="80">
+            <settings>
+                <options class="Magento\Customer\Ui\Component\Listing\Column\Group\Options"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Customer Group</label>
+            </settings>
+        </column>
+        <column name="administrator_email" sortOrder="90">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Administrator</label>
+            </settings>
+        </column>
+        <column name="sales_representative_id" component="Magento_Ui/js/grid/columns/select" sortOrder="100">
+            <settings>
+                <options class="CommerceMigration\Company\Model\Source\SalesRepresentative"/>
+                <filter>select</filter>
+                <dataType>select</dataType>
+                <label translate="true">Sales Representative</label>
+            </settings>
+        </column>
+        <actionsColumn name="actions" class="CommerceMigration\Company\Ui\Component\Listing\Column\Actions"
+                       sortOrder="200">
+            <settings>
+                <indexField>entity_id</indexField>
+            </settings>
+        </actionsColumn>
+    </columns>
+</listing>

@@ -1,0 +1,77 @@
+<?php
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CompanyCredit\Block\Adminhtml\Credits $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $action = $block->getUrl('companycredit/credit/save'); ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('companycredit/credit/index')) ?>" method="get">
+    <input type="text" name="q" class="admin__control-text"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Find a company by name')) ?>">
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Search')) ?></button>
+</form>
+<form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <input type="hidden" name="task" value="convert">
+    <strong><?= $escaper->escapeHtml(__('Convert Credit')) ?></strong>
+    <input type="text" name="currency_from" class="admin__control-text" maxlength="3"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('From currency')) ?>">
+    <input type="text" name="currency_to" class="admin__control-text" maxlength="3"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('To currency')) ?>">
+    <input type="text" name="rate" class="admin__control-text"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Rate')) ?>">
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Convert')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+    <tr>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Company')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Balance')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Credit limit')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Payment received')) ?></th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($block->getCompanies() as $row): ?>
+        <?php $limit = $row['credit_limit'] === null ? '' : number_format((float) $row['credit_limit'], 2, '.', '') ?>
+        <tr>
+            <td><?= $escaper->escapeHtml($row['company_name']) ?></td>
+            <?php $balance = number_format((float) $row['balance'], 2) . ' ' . $row['currency_code']; ?>
+            <td><?= $escaper->escapeHtml($balance) ?></td>
+            <td>
+                <form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+                    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                    <input type="hidden" name="task" value="limit">
+                    <input type="text" name="comment" class="admin__control-text" maxlength="255"
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Note')) ?>">
+                    <input type="hidden" name="company_id" value="<?= (int) $row['company_id'] ?>">
+                    <input type="text" name="credit_limit" class="admin__control-text"
+                           value="<?= $escaper->escapeHtmlAttr($limit) ?>">
+                    <div><label><input type="checkbox" name="exceed_limit" value="1"
+                        <?= $row['exceed_limit'] ? 'checked' : '' ?>>
+                        <?= $escaper->escapeHtml(__('May exceed')) ?></label></div>
+                    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+                </form>
+            </td>
+            <td>
+                <form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+                    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                    <input type="hidden" name="task" value="reimburse">
+                    <input type="hidden" name="company_id" value="<?= (int) $row['company_id'] ?>">
+                    <input type="text" name="amount" class="admin__control-text"
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Amount')) ?>">
+                    <input type="text" name="reference" class="admin__control-text" maxlength="255"
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Custom Reference Number')) ?>">
+                    <input type="text" name="comment" class="admin__control-text"
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Comment')) ?>">
+                    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Record')) ?></button>
+                </form>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

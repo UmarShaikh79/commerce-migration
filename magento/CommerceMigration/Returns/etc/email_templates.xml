@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="sales_email_magento_rma_template" label="New Return" file="new.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+    <template id="sales_email_magento_rma_guest_template" label="New Return for Guest" file="new.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+    <template id="sales_email_magento_rma_auth_template" label="Return Authorization" file="auth.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+    <template id="sales_email_magento_rma_auth_guest_template" label="Return Authorization for Guest" file="auth.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+    <template id="sales_email_magento_rma_comment_template" label="Return Admin Comments" file="comment.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+    <template id="sales_email_magento_rma_comment_guest_template" label="Return Admin Comments for Guest" file="comment.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+    <template id="sales_email_magento_rma_customer_comment_template" label="Return Customer Comments" file="customer_comment.html" type="html" module="CommerceMigration_Returns" area="frontend"/>
+</config>

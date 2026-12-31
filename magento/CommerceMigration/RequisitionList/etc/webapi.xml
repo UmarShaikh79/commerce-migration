@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/requisitionLists/mine" method="GET">
+        <service class="CommerceMigration\RequisitionList\Api\MyListsInterface" method="getLists"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/requisitionLists/mine" method="POST">
+        <service class="CommerceMigration\RequisitionList\Api\MyListsInterface" method="create"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/requisitionLists/mine/:listId/items" method="POST">
+        <service class="CommerceMigration\RequisitionList\Api\MyListsInterface" method="addSku"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+</routes>

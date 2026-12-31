@@ -1,0 +1,18 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Element\Template $block */
+?>
+<?php $name = $block->getData('view_model')->name(); ?>
+<?php if ($name !== ''): ?>
+    <section class="admin__page-section">
+        <div class="admin__page-section-content">
+            <strong><?= $escaper->escapeHtml(__('Company Name')) ?>:</strong> <?= $escaper->escapeHtml($name) ?>
+        </div>
+    </section>
+<?php endif; ?>

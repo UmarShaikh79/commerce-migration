@@ -1,0 +1,10 @@
+<!-- ko if: available -->
+<div class="payment-option reward">
+    <p data-bind="i18n: 'Reward points:'"></p>
+    <span data-bind="text: available"></span>
+    <button type="button" class="action secondary" data-bind="click: toggle">
+        <!-- ko if: used() --><span data-bind="i18n: 'Do not use reward points'"></span><!-- /ko -->
+        <!-- ko ifnot: used() --><span data-bind="i18n: 'Use reward points'"></span><!-- /ko -->
+    </button>
+</div>
+<!-- /ko -->

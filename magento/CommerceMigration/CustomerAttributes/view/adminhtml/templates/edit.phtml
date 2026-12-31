@@ -1,0 +1,200 @@
+<?php
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+use CommerceMigration\CustomerAttributes\Model\AttributeTypes;
+
+/** @var \CommerceMigration\CustomerAttributes\Block\Adminhtml\Attributes $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $attribute = $block->getAttribute(); ?>
+<?php $entity = $block->getEntity(); ?>
+<?php $website = $block->getWebsiteId(); ?>
+<?php $used = $attribute ? (array) $attribute->getUsedInForms() : []; ?>
+<?php $type = $attribute ? (string) $attribute->getFrontendInput() : ''; ?>
+<?php $is = static fn (array $types): bool => $type === '' || in_array($type, $types, true); ?>
+<?php $rules = $attribute ? (array) $attribute->getValidateRules() : []; ?>
+<?php $default = $attribute ? (string) $block->scoped($attribute, 'default_value') : ''; ?>
+<?php $required = $attribute && $block->scoped($attribute, 'is_required'); ?>
+<?php $visible = !$attribute || $block->scoped($attribute, 'is_visible'); ?>
+<?php $lines = $attribute ? (int) $block->scoped($attribute, 'multiline_count') : 2; ?>
+<?php $day = static fn ($time): string => $time ? gmdate('Y-m-d', (int) $time) : ''; ?>
+<?php if ($attribute): ?>
+    <p><?= $escaper->escapeHtml(__('Values for:')) ?>
+        <?php $everywhere = $block->getUrl('*/*/*', ['attribute_id' => $attribute->getId()]); ?>
+        <a href="<?= $escaper->escapeUrl($everywhere) ?>"><?= $escaper->escapeHtml(__('All websites')) ?></a>
+        <?php foreach ($block->getWebsiteNames() as $id => $name): ?>
+            <?php $own = ['attribute_id' => $attribute->getId(), 'website' => $id]; ?>
+            | <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/*', $own)) ?>">
+                <?= $escaper->escapeHtml($name) ?><?= $website === $id ? ' *' : '' ?></a>
+        <?php endforeach; ?>
+    </p>
+    <?php if ($website): ?>
+        <p><?= $escaper->escapeHtml(__(
+            'For one website only "required", "shown", the default value and the line count are saved.'
+        )) ?></p>
+    <?php endif; ?>
+<?php endif; ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('customerattributes/attribute/save')) ?>" method="post">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <input type="hidden" name="entity" value="<?= $escaper->escapeHtmlAttr($entity) ?>">
+    <input type="hidden" name="attribute_id" value="<?= $attribute ? (int) $attribute->getId() : 0 ?>">
+    <input type="hidden" name="website" value="<?= (int) $website ?>">
+    <p><label><?= $escaper->escapeHtml(__('Label')) ?>
+        <input type="text" name="label" class="admin__control-text" required
+               value="<?= $escaper->escapeHtmlAttr($attribute ? $attribute->getFrontendLabel() : '') ?>"></label></p>
+    <?php $storeLabels = $attribute ? (array) $attribute->getStoreLabels() : []; ?>
+    <?php foreach ($block->getStoreNames() as $storeId => $name): ?>
+        <p><label><?= $escaper->escapeHtml(__('Label for %1', $name)) ?>
+            <input type="text" name="store_labels[<?= (int) $storeId ?>]" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($storeLabels[$storeId] ?? '') ?>"></label></p>
+    <?php endforeach; ?>
+    <?php if ($attribute): ?>
+        <p><?= $escaper->escapeHtml(__('Code: %1', $attribute->getAttributeCode())) ?></p>
+        <p><?= $escaper->escapeHtml(__('Input type: %1', $type)) ?></p>
+    <?php else: ?>
+        <p><label><?= $escaper->escapeHtml(__('Code')) ?>
+            <input type="text" name="code" class="admin__control-text" required></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Input type')) ?>
+            <select name="input" class="admin__control-select">
+                <?php foreach (array_keys(AttributeTypes::BACKEND) as $input): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($input) ?>"><?= $escaper->escapeHtml($input) ?></option>
+                <?php endforeach; ?>
+            </select></label></p>
+    <?php endif; ?>
+    <p><label><input type="checkbox" name="required" value="1" <?= $required ? 'checked' : '' ?>>
+        <?= $escaper->escapeHtml(__('A value is required')) ?></label></p>
+    <p><label><input type="checkbox" name="visible" value="1" <?= $visible ? 'checked' : '' ?>>
+        <?= $escaper->escapeHtml(__('Shown on the storefront')) ?></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Sort order')) ?>
+        <input type="number" name="sort_order" class="admin__control-text"
+               value="<?= $attribute ? (int) $attribute->getSortOrder() : 100 ?>"></label></p>
+    <p><?= $escaper->escapeHtml(__('Used on')) ?></p>
+    <?php foreach (AttributeTypes::FORMS[$entity] as $code => $name): ?>
+        <p><label><input type="checkbox" name="forms[]" value="<?= $escaper->escapeHtmlAttr($code) ?>"
+            <?= in_array($code, $used, true) ? 'checked' : '' ?>>
+            <?= $escaper->escapeHtml(__($name)) ?></label></p>
+    <?php endforeach; ?>
+    <?php if ($is(['text', 'textarea', 'boolean', 'date'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('Default value (yes/no: 1 or 0, date: year-month-day)')) ?>
+            <input type="text" name="default_value" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($default) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($is(['multiline'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('Number of lines (multiple line)')) ?>
+            <input type="number" name="multiline_count" min="2" max="20" class="admin__control-text"
+                   value="<?= (int) max(2, $lines) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($is(AttributeTypes::TEXT)): ?>
+        <p><label><?= $escaper->escapeHtml(__('Check typed text as')) ?>
+            <select name="input_validation" class="admin__control-select">
+                <?php foreach (array_merge([''], AttributeTypes::CHECKS) as $check): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($check) ?>"
+                        <?= ($rules['input_validation'] ?? '') === $check ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($check === '' ? __('Anything') : $check) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Clean typed text before saving')) ?>
+            <?php $filter = $attribute ? (string) $attribute->getData('input_filter') : ''; ?>
+            <select name="input_filter" class="admin__control-select">
+                <?php foreach (array_merge([''], AttributeTypes::FILTERS) as $choice): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($choice) ?>"
+                        <?= $filter === $choice ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($choice === '' ? __('No') : $choice) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Shortest and longest text, empty for no limit')) ?>
+            <input type="number" name="min_text_length" min="0" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr((string) ($rules['min_text_length'] ?? '')) ?>">
+            <input type="number" name="max_text_length" min="0" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr((string) ($rules['max_text_length'] ?? '')) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($is(['date'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('First and last date allowed')) ?>
+            <input type="date" name="date_range_min" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($day($rules['date_range_min'] ?? 0)) ?>">
+            <input type="date" name="date_range_max" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($day($rules['date_range_max'] ?? 0)) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($is(['file', 'image'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('Largest file in bytes, empty for no limit')) ?>
+            <input type="number" name="max_file_size" min="0" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr((string) ($rules['max_file_size'] ?? '')) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($is(['file'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('Allowed file extensions, separated by commas')) ?>
+            <input type="text" name="file_extensions" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr((string) ($rules['file_extensions'] ?? '')) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($is(['image'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('Largest image width and height in pixels')) ?>
+            <input type="number" name="max_image_width" min="0" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr((string) ($rules['max_image_width'] ?? '')) ?>">
+            <input type="number" name="max_image_heght" min="0" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr((string) ($rules['max_image_heght'] ?? '')) ?>"></label></p>
+    <?php endif; ?>
+    <?php if ($attribute && in_array($type, ['select', 'multiselect'], true)): ?>
+        <p><?= $escaper->escapeHtml(__(
+            'Options. A removed option leaves the saved values that use it behind.'
+        )) ?></p>
+        <input type="hidden" name="default_options_shown" value="1">
+        <?php $chosen = explode(',', (string) $attribute->getDefaultValue()); ?>
+        <?php $storeColumns = array_merge([0], array_keys($block->getStoreNames())); ?>
+        <table class="admin__table-secondary">
+            <tr>
+                <th><?= $escaper->escapeHtml(__('Admin')) ?></th>
+                <?php foreach ($block->getStoreNames() as $name): ?>
+                    <th><?= $escaper->escapeHtml($name) ?></th>
+                <?php endforeach; ?>
+                <th><?= $escaper->escapeHtml(__('Position')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Default')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Remove')) ?></th>
+            </tr>
+            <?php foreach ($block->getOptionRows($attribute) as $optionId => $row): ?>
+                <tr>
+                    <?php foreach ($storeColumns as $storeId): ?>
+                        <td><input type="text" class="admin__control-text"
+                                   name="option_labels[<?= (int) $optionId ?>][<?= (int) $storeId ?>]"
+                                   value="<?= $escaper->escapeHtmlAttr($row['labels'][$storeId] ?? '') ?>"></td>
+                    <?php endforeach; ?>
+                    <td><input type="number" class="admin__control-text" style="width:6em"
+                               name="option_order[<?= (int) $optionId ?>]" value="<?= (int) $row['order'] ?>"></td>
+                    <td><input type="<?= $type === 'select' ? 'radio' : 'checkbox' ?>" name="default_options[]"
+                               value="<?= (int) $optionId ?>"
+                            <?= in_array((string) $optionId, $chosen, true) ? 'checked' : '' ?>></td>
+                    <td><input type="checkbox" name="remove_options[]" value="<?= (int) $optionId ?>"></td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    <?php endif; ?>
+    <?php if ($is(['select', 'multiselect'])): ?>
+        <p><label><?= $escaper->escapeHtml(__('New options, one per line (select and multiselect)')) ?><br>
+            <textarea name="options" class="admin__control-textarea" rows="4"></textarea></label></p>
+    <?php endif; ?>
+    <?php if ($entity === AttributeTypes::CUSTOMER): ?>
+        <p><?= $escaper->escapeHtml(__('Customer grid')) ?></p>
+        <?php $grid = ['is_used_in_grid' => 'Add to column choices', 'is_visible_in_grid' => 'Show as a column',
+            'is_filterable_in_grid' => 'Use in filters', 'is_searchable_in_grid' => 'Use in search']; ?>
+        <?php foreach ($grid as $flag => $name): ?>
+            <p><label><input type="checkbox" name="<?= $escaper->escapeHtmlAttr($flag) ?>" value="1"
+                <?= $attribute && $attribute->getData($flag) ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__($name)) ?></label></p>
+        <?php endforeach; ?>
+    <?php endif; ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+</form>
+<?php if ($attribute && !$website): ?>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('customerattributes/attribute/delete')) ?>" method="post">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+        <input type="hidden" name="attribute_id" value="<?= (int) $attribute->getId() ?>">
+        <p><label><input type="checkbox" required>
+            <?= $escaper->escapeHtml(__('I want to delete this attribute and its values')) ?></label></p>
+        <p><button type="submit" class="action-secondary">
+            <?= $escaper->escapeHtml(__('Delete the attribute and all its values')) ?></button></p>
+    </form>
+<?php endif; ?>

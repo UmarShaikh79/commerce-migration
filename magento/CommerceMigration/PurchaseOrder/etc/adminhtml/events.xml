@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="adminhtml_company_save_after">
+        <observer name="commerce_purchaseorder_company"
+                  instance="CommerceMigration\PurchaseOrder\Observer\SaveCompanySetting"/>
+    </event>
+</config>

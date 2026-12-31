@@ -1,0 +1,89 @@
+<?php
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+declare(strict_types=1);
+
+/**
+ * @var \CommerceMigration\CmsHierarchy\Block\Pager $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$pager = $block->getPager();
+$reading = __('You\'re currently reading page');
+?>
+<div class="pager only">
+    <div class="pages">
+        <strong class="label" id="paging-label"><?= $escaper->escapeHtml(__('Page:')) ?></strong>
+        <ul class="items" aria-labelledby="paging-label">
+            <?php if ($pager->previous): ?>
+                <li class="item">
+                    <a class="action previous" href="<?= $escaper->escapeUrl($block->getNodeUrl($pager->previous)) ?>">
+                        <span class="label"><?= $escaper->escapeHtml(__('Page')) ?></span>
+                        <span><?= $escaper->escapeHtml(__('Previous')) ?></span>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if ($pager->first): ?>
+                <li class="item">
+                    <a title="<?= $escaper->escapeHtmlAttr($pager->first->getTitle()) ?>"
+                       href="<?= $escaper->escapeUrl($block->getNodeUrl($pager->first)) ?>" class="page first">
+                        <span class="label"><?= $escaper->escapeHtml(__('Page')) ?></span>
+                        <span>1</span>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if ($pager->previousJump): ?>
+                <li class="item">
+                    <a title="<?= $escaper->escapeHtmlAttr($pager->previousJump->getTitle()) ?>"
+                       href="<?= $escaper->escapeUrl($block->getNodeUrl($pager->previousJump)) ?>"
+                       class="page action previous jump"><span>...</span></a>
+                </li>
+            <?php endif; ?>
+            <?php foreach ($pager->numbers as $number => $node): ?>
+                <?php if ($node->id === $pager->currentId): ?>
+                    <li class="item current">
+                        <strong>
+                            <span class="label"><?= $escaper->escapeHtml($reading) ?></span>
+                            <span><?= (int) $number ?></span>
+                        </strong>
+                    </li>
+                <?php else: ?>
+                    <li class="item">
+                        <a title="<?= $escaper->escapeHtmlAttr($node->getTitle()) ?>"
+                           href="<?= $escaper->escapeUrl($block->getNodeUrl($node)) ?>" class="page">
+                            <span class="label"><?= $escaper->escapeHtml(__('Page')) ?></span>
+                            <span><?= (int) $number ?></span>
+                        </a>
+                    </li>
+                <?php endif; ?>
+            <?php endforeach; ?>
+            <?php if ($pager->nextJump): ?>
+                <li class="item">
+                    <a title="<?= $escaper->escapeHtmlAttr($pager->nextJump->getTitle()) ?>"
+                       href="<?= $escaper->escapeUrl($block->getNodeUrl($pager->nextJump)) ?>"
+                       class="page action forward jump"><span>...</span></a>
+                </li>
+            <?php endif; ?>
+            <?php if ($pager->last): ?>
+                <li class="item">
+                    <a title="<?= $escaper->escapeHtmlAttr($pager->last->getTitle()) ?>"
+                       href="<?= $escaper->escapeUrl($block->getNodeUrl($pager->last)) ?>" class="page last">
+                        <span class="label"><?= $escaper->escapeHtml(__('Page')) ?></span>
+                        <span><?= (int) $pager->lastNumber ?></span>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <?php if ($pager->next): ?>
+                <li class="item">
+                    <a class="action next" href="<?= $escaper->escapeUrl($block->getNodeUrl($pager->next)) ?>">
+                        <span class="label"><?= $escaper->escapeHtml(__('Page')) ?></span>
+                        <span><?= $escaper->escapeHtml(__('Next')) ?></span>
+                    </a>
+                </li>
+            <?php endif; ?>
+        </ul>
+    </div>
+</div>

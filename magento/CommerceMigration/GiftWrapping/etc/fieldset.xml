@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:DataObject/etc/fieldset.xsd">
+    <scope id="global">
+        <fieldset id="quote_convert_item">
+            <field name="gw_id">
+                <aspect name="to_order_item"/>
+            </field>
+            <field name="gw_base_price">
+                <aspect name="to_order_item"/>
+            </field>
+            <field name="gw_price">
+                <aspect name="to_order_item"/>
+            </field>
+            <field name="gw_base_tax_amount">
+                <aspect name="to_order_item"/>
+            </field>
+            <field name="gw_tax_amount">
+                <aspect name="to_order_item"/>
+            </field>
+        </fieldset>
+        <fieldset id="sales_copy_order">
+            <field name="gw_id">
+                <aspect name="to_edit"/>
+            </field>
+            <field name="gw_allow_gift_receipt">
+                <aspect name="to_edit"/>
+            </field>
+            <field name="gw_add_card">
+                <aspect name="to_edit"/>
+            </field>
+        </fieldset>
+    </scope>
+</config>

@@ -1,0 +1,49 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftRegistry\Block\Adminhtml\Registries $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$types = $block->getTypes();
+?>
+<table class="data-grid">
+    <thead><tr>
+        <?php foreach ([__('Owner'), __('Title'), __('Type'), __('Event Date'), __('Active'), ''] as $heading): ?>
+            <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+        <?php endforeach; ?>
+    </tr></thead>
+    <tbody>
+        <?php foreach ($block->getRegistries() as $registry): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($block->getOwner($registry)) ?></td>
+                <td><?= $escaper->escapeHtml($registry->title) ?></td>
+                <?php $type = isset($types[$registry->typeId]) ? $types[$registry->typeId]->label : ''; ?>
+                <td><?= $escaper->escapeHtml($type) ?></td>
+                <td><?= $escaper->escapeHtml($registry->event['event_date'] ?? '') ?></td>
+                <td><?= $escaper->escapeHtml($registry->active ? __('Yes') : __('No')) ?></td>
+                <?php $delete = $block->getUrl('registryadmin/manage/delete', ['id' => $registry->id]); ?>
+                <td><form method="post" action="<?= $escaper->escapeUrl($delete) ?>">
+                    <?= $block->getBlockHtml('formkey') ?>
+                    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Delete')) ?></button>
+                </form></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<h2><?= $escaper->escapeHtml(__('Gift Registry Types')) ?></h2>
+<?php foreach ($types as $type): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('registryadmin/manage/saveType')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="type_id" value="<?= (int) $type->id ?>">
+        <p><?= $escaper->escapeHtml($type->code) ?>:
+            <input type="text" name="label" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($type->label) ?>">
+            <label><input type="checkbox" name="is_listed" value="1" <?= $type->listed ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__('Listed')) ?></label>
+            <input type="number" name="sort_order" class="admin__control-text" value="<?= (int) $type->sortOrder ?>">
+            <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save')) ?></button></p>
+    </form>
+<?php endforeach; ?>

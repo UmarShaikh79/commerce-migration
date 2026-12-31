@@ -1,0 +1,23 @@
+<?php
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\StoreCredit\Block\Cart\StoreCredit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $available = $block->getAvailable(); ?>
+<?php if ($available !== ''): ?>
+    <div class="block storecredit">
+        <form action="<?= $escaper->escapeUrl($block->getUrl('storecredit/cart/apply')) ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="use" value="<?= $block->isUsed() ? 0 : 1 ?>">
+            <p><?= $escaper->escapeHtml(__('Store credit: %1', $available)) ?></p>
+            <button type="submit" class="action secondary">
+                <span><?= $escaper->escapeHtml($block->isUsed() ? __('Do not use store credit') : __('Use store credit')) ?></span>
+            </button>
+        </form>
+    </div>
+<?php endif; ?>

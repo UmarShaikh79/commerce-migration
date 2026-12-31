@@ -1,0 +1,37 @@
+<?php
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\RewardPoints\Block\Adminhtml\Customer\Tab $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if ($block->getAccounts() === []): ?>
+    <p><?= $escaper->escapeHtml(__('This customer has no balance yet.')) ?></p>
+<?php endif; ?>
+<?php foreach ($block->getAccounts() as $account): ?>
+    <p><strong><?= $escaper->escapeHtml($account['website']) ?>:</strong>
+        <?= $escaper->escapeHtml($account['balance']) ?></p>
+    <table class="data-grid">
+        <thead>
+            <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Date')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Change')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Balance')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Note')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($account['history'] as $entry): ?>
+                <tr>
+                        <td><?= $escaper->escapeHtml((string) $entry['created_at']) ?></td>
+                        <td><?= $escaper->escapeHtml((string) $entry['points_delta']) ?></td>
+                        <td><?= $escaper->escapeHtml((string) $entry['points_balance']) ?></td>
+                        <td><?= $escaper->escapeHtml((string) ($entry['comment'] ?: $entry['message'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endforeach; ?>

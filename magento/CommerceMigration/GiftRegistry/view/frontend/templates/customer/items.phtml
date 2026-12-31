@@ -1,0 +1,56 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Owner $viewModel */
+$viewModel = $block->getData('view_model');
+$registry = $viewModel->getRegistry();
+if ($registry === null) {
+    echo $escaper->escapeHtml(__('The registry was not found.'));
+
+    return;
+}
+$items = $viewModel->getItems($registry);
+?>
+<h2><?= $escaper->escapeHtml($registry->title) ?></h2>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('giftregistry/index/addItem')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="registry_id" value="<?= (int) $registry->id ?>">
+    <label><?= $escaper->escapeHtml(__('SKU')) ?> <input type="text" name="sku" required></label>
+    <label><?= $escaper->escapeHtml(__('Qty')) ?> <input type="number" name="qty" value="1" min="1"></label>
+    <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Add')) ?></span></button>
+</form>
+<?php if ($items !== []): ?>
+    <?php $update = $block->getUrl('giftregistry/index/updateItems', ['id' => $registry->id]); ?>
+    <form method="post" action="<?= $escaper->escapeUrl($update) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <table class="data table">
+            <thead><tr>
+                <?php foreach ([__('Product'), __('Note'), __('Desired'), __('Received'), __('Remove')] as $head): ?>
+                    <th><?= $escaper->escapeHtml($head) ?></th>
+                <?php endforeach; ?>
+            </tr></thead>
+            <tbody>
+                <?php foreach ($items as $item): ?>
+                    <?php $row = 'items[' . (int) $item->id . ']'; ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($viewModel->getProductName($item)) ?></td>
+                        <td><input type="text" name="<?= $escaper->escapeHtmlAttr($row) ?>[note]"
+                                   value="<?= $escaper->escapeHtmlAttr($item->note) ?>"></td>
+                        <td><input type="number" min="0" step="any" name="<?= $escaper->escapeHtmlAttr($row) ?>[qty]"
+                                   value="<?= $escaper->escapeHtmlAttr((string) $item->qty) ?>"></td>
+                        <td><?= $escaper->escapeHtml((string) $item->fulfilled) ?></td>
+                        <td><input type="checkbox" name="<?= $escaper->escapeHtmlAttr($row) ?>[delete]" value="1"></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+        <button type="submit" class="action primary">
+            <span><?= $escaper->escapeHtml(__('Update Gift Registry')) ?></span></button>
+    </form>
+<?php endif; ?>

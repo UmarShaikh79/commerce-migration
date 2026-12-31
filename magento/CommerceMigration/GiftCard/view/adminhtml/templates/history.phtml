@@ -1,0 +1,36 @@
+<?php
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftCard\Block\Adminhtml\History $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$rows = $block->getRows();
+?>
+<?php if ($rows): ?>
+    <h2><?= $escaper->escapeHtml(__('History')) ?></h2>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Date (UTC)')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Balance Change')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Balance')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('More Information')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($rows as $row): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($row['updated_at']) ?></td>
+                <td><?= $escaper->escapeHtml($block->getActionLabel((int) $row['action'])) ?></td>
+                <td><?= $escaper->escapeHtml(number_format((float) $row['balance_delta'], 2)) ?></td>
+                <td><?= $escaper->escapeHtml(number_format((float) $row['balance_amount'], 2)) ?></td>
+                <td><?= $escaper->escapeHtml($row['additional_info']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>

@@ -1,0 +1,46 @@
+<?php
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\RequisitionList\ViewModel\Lists $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $list = $viewModel->getList(); ?>
+<?php if (!$list): ?>
+    <?php return; ?>
+<?php endif; ?>
+<h1><?= $escaper->escapeHtml($list['name']) ?></h1>
+<p><?= $escaper->escapeHtml((string) $list['description']) ?></p>
+<table class="data table">
+    <thead>
+    <tr>
+        <?php foreach ([__('Product'), __('SKU'), __('Price'), __('Qty')] as $heading): ?>
+            <th><?= $escaper->escapeHtml($heading) ?></th>
+        <?php endforeach; ?>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($viewModel->getItems() as $item): ?>
+        <tr>
+            <td>
+                <?= $escaper->escapeHtml($item['name']) ?>
+                <?php foreach ($item['choices'] as $choice): ?>
+                    <div><?= $escaper->escapeHtml($choice) ?></div>
+                <?php endforeach; ?>
+                <?php if ($item['problem']): ?>
+                    <div><?= $escaper->escapeHtml($item['problem']) ?></div>
+                <?php endif; ?>
+            </td>
+            <td><?= $escaper->escapeHtml($item['sku']) ?></td>
+            <td><?= /* @noEscape */ $item['price'] ?></td>
+            <td><?= (float) $item['qty'] ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<p><?= $escaper->escapeHtml(__('Use your browser\'s Print command to print this page.')) ?></p>

@@ -1,0 +1,9 @@
+id: dependencies.b2b.replace
+class: decision
+description: "B2B package: left out, components 16 to 21 replace it"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Leave out; components 16 to 21 replace them; tables kept"
+check: "composer-proposal lists what was removed"
+gap: "Proposal only; components 16 to 21 are each partly built"

@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="commerce_companies" translate="label" sortOrder="360">
+            <label>Companies</label>
+        </tab>
+        <section id="btob" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Company Accounts</label>
+            <tab>commerce_companies</tab>
+            <resource>CommerceMigration_Company::companies</resource>
+            <group id="website_configuration" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>Company Accounts</label>
+                <field id="company_active" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Enable Company</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="default_b2b_payment_methods" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Default payment methods of companies</label>
+                <field id="applicable_payment_methods" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Only the methods chosen below</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="available_payment_methods" translate="label" type="multiselect" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Methods</label>
+                    <source_model>Magento\Payment\Model\Config\Source\Allmethods</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+            <group id="default_b2b_shipping_methods" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1"
+                   showInStore="1">
+                <label>Default shipping methods of companies</label>
+                <field id="applicable_shipping_methods" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Only the methods chosen below</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="available_shipping_methods" translate="label" type="multiselect" sortOrder="20" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Methods</label>
+                    <source_model>CommerceMigration\Company\Model\Source\Carriers</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+        </section>
+        <section id="company" translate="label" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Company Registration and Email</label>
+            <tab>commerce_companies</tab>
+            <resource>CommerceMigration_Company::companies</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>General</label>
+                <field id="allow_company_registration" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Allow Company Registration from the Storefront</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="email" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Email</label>
+                <field id="company_registration" translate="label" type="select" sortOrder="10" showInDefault="1"
+                       showInWebsite="1" showInStore="1">
+                    <label>Sender and recipient of company emails</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="company_registration_copy" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send a copy of new registrations to</label>
+                    <comment>Comma separated.</comment>
+                </field>
+            </group>
+        </section>
+        <section id="recaptcha_frontend">
+            <group id="type_for">
+                <field id="company_create" translate="label" type="select" sortOrder="200" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Enable for Create Company</label>
+                    <source_model>Magento\ReCaptchaAdminUi\Model\OptionSource\Type</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

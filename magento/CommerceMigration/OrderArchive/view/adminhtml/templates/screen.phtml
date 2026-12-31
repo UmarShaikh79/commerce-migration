@@ -1,0 +1,49 @@
+<?php
+/**
+ * @package CommerceMigration_OrderArchive
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\OrderArchive\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $hint = __('Which orders are archived, and after how long, follows the order archive settings.'); ?>
+<p><?= $escaper->escapeHtml($hint) ?></p>
+<form action="<?= $escaper->escapeUrl($block->getUrl('archiveadmin/manage/save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Archive now')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Order'), __('Date'), __('Customer'), __('Total'), __('Status'), ''] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getOrders() as $order): ?>
+            <?php $link = $block->getUrl('sales/order/view', ['order_id' => $order['entity_id']]); ?>
+            <tr>
+                <td><a href="<?= $escaper->escapeUrl($link) ?>">
+                    <?= $escaper->escapeHtml((string) $order['increment_id']) ?></a></td>
+                <td><?= $escaper->escapeHtml((string) $order['created_at']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $order['customer_name']) ?></td>
+                <td><?= $escaper->escapeHtml(number_format((float) $order['grand_total'], 2)) ?></td>
+                <td><?= $escaper->escapeHtml((string) $order['status']) ?></td>
+                <td>
+                    <form action="<?= $escaper->escapeUrl($block->getUrl('archiveadmin/manage/delete')) ?>"
+                          method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="order_id" value="<?= (int) $order['entity_id'] ?>">
+                        <button type="submit" class="action-secondary">
+                            <?= $escaper->escapeHtml(__('Restore')) ?></button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

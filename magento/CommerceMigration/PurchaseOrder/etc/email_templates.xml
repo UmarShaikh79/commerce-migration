@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="sales_email_purchase_order_notification_purchase_order_approval_request" label="Purchase order requires approval"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_approval_required" label="Your purchase order requires approval"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_approval_required_payment_details" label="Your purchase order requires approval, then payment"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_auto_approved" label="Your purchase order was approved automatically"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_auto_approved_payment_details" label="Your purchase order was approved and needs payment"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_approved" label="Your purchase order was approved"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_approved_payment_details" label="Your purchase order was approved and needs payment"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_rejected" label="Your purchase order was rejected"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_comment_added" label="Comment on your purchase order"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+    <template id="sales_email_purchase_order_notification_purchase_order_order_place_failed" label="Your order could not be placed"
+              file="notice.html" type="html" module="CommerceMigration_PurchaseOrder" area="frontend"/>
+</config>

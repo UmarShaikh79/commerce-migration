@@ -1,0 +1,61 @@
+# The six staged entities: where the id lives, which tables gain an id column, and which columns keep their
+# name but change meaning. A table outside this list that uses row_id stops the conversion.
+catalog_product_entity:
+  id: entity_id
+  sequence: sequence_product
+  add_id:
+    - catalog_product_entity_datetime
+    - catalog_product_entity_decimal
+    - catalog_product_entity_gallery
+    - catalog_product_entity_int
+    - catalog_product_entity_media_gallery_value
+    - catalog_product_entity_media_gallery_value_to_entity
+    - catalog_product_entity_text
+    - catalog_product_entity_tier_price
+    - catalog_product_entity_varchar
+    - magento_giftcard_amount
+  translate:
+    catalog_product_link: product_id
+    catalog_product_option: product_id
+    catalog_product_relation: parent_id
+    catalog_product_super_attribute: product_id
+    catalog_product_super_link: parent_id
+    catalog_product_bundle_option: parent_id
+    catalog_product_bundle_selection: parent_product_id
+    catalog_product_bundle_selection_price: parent_product_id
+    downloadable_link: product_id
+    downloadable_sample: product_id
+  # The product types a parent column may point at. Another type means the column does not hold what we think.
+  types:
+    catalog_product_super_attribute: [configurable]
+    catalog_product_super_link: [configurable]
+    catalog_product_bundle_option: [bundle]
+    catalog_product_bundle_selection: [bundle]
+    catalog_product_bundle_selection_price: [bundle]
+    downloadable_link: [downloadable]
+    downloadable_sample: [downloadable]
+catalog_category_entity:
+  id: entity_id
+  sequence: sequence_catalog_category
+  add_id:
+    - catalog_category_entity_datetime
+    - catalog_category_entity_decimal
+    - catalog_category_entity_int
+    - catalog_category_entity_text
+    - catalog_category_entity_varchar
+cms_page:
+  id: page_id
+  sequence: sequence_cms_page
+  add_id: [cms_page_store]
+cms_block:
+  id: block_id
+  sequence: sequence_cms_block
+  add_id: [cms_block_store]
+catalogrule:
+  id: rule_id
+  sequence: sequence_catalogrule
+  add_id: [catalogrule_website, catalogrule_customer_group]
+salesrule:
+  id: rule_id
+  sequence: sequence_salesrule
+  add_id: [salesrule_website, salesrule_customer_group, salesrule_label, salesrule_product_attribute]

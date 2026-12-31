@@ -1,0 +1,26 @@
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+.cms-tree-bar, .cms-tree-actions { margin: 0 0 20px; }
+.cms-tree-bar select, .cms-tree-actions button { margin-right: 10px; }
+.cms-tree-columns { display: flex; gap: 30px; margin-bottom: 20px; }
+.cms-tree-main { flex: 1; }
+.cms-tree-side { width: 360px; }
+.cms-tree-list { list-style: none; margin: 0; }
+.cms-tree-list .cms-tree-list { margin-left: 26px; }
+.cms-tree-gap { height: 6px; }
+.cms-tree-gap.over { background: #007bdb; }
+.cms-tree-row { align-items: center; border: 1px solid #ccc; cursor: move; display: flex; gap: 8px; padding: 4px 8px; }
+.cms-tree-row.folder { background: #f8f8f8; }
+.cms-tree-row.selected { border-color: #eb5202; }
+.cms-tree-row.over { border-color: #007bdb; }
+.cms-tree-title { font-weight: 600; }
+.cms-tree-url { color: #777; flex: 1; }
+.cms-tree-note { color: #777; }
+.cms-tree-pages { margin: 10px 0; max-height: 240px; overflow: auto; }
+.cms-tree-pages label { display: block; }
+.cms-tree-pages input { margin-right: 6px; }
+.cms-tree-field { display: flex; flex-direction: column; margin-bottom: 8px; }
+.cms-tree fieldset { border: 0; margin: 20px 0 0; padding: 0; }

@@ -1,0 +1,9 @@
+id: dependencies.cloud.keep_used
+class: decision
+description: "Require directly if config.php enables it, else leave out"
+page: "03"
+status: built
+when: "A test copy is prepared"
+action: "Require directly if config.php enables it, else leave out"
+check: "Each enabled Cloud module stays required"
+gap: none

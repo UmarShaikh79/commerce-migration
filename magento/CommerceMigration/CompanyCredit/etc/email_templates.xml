@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="company_email_credit_allocated_email_template" label="Company credit allocated" file="credit_allocated.html" type="html"
+              module="CommerceMigration_CompanyCredit" area="frontend"/>
+    <template id="company_email_credit_updated_email_template" label="Company credit limit updated" file="credit_updated.html" type="html"
+              module="CommerceMigration_CompanyCredit" area="frontend"/>
+    <template id="company_email_credit_reimbursed_email_template" label="Payment received on your company credit" file="credit_reimbursed.html" type="html"
+              module="CommerceMigration_CompanyCredit" area="frontend"/>
+    <template id="company_email_credit_refunded_email_template" label="Refund to your company credit" file="credit_refunded.html" type="html"
+              module="CommerceMigration_CompanyCredit" area="frontend"/>
+    <template id="company_email_credit_reverted_email_template" label="Amount returned to your company credit" file="credit_reverted.html" type="html"
+              module="CommerceMigration_CompanyCredit" area="frontend"/>
+</config>

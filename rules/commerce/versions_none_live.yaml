@@ -1,0 +1,9 @@
+id: commerce.versions.none_live
+class: decision
+description: "No live version: conversion stops"
+page: "01"
+status: built
+when: "Every version has ended (D: CMS blocks, price rules)"
+action: "Keep the latest version **disabled**, so the storefront does not change; export all"
+check: "Convert stops and changes nothing"
+gap: none

@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_versionscms_hierarchy_node" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Cms Hierarchy Node">
+        <column xsi:type="int" name="node_id" unsigned="true" identity="true" nullable="false"
+                comment="Node Id"/>
+        <column xsi:type="int" name="parent_node_id" unsigned="true" identity="false" nullable="true"
+                comment="Parent Node Id"/>
+        <column xsi:type="smallint" name="page_id" unsigned="false" identity="false" nullable="true"
+                comment="Page Id"/>
+        <column xsi:type="varchar" name="identifier" length="100" nullable="true"
+                comment="Identifier"/>
+        <column xsi:type="varchar" name="label" length="255" nullable="true"
+                comment="Label"/>
+        <column xsi:type="smallint" name="level" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Level"/>
+        <column xsi:type="int" name="sort_order" unsigned="false" identity="false" nullable="false"
+                comment="Sort Order"/>
+        <column xsi:type="varchar" name="request_url" length="255" nullable="true"
+                comment="Request Url"/>
+        <column xsi:type="varchar" name="xpath" length="255" nullable="true"
+                comment="Xpath"/>
+        <column xsi:type="varchar" name="scope" length="8" nullable="false"
+                comment="Scope: default|website|store"/>
+        <column xsi:type="int" name="scope_id" unsigned="true" identity="false" nullable="false"
+                comment="Scope Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="node_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MAGENTO_VERSIONSCMS_HIERARCHY_NODE_REQUEST_URL_SCOPE_SCOPE_ID">
+            <column name="request_url"/>
+            <column name="scope"/>
+            <column name="scope_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_12C2962523CC7EF2EA73AD4121B5DBFF"
+                    table="magento_versionscms_hierarchy_node" column="page_id"
+                    referenceTable="cms_page" referenceColumn="page_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FK_A3B35A9AC57609C4C249DF3969C40F6F"
+                    table="magento_versionscms_hierarchy_node" column="parent_node_id"
+                    referenceTable="magento_versionscms_hierarchy_node" referenceColumn="node_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_VERSIONSCMS_HIERARCHY_NODE_PARENT_NODE_ID" indexType="btree">
+            <column name="parent_node_id"/>
+        </index>
+        <index referenceId="MAGENTO_VERSIONSCMS_HIERARCHY_NODE_PAGE_ID" indexType="btree">
+            <column name="page_id"/>
+        </index>
+    </table>
+    <table name="magento_versionscms_hierarchy_metadata" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Cms Hierarchy Metadata">
+        <column xsi:type="int" name="node_id" unsigned="true" identity="false" nullable="false"
+                comment="Node Id"/>
+        <column xsi:type="smallint" name="meta_first_last" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Meta First Last"/>
+        <column xsi:type="smallint" name="meta_next_previous" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Meta Next Previous"/>
+        <column xsi:type="smallint" name="meta_chapter" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Meta Chapter"/>
+        <column xsi:type="smallint" name="meta_section" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Meta Section"/>
+        <column xsi:type="smallint" name="meta_cs_enabled" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Meta Cs Enabled"/>
+        <column xsi:type="smallint" name="pager_visibility" unsigned="true" identity="false" nullable="true"
+                comment="Pager Visibility"/>
+        <column xsi:type="smallint" name="pager_frame" unsigned="true" identity="false" nullable="true"
+                comment="Pager Frame"/>
+        <column xsi:type="smallint" name="pager_jump" unsigned="true" identity="false" nullable="true"
+                comment="Pager Jump"/>
+        <column xsi:type="smallint" name="menu_visibility" unsigned="true" identity="false" nullable="true"
+                comment="Menu Visibility"/>
+        <column xsi:type="smallint" name="menu_excluded" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Menu Excluded"/>
+        <column xsi:type="varchar" name="menu_layout" length="50" nullable="true"
+                comment="Menu Layout"/>
+        <column xsi:type="smallint" name="menu_brief" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Menu Brief"/>
+        <column xsi:type="smallint" name="menu_levels_down" unsigned="true" identity="false" nullable="true"
+                comment="Menu Levels Down"/>
+        <column xsi:type="smallint" name="menu_ordered" unsigned="true" identity="false" nullable="true"
+                comment="Menu Ordered"/>
+        <column xsi:type="varchar" name="menu_list_type" length="50" nullable="true"
+                comment="Menu List Type"/>
+        <column xsi:type="smallint" name="top_menu_visibility" unsigned="true" identity="false" nullable="true"
+                comment="Top Menu Visibility"/>
+        <column xsi:type="smallint" name="top_menu_excluded" unsigned="true" identity="false" nullable="true"
+                comment="Top Menu Excluded"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="node_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_84B971B6459D9D0BADDD779EBDDFD6A3"
+                    table="magento_versionscms_hierarchy_metadata" column="node_id"
+                    referenceTable="magento_versionscms_hierarchy_node" referenceColumn="node_id" onDelete="CASCADE"/>
+    </table>
+    <table name="magento_versionscms_hierarchy_lock" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Cms Hierarchy Lock">
+        <column xsi:type="int" name="lock_id" unsigned="true" identity="true" nullable="false"
+                comment="Lock Id"/>
+        <column xsi:type="int" name="user_id" unsigned="true" identity="false" nullable="false"
+                comment="User Id"/>
+        <column xsi:type="varchar" name="user_name" length="50" nullable="true"
+                comment="User Name"/>
+        <column xsi:type="varchar" name="session_id" length="50" nullable="true"
+                comment="Session Id"/>
+        <column xsi:type="int" name="started_at" unsigned="true" identity="false" nullable="false"
+                comment="Started At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="lock_id"/>
+        </constraint>
+    </table>
+    <table name="magento_versionscms_increment" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Cms Increment">
+        <column xsi:type="int" name="increment_id" unsigned="true" identity="true" nullable="false"
+                comment="Increment Id"/>
+        <column xsi:type="int" name="increment_type" unsigned="false" identity="false" nullable="false"
+                comment="Increment Type"/>
+        <column xsi:type="int" name="increment_node" unsigned="true" identity="false" nullable="false"
+                comment="Increment Node"/>
+        <column xsi:type="int" name="increment_level" unsigned="true" identity="false" nullable="false"
+                comment="Increment Level"/>
+        <column xsi:type="int" name="last_id" unsigned="true" identity="false" nullable="false"
+                comment="Last Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="increment_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="UNQ_BE1CCB76CE284DD3ED440DB79C46FF2F">
+            <column name="increment_type"/>
+            <column name="increment_node"/>
+            <column name="increment_level"/>
+        </constraint>
+    </table>
+    <table name="cms_page" resource="default">
+        <column xsi:type="smallint" name="website_root" unsigned="true" nullable="false" default="1"
+                comment="Website Root"/>
+    </table>
+</schema>

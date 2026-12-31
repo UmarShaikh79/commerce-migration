@@ -1,0 +1,91 @@
+#!/usr/bin/env php
+<?php
+/**
+ * @package CommerceMigration
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+declare(strict_types=1);
+
+use CommerceMigration\Service\Ai\LocalEndpointGuard;
+use CommerceMigration\Service\Ai\OllamaClient;
+use CommerceMigration\Service\Assess\AssessFactory;
+use CommerceMigration\Command\ConvertCommand;
+use CommerceMigration\Command\StatusCommand;
+use CommerceMigration\Service\Convert\ConvertFactory;
+use CommerceMigration\Command\ApplyCommand;
+use CommerceMigration\Command\SecurityCommand;
+use CommerceMigration\Command\ServeCommand;
+use CommerceMigration\Mapper\Safety\SettingEntryMapper;
+use CommerceMigration\Service\Safety\EnvironmentAddresses;
+use CommerceMigration\Service\Safety\NetworkBlock;
+use CommerceMigration\Service\Safety\ProjectConfiguration;
+use CommerceMigration\Service\Security\PatchCheckService;
+use CommerceMigration\Service\Apply\ApplyPatchService;
+use CommerceMigration\Service\Apply\ProcessRunner;
+use CommerceMigration\Service\Code\CodeFactory;
+use CommerceMigration\Service\Stage\StageStore;
+use CommerceMigration\Service\Store\StoreFactory;
+use CommerceMigration\Service\Upgrade\UpgradeFactory;
+use CommerceMigration\Service\Verify\VerifyFactory;
+use CommerceMigration\Service\Handover\HandoverFactory;
+use CommerceMigration\Service\Guide\GuideFactory;
+use CommerceMigration\Service\Shell\ShellFactory;
+use Symfony\Component\Console\Application;
+use Symfony\Component\Console\Input\ArgvInput;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$projectDir = dirname(__DIR__);
+
+$assessFactory = new AssessFactory();
+$assessCommand = $assessFactory->createCommand($projectDir);
+$application = new Application('commerce-migration');
+$application->add($assessCommand);
+$endpointGuard = new LocalEndpointGuard();
+$modelClient = new OllamaClient($endpointGuard);
+$codeFactory = new CodeFactory();
+$codeCommand = $codeFactory->createCommand($projectDir, $modelClient);
+$application->add($codeCommand);
+$application->add(new ApplyCommand(new ApplyPatchService(new ProcessRunner(), PHP_BINARY)));
+$verifyFactory = new VerifyFactory();
+$verifyCommand = $verifyFactory->createCommand($projectDir);
+$application->add($verifyCommand);
+$copyCommand = $verifyFactory->createCopyCommand($projectDir);
+$application->add($copyCommand);
+$stageStore = new StageStore();
+$statusCommand = new StatusCommand($stageStore);
+$application->add($statusCommand);
+$convertFactory = new ConvertFactory($projectDir);
+$convertCommand = new ConvertCommand($convertFactory);
+$application->add($convertCommand);
+$upgradeFactory = new UpgradeFactory();
+$upgradeCommand = $upgradeFactory->createCommand($projectDir);
+$application->add($upgradeCommand);
+
+$application->add(new SecurityCommand(new PatchCheckService()));
+$application->add(new ServeCommand(
+    new ProjectConfiguration(new SettingEntryMapper()),
+    new NetworkBlock(new EnvironmentAddresses()),
+    dirname(__DIR__) . '/resources/serve-router.php',
+    PHP_BINARY
+));
+$application->add((new GuideFactory())->createCommand());
+$application->add((new ShellFactory())->createCommand($modelClient));
+$handoverFactory = new HandoverFactory();
+$application->addCommands($handoverFactory->createCommands($modelClient));
+$storeFactory = new StoreFactory();
+$application->addCommands($storeFactory->createCommands($projectDir));
+
+// `migrate` alone, or with a working folder, opens the conversation window.
+$arguments = $_SERVER['argv'];
+$words = array_values(array_filter(array_slice($arguments, 1), static fn (string $word): bool => !str_starts_with($word, '-')));
+$first = $words[0] ?? '';
+$isFolder = !$application->has($first) && (is_dir($first) || str_contains($first, '/'));
+$onlyLooks = array_intersect($arguments, ['-h', '--help', '-V', '--version']) !== [];
+if (!$onlyLooks && ($first === '' || $isFolder)) {
+    array_splice($arguments, 1, 0, 'shell');
+}
+
+$application->run(new ArgvInput($arguments));

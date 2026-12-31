@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Magento_GiftWrapping::magento_giftwrapping" title="Gift Wrapping" translate="title" module="CommerceMigration_GiftWrapping" sortOrder="30"
+             parent="Magento_Backend::other_settings" action="wrappingadmin/manage/index" resource="Magento_GiftWrapping::magento_giftwrapping"/>
+    </menu>
+</config>

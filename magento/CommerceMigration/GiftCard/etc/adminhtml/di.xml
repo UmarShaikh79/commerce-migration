@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="CommerceMigration\GiftCard\Model\ResourceModel\Account\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">magento_giftcardaccount</argument>
+            <argument name="resourceModel" xsi:type="string">CommerceMigration\GiftCard\Model\ResourceModel\Account</argument>
+        </arguments>
+    </type>
+    <virtualType name="Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\Pool">
+        <arguments>
+            <argument name="modifiers" xsi:type="array">
+                <item name="commerce_giftcard" xsi:type="array">
+                    <item name="class" xsi:type="string">CommerceMigration\GiftCard\Ui\DataProvider\Product\Modifier\GiftCard</item>
+                    <item name="sortOrder" xsi:type="number">200</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\Catalog\Controller\Adminhtml\Product\Initialization\Helper">
+        <plugin name="commerce_giftcard_removed_amounts" type="CommerceMigration\GiftCard\Plugin\KeepRemovedAmounts"/>
+    </type>
+    <type name="Magento\Sales\Controller\Adminhtml\Order\Edit\Index">
+        <plugin name="commerce_giftcard_explain_edit" type="CommerceMigration\GiftCard\Plugin\ExplainOrderEdit"/>
+    </type>
+    <type name="Magento\Sales\Block\Adminhtml\Order\Create\Data">
+        <plugin name="commerce_giftcard_order_box" type="CommerceMigration\GiftCard\Plugin\ShowOrderCreateBox"/>
+    </type>
+</config>

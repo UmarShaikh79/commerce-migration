@@ -1,0 +1,9 @@
+id: dependencies.hotfix.drop
+class: decision
+description: "Do not copy"
+page: "03"
+status: built
+when: "A test copy is prepared"
+action: "Do not copy; list each one for page 9"
+check: "Every hotfix is listed for page 9"
+gap: none

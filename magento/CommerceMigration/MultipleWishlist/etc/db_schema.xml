@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<!--
+    Commerce lets a customer keep several wish lists, each with a name and a visibility. Open Source allows one, by a
+    unique key. Without the key every list and item stays; the index of the same column stays for the foreign key.
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="wishlist">
+        <column xsi:type="varchar" name="name" nullable="true" length="255" comment="Wish List Name"/>
+        <column xsi:type="smallint" name="visibility" unsigned="false" nullable="true" identity="false"
+                default="0" comment="Wish List visibility type"/>
+        <constraint xsi:type="unique" referenceId="WISHLIST_CUSTOMER_ID" disabled="true"/>
+        <index referenceId="WISHLIST_CUSTOMER_ID" indexType="btree">
+            <column name="customer_id"/>
+        </index>
+    </table>
+</schema>

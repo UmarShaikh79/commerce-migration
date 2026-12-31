@@ -1,0 +1,9 @@
+id: settings.safety.cron
+class: automatic
+description: "Keep cron off until you start it"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Keep cron off until you start it"
+check: "bin/magento cron:run says cron is disabled; env.php turns cron_run off"
+gap: "none"

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <htmlContent name="commerce_rewardpoints" sortOrder="200">
+        <settings>
+            <wrapper>
+                <label translate="true">Reward Points</label>
+                <collapsible>true</collapsible>
+            </wrapper>
+        </settings>
+        <block name="commerce_rewardpoints_balance" class="CommerceMigration\RewardPoints\Block\Adminhtml\Customer\Tab"/>
+    </htmlContent>
+</form>

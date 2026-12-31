@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="order_totals">
+            <block class="CommerceMigration\GiftWrapping\Block\Totals" name="commerce.giftwrapping.totals"/>
+        </referenceBlock>
+        <referenceContainer name="order_additional_info">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.giftwrapping.order"
+                   template="CommerceMigration_GiftWrapping::order.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">CommerceMigration\GiftWrapping\ViewModel\OrderOptions</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

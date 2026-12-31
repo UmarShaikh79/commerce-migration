@@ -1,0 +1,9 @@
+id: settings.config.keep
+class: automatic
+description: "Keep path, scope and value"
+page: "06"
+status: partly
+when: "Configuration of Open Source, extensions or our components; config.php scopes and locked values"
+action: "Keep path, scope and value; Keep"
+check: "Row count of core_config_data is unchanged"
+gap: "upgrade compares core_config_data and fails on a lost row; locked values in config.php are not compared"

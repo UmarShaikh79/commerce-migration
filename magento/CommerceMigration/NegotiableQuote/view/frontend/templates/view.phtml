@@ -1,0 +1,145 @@
+<?php
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\NegotiableQuote\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $quote = $viewModel->getQuote(); ?>
+<?php $id = (int) $quote['quote_id']; ?>
+<?php $currency = $quote['quote_currency_code']; ?>
+<?php $editable = $viewModel->may($quote, 'send'); ?>
+<?php $listPrices = $viewModel->getListPrices($id); ?>
+<?php $post = fn (string $action) => $block->getUrl('quotes/quote/' . $action); ?>
+<h2>
+    <?= $escaper->escapeHtml($quote['quote_name']) ?>:
+    <?= $escaper->escapeHtml($viewModel->label($quote['status'])) ?>
+</h2>
+<?php if ($quote['expiration_period'] > '1000-01-01'): ?>
+    <p><?= $escaper->escapeHtml(__('Valid until %1.', $quote['expiration_period'])) ?></p>
+<?php endif; ?>
+<form class="form" method="post" enctype="multipart/form-data" action="<?= $escaper->escapeUrl($post('save')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="id" value="<?= (int) $id ?>">
+    <table class="data table">
+        <thead>
+        <tr>
+            <?php foreach ([__('SKU'), __('Product'), __('List price'), __('Price'), __('Quantity'),
+                __('Remove')] as $heading): ?>
+                <th><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($viewModel->getItems($id) as $item): ?>
+            <?php $itemId = (int) $item->getId(); ?>
+            <?php $price = $item->getCustomPrice() ?? $item->getCalculationPrice(); ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($item->getSku()) ?></td>
+                <td><?= $escaper->escapeHtml($item->getName()) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->price($listPrices[$itemId] ?? $price, $currency)) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->price($price, $currency)) ?></td>
+                <td>
+                    <?php if ($editable): ?>
+                        <input class="input-text" type="number" min="0" step="any" name="qty[<?= (int) $itemId ?>]"
+                               value="<?= (float) $item->getQty() ?>">
+                    <?php else: ?>
+                        <?= (float) $item->getQty() ?>
+                    <?php endif; ?>
+                </td>
+                <td>
+                    <?php if ($editable): ?>
+                        <input type="checkbox" name="remove[]" value="<?= (int) $itemId ?>">
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    <p>
+        <?php $total = $viewModel->price($quote['original_total_price'], $currency); ?>
+        <?= $escaper->escapeHtml(__('Total before any offer: %1', $total)) ?>
+    </p>
+    <?php if ($quote['negotiated_total_price'] !== null): ?>
+        <p><strong><?= $escaper->escapeHtml(__(
+            'Offered total: %1',
+            $viewModel->price($quote['negotiated_total_price'], $currency)
+        )) ?></strong></p>
+    <?php endif; ?>
+    <?php if ($quote['shipping_price'] !== null): ?>
+        <p><?= $escaper->escapeHtml(__(
+            'Proposed shipping price: %1',
+            $viewModel->price($quote['shipping_price'], $currency)
+        )) ?></p>
+    <?php endif; ?>
+    <p><?= $escaper->escapeHtml(__('Ships to: %1', $viewModel->getShippingAddress($id) ?: __('not chosen yet'))) ?></p>
+    <?php if ($editable): ?>
+        <fieldset class="fieldset">
+            <div class="field">
+                <label class="label" for="address-id">
+                    <span><?= $escaper->escapeHtml(__('Change the shipping address')) ?></span></label>
+                <div class="control">
+                    <select id="address-id" name="address_id">
+                        <option value="0"><?= $escaper->escapeHtml(__('Keep as it is')) ?></option>
+                        <?php foreach ($viewModel->getAddresses() as $addressId => $line): ?>
+                            <option value="<?= (int) $addressId ?>"><?= $escaper->escapeHtml($line) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label class="label" for="comment"><span><?= $escaper->escapeHtml(__('Message')) ?></span></label>
+                <div class="control"><textarea id="comment" name="comment" rows="3"></textarea></div>
+            </div>
+            <div class="field">
+                <label class="label" for="files"><span><?= $escaper->escapeHtml(__('Files')) ?></span></label>
+                <div class="control"><input id="files" type="file" name="files[]" multiple
+                                            accept="<?= $escaper->escapeHtmlAttr($viewModel->getAccept()) ?>"></div>
+            </div>
+        </fieldset>
+        <button type="submit" class="action secondary"><?= $escaper->escapeHtml(__('Save changes')) ?></button>
+        <button type="submit" class="action primary" name="send" value="1">
+            <?= $escaper->escapeHtml(__('Send to the store')) ?></button>
+    <?php endif; ?>
+</form>
+<?php
+$buttons = [
+    'accept' => ['checkout', __('Go to checkout')],
+    'close' => ['close', __('Close the quote')],
+    'delete' => ['delete', __('Delete the quote')],
+];
+?>
+<?php foreach ($buttons as $action => [$permission, $text]): ?>
+    <?php if ($viewModel->may($quote, $permission)): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($post($action)) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="id" value="<?= (int) $id ?>">
+            <button type="submit" class="action secondary"><?= $escaper->escapeHtml($text) ?></button>
+        </form>
+    <?php endif; ?>
+<?php endforeach; ?>
+<h3><?= $escaper->escapeHtml(__('Messages')) ?></h3>
+<?php foreach ($viewModel->getComments($id) as $comment): ?>
+    <p>
+        <?php $author = (int) $comment['creator_type'] === 3 ? __('Buyer') : __('Store'); ?>
+        <?= $escaper->escapeHtml($author . ', ' . $comment['created_at'] . ': ' . $comment['comment']) ?>
+        <?php foreach ($comment['files'] as $file): ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl(
+                'quotes/quote/download',
+                ['file' => $file['attachment_id']]
+            )) ?>"><?= $escaper->escapeHtml($file['file_name']) ?></a>
+        <?php endforeach; ?>
+    </p>
+<?php endforeach; ?>
+<h3><?= $escaper->escapeHtml(__('History')) ?></h3>
+<?php foreach ($viewModel->getHistory($id) as $line): ?>
+    <p>
+        <?php $author = $line['is_seller'] ? __('Store') : __('Buyer'); ?>
+        <?= $escaper->escapeHtml($line['created_at'] . ' ' . $author . ': ' . $viewModel->label($line['status'])) ?>
+    </p>
+<?php endforeach; ?>

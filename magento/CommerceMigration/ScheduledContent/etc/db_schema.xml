@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_ScheduledContent
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="commerce_scheduled_update" resource="default" engine="innodb" comment="Scheduled updates">
+        <column xsi:type="int" name="update_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Description"/>
+        <column xsi:type="datetime" name="start_at" nullable="false" comment="Start, in UTC"/>
+        <column xsi:type="datetime" name="end_at" nullable="true" comment="End, in UTC"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="waiting" comment="Status"/>
+        <column xsi:type="text" name="message" nullable="true" comment="Why it failed, or what to check"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="update_id"/>
+        </constraint>
+        <index referenceId="COMMERCE_SCHEDULED_UPDATE_STATUS_START_AT" indexType="btree">
+            <column name="status"/>
+            <column name="start_at"/>
+        </index>
+    </table>
+    <table name="commerce_scheduled_update_change" resource="default" engine="innodb" comment="Changes of updates">
+        <column xsi:type="int" name="change_id" unsigned="true" nullable="false" identity="true" comment="Id"/>
+        <column xsi:type="int" name="update_id" unsigned="true" nullable="false" comment="Update"/>
+        <column xsi:type="varchar" name="entity_type" length="32" nullable="false" comment="Kind of thing"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" comment="Which one"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="varchar" name="field" length="128" nullable="false" comment="Field"/>
+        <column xsi:type="mediumtext" name="value" nullable="true" comment="New value"/>
+        <column xsi:type="mediumtext" name="old_value" nullable="true" comment="Value before the start"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="change_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="COMMERCE_SCHEDULED_UPDATE_CHANGE_FIELD">
+            <column name="update_id"/>
+            <column name="entity_type"/>
+            <column name="entity_id"/>
+            <column name="store_id"/>
+            <column name="field"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="COMMERCE_SCHEDULED_UPDATE_CHANGE_UPDATE_ID"
+                    table="commerce_scheduled_update_change" column="update_id"
+                    referenceTable="commerce_scheduled_update" referenceColumn="update_id" onDelete="CASCADE"/>
+        <index referenceId="COMMERCE_SCHEDULED_UPDATE_CHANGE_ENTITY" indexType="btree">
+            <column name="entity_type"/>
+            <column name="entity_id"/>
+        </index>
+    </table>
+</schema>

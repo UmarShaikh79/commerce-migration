@@ -1,0 +1,63 @@
+<?php
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CompanyCredit\Block\Account\CompanyCredit $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $credit = $block->getCredit(); ?>
+<dl>
+    <dt><?= $escaper->escapeHtml(__('Outstanding balance')) ?></dt>
+    <dd><?= $escaper->escapeHtml($block->price($credit->getBalance())) ?></dd>
+    <dt><?= $escaper->escapeHtml(__('Available credit')) ?></dt>
+    <dd><?= $escaper->escapeHtml($block->price($credit->getAvailable())) ?></dd>
+    <dt><?= $escaper->escapeHtml(__('Credit limit')) ?></dt>
+    <dd><?= $escaper->escapeHtml($block->price((float) $credit->getLimit())) ?></dd>
+</dl>
+<?php $history = $block->getHistory(); ?>
+<?php if ($history): ?>
+    <table class="data table">
+        <thead>
+        <tr>
+            <?php foreach (['Date', 'Operation', 'Amount', 'Outstanding Balance', 'Available Credit',
+                'Credit Limit', 'Custom Reference Number', 'Updated By'] as $title): ?>
+                <th><?= $escaper->escapeHtml(__($title)) ?></th>
+            <?php endforeach; ?>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($history as $entry): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($block->formatDate($entry->getDate())) ?></td>
+                <td>
+                    <?= $escaper->escapeHtml($entry->getOperation()) ?>
+                    <div><?= /* @noEscape */ nl2br($escaper->escapeHtml($entry->getComment())) ?></div>
+                </td>
+                <?php $amount = $block->money($entry->getCreditAmount(), $entry->getCurrency()); ?>
+                <td>
+                    <?= $escaper->escapeHtml($amount) ?>
+                    <?php if ($entry->getDisplayRate() !== ''): ?>
+                        <?php $paid = $block->money($entry->getOperationAmount(), $entry->getAmountCurrency()); ?>
+                        (<?= $escaper->escapeHtml($paid) ?>)<br>
+                        <?= $escaper->escapeHtml($entry->getCurrency() . '/' . $entry->getAmountCurrency()) ?>:
+                        <?= $escaper->escapeHtml($entry->getDisplayRate()) ?>
+                    <?php endif; ?>
+                </td>
+                <td><?= $escaper->escapeHtml($block->money($entry->getBalance(), $entry->getCurrency())) ?></td>
+                <td><?= $escaper->escapeHtml($block->money($entry->getAvailable(), $entry->getCurrency())) ?></td>
+                <td><?= $escaper->escapeHtml($block->money($entry->getLimit(), $entry->getCurrency())) ?></td>
+                <td><?= $escaper->escapeHtml($entry->getReference()) ?></td>
+                <td><?= $escaper->escapeHtml($entry->getActor()) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php $pages = $block->getPages() > 1 ? $block->getPages() : 0; ?>
+    <?php for ($page = 1; $page <= $pages; $page++): ?>
+        <?php $link = $block->getUrl('*/*/*', ['_query' => ['p' => $page]]); ?>
+        <a href="<?= $escaper->escapeUrl($link) ?>"><?= (int) $page ?></a>
+    <?php endfor; ?>
+<?php endif; ?>

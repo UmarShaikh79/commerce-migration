@@ -1,0 +1,9 @@
+id: shipping.custom.port
+class: ai_assisted
+description: "Change under page 4"
+page: "08"
+status: partly
+when: "A test copy is prepared"
+action: "Change under page 4"
+check: "A rate is returned for a test cart"
+gap: "Found by its settings and listed; only its row_id lines get a proposal"

@@ -1,0 +1,9 @@
+id: extensions.row_id
+class: decision
+description: "Use a fixed vendor version"
+page: "05"
+status: partly
+when: "row_id used without the link field"
+action: "Use a fixed vendor version; otherwise a reviewed patch file written by a person"
+check: "The extension compiles and its pages work"
+gap: "Found and reported; the fixed version or patch is by hand"

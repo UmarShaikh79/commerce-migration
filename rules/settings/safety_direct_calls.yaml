@@ -1,0 +1,9 @@
+id: settings.safety.direct_calls
+class: automatic
+description: "List the modules that send mail or connect to servers in their own code"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "List the modules that send mail or connect to servers in their own code"
+check: "safety-outside-calls.txt names them"
+gap: "none"

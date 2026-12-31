@@ -1,0 +1,9 @@
+id: payment.token.keep
+class: automatic
+description: "Keep rows"
+page: "07"
+status: partly
+when: "A test copy is prepared"
+action: "Keep rows; same gateway account and encryption key"
+check: "A saved card can be used on a test copy"
+gap: "Rows are kept; not tested"

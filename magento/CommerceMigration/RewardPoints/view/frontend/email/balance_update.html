@@ -1,0 +1,19 @@
+<!--@subject {{trans "Your reward points at %store_name" store_name=$store.frontend_name}} @-->
+<!--@vars {
+"var customer_name":"Customer name",
+"var points_balance":"Points now",
+"var reward_amount_now":"Worth now",
+"var reward_amount_was":"Worth before",
+"var reward_pts_change":"Change",
+"var reward_pts_was":"Points before",
+"var update_message":"Reason",
+"var update_comment":"Comment",
+"var unsubscription_url":"Unsubscribe link",
+"var store.frontend_name":"Store name"
+} @-->
+{{template config_path="design/email/header_template"}}
+<p class="greeting">{{trans "Hello %name," name=$customer_name}}</p>
+<p>{{trans "Your balance is now %points_balance points." points_balance=$points_balance}}
+    <a href="{{store url=""}}">{{var store.frontend_name}}</a></p>
+<p><a href="{{var unsubscription_url}}">{{trans "Stop these emails"}}</a></p>
+{{template config_path="design/email/footer_template"}}

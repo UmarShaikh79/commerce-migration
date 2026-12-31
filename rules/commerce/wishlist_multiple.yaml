@@ -1,0 +1,9 @@
+id: commerce.wishlist.multiple
+class: decision
+description: "Keep every wish list; lift the one-per-customer key"
+page: "01"
+status: partly
+when: "A customer has more than one wish list, or the store has multiple wish lists switched on"
+action: "Keep every list and item; add our module, which lifts the one-per-customer key and lets shoppers and admins use several lists (page 35)"
+check: "upgrade installs the module only for such a store, and every wishlist row is still there"
+gap: "assess does not report it yet"

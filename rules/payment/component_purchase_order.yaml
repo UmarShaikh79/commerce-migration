@@ -1,0 +1,9 @@
+id: payment.component.purchase_order
+class: automatic
+description: "Component 20"
+page: "07"
+status: partly
+when: "A test copy is prepared"
+action: "Component 20; the plain Open Source method is not a replacement"
+check: "Go-live stops while the component is missing"
+gap: "The buyer places the approved order; no emails or API"

@@ -1,0 +1,22 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Returns\ViewModel\Pages $viewModel */
+$viewModel = $block->getData('view_model');
+$order = $viewModel->getReturnable() ? $viewModel->getOrder() : null;
+?>
+<?php if ($order !== null): ?>
+    <?php $url = $block->getUrl('returns/request/create', ['order_id' => $order->getEntityId()]); ?>
+    <p><a class="action secondary" href="<?= $escaper->escapeUrl($url) ?>">
+        <?= $escaper->escapeHtml(__('Return items')) ?></a></p>
+<?php endif; ?>
+<?php if ($viewModel->getOrder() !== null && $viewModel->getReturns()): ?>
+    <p><a href="<?= $escaper->escapeUrl($block->getUrl('returns/request/index')) ?>">
+        <?= $escaper->escapeHtml(__('View your returns')) ?></a></p>
+<?php endif; ?>

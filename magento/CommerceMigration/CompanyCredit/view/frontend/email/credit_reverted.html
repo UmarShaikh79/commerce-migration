@@ -1,0 +1,7 @@
+<!--@subject {{trans "Order %order_id reverted" order_id=$companyCredit.orderId}} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Dear %name," name=$companyCredit.customerName}}</p>
+<p>{{trans "%amount of order %order has been returned to the credit of %company_name." amount=$companyCredit.operationAmount order=$companyCredit.orderId company_name=$companyCredit.companyName}}</p>
+<p>{{trans "Outstanding balance: %balance" balance=$companyCredit.outStandingBalance}}</p>
+<p>{{trans "The history of your credit operations is available on the Company Credit page."}}</p>
+{{template config_path="design/email/footer_template"}}

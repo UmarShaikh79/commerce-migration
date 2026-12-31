@@ -1,0 +1,22 @@
+<?php
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php /** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */ ?>
+<div class="admin__page-section admin__field admin__field-option field choice">
+    <input type="checkbox" id="commerce-rewardpoints-use" class="admin__control-checkbox">
+    <label for="commerce-rewardpoints-use" class="admin__field-label">
+        <?= $escaper->escapeHtml(__('Pay with the customer\'s reward points')) ?>
+    </label>
+</div>
+<?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag(
+    'onchange',
+    "order.loadArea(['totals', 'billing_method'], true, {'payment[use_reward_points]': this.checked ? 1 : 0})",
+    'input#commerce-rewardpoints-use'
+) ?>

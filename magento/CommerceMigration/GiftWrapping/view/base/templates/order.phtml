@@ -1,0 +1,22 @@
+<?php
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$lines = $block->getData('view_model')->getLines();
+if ($lines === []) {
+    return;
+}
+?>
+<div class="commerce-order-gift-options">
+    <strong><?= $escaper->escapeHtml(__('Gift Options')) ?></strong>
+    <ul>
+        <?php foreach ($lines as $line): ?>
+            <li><?= $escaper->escapeHtml($line) ?></li>
+        <?php endforeach; ?>
+    </ul>
+</div>

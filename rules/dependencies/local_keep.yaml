@@ -1,0 +1,9 @@
+id: dependencies.local.keep
+class: automatic
+description: "Local path package: kept"
+page: "03"
+status: built
+when: "A test copy is prepared"
+action: "Keep; requirements checked on page 4"
+check: "The package stays in the proposal"
+gap: "none"

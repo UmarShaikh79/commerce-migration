@@ -1,0 +1,66 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Returns\ViewModel\Pages $viewModel */
+$viewModel = $block->getData('view_model');
+$order = $viewModel->getOrder();
+$lines = $viewModel->getReturnable();
+$fields = $viewModel->getFields();
+?>
+<?php if (!$lines): ?>
+    <p><?= $escaper->escapeHtml(__('Nothing of this order can be returned.')) ?></p>
+    <?php return; ?>
+<?php endif; ?>
+<form class="commerce-return-form" method="post" enctype="multipart/form-data"
+      action="<?= $escaper->escapeUrl($block->getUrl('returns/request/save')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="order_id" value="<?= (int) $order->getEntityId() ?>">
+    <?php foreach ($lines as $itemId => $line): ?>
+        <fieldset class="fieldset">
+            <?php $title = __('%1 (%2), up to %3', $line['item']->getName(), $line['item']->getSku(), $line['qty']); ?>
+            <legend class="legend"><span><?= $escaper->escapeHtml($title) ?></span></legend>
+            <p><label><?= $escaper->escapeHtml(__('Quantity to Return')) ?><br>
+                <input type="number" min="0" step="any" max="<?= (float) $line['qty'] ?>"
+                       name="items[<?= (int) $itemId ?>][qty]"></label></p>
+            <?php foreach ($fields as $code => $field): ?>
+                <?php $name = 'items[' . (int) $itemId . '][' . $code . ']'; ?>
+                <?php $star = $field->required && $code !== 'reason_other' ? ' *' : ''; ?>
+                <p><label><?= $escaper->escapeHtml($field->label) ?><?= $escaper->escapeHtml($star) ?><br>
+                    <?php if (in_array($field->input, ['select', 'boolean'], true)): ?>
+                        <select name="<?= $escaper->escapeHtmlAttr($name) ?>">
+                            <option value=""></option>
+                            <?php $options = $field->input === 'boolean'
+                                ? [1 => __('Yes'), 0 => __('No')] : $field->options; ?>
+                            <?php foreach ($options as $value => $label): ?>
+                                <option value="<?= $escaper->escapeHtmlAttr((string) $value) ?>">
+                                    <?= $escaper->escapeHtml($label) ?></option>
+                            <?php endforeach; ?>
+                            <?php if ($code === 'reason' && isset($fields['reason_other'])): ?>
+                                <option value="other"><?= $escaper->escapeHtml(__('Other')) ?></option>
+                            <?php endif; ?>
+                        </select>
+                    <?php elseif ($field->input === 'textarea'): ?>
+                        <textarea name="<?= $escaper->escapeHtmlAttr($name) ?>" rows="3"></textarea>
+                    <?php elseif (in_array($field->input, ['image', 'file'], true)): ?>
+                        <input type="file" name="<?= $escaper->escapeHtmlAttr($code . '_' . (int) $itemId) ?>"
+                               accept=".jpg,.jpeg,.png,.gif,.pdf">
+                    <?php else: ?>
+                        <input type="<?= $field->input === 'date' ? 'date' : 'text' ?>"
+                               name="<?= $escaper->escapeHtmlAttr($name) ?>">
+                    <?php endif; ?>
+                </label></p>
+            <?php endforeach; ?>
+        </fieldset>
+    <?php endforeach; ?>
+    <p><label><?= $escaper->escapeHtml(__('Contact Email (if not the one of the order)')) ?><br>
+        <input type="email" name="contact_email"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Comments')) ?><br>
+        <textarea name="comment" rows="4"></textarea></label></p>
+    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Submit')) ?></span></button>
+</form>

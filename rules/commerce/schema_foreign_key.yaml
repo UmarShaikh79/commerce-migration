@@ -1,0 +1,9 @@
+id: commerce.schema.foreign_key
+class: automatic
+description: "The tool changes it itself"
+page: "01"
+status: built
+when: "An old foreign key, index or column is not in the Open Source schema"
+action: "The tool changes it itself; setup:upgrade will not"
+check: "Convert checks keys after the change; setup:upgrade finds nothing to drop"
+gap: "none"

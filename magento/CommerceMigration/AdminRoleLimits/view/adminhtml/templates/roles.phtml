@@ -1,0 +1,47 @@
+<?php
+/**
+ * @package CommerceMigration_AdminRoleLimits
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\AdminRoleLimits\ViewModel\Roles $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $websites = $viewModel->getWebsites(); ?>
+<p><?= $escaper->escapeHtml(__('Tick websites to hold a role to them. No tick means no limit.')) ?></p>
+<p><?= $escaper->escapeHtml(__(
+    'A limited admin can work with the orders, customers, products, categories and sales reports of those websites.'
+)) ?></p>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Role')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Websites')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getRoles() as $role): ?>
+            <?php $chosen = (int) $role['gws_is_all'] === 1 ? [] : explode(',', (string) $role['gws_websites']); ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $role['role_name']) ?></td>
+                <td>
+                    <form action="<?= $escaper->escapeUrl($block->getUrl('rolelimits/manage/save')) ?>" method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="role_id" value="<?= (int) $role['role_id'] ?>">
+                        <?php foreach ($websites as $id => $name): ?>
+                            <label style="margin-right: 1rem;">
+                                <input type="checkbox" name="websites[]" value="<?= (int) $id ?>"
+                                    <?= in_array((string) $id, $chosen, true) ? 'checked' : '' ?>>
+                                <?= $escaper->escapeHtml($name) ?>
+                            </label>
+                        <?php endforeach; ?>
+                        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

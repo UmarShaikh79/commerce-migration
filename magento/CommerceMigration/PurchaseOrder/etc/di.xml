@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\PurchaseOrder\Api\MyPurchaseOrdersInterface"
+                type="CommerceMigration\PurchaseOrder\Model\MyPurchaseOrders"/>
+    <type name="CommerceMigration\Company\Model\ResourcePool">
+        <arguments>
+            <argument name="resources" xsi:type="array">
+                <item name="po_all" xsi:type="string">Magento_PurchaseOrder::all</item>
+                <item name="po_view" xsi:type="string">Magento_PurchaseOrder::view_purchase_orders</item>
+                <item name="po_view_sub" xsi:type="string">Magento_PurchaseOrder::view_purchase_orders_for_subordinates</item>
+                <item name="po_view_company" xsi:type="string">Magento_PurchaseOrder::view_purchase_orders_for_company</item>
+                <item name="po_autoapprove" xsi:type="string">Magento_PurchaseOrder::autoapprove_purchase_order</item>
+                <item name="po_super" xsi:type="string">Magento_PurchaseOrderRule::super_approve_purchase_order</item>
+                <item name="po_view_rules" xsi:type="string">Magento_PurchaseOrderRule::view_approval_rules</item>
+                <item name="po_manage_rules" xsi:type="string">Magento_PurchaseOrderRule::manage_approval_rules</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

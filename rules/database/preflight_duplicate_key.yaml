@@ -1,0 +1,9 @@
+id: database.preflight.duplicate_key
+class: decision
+description: "Rows break a unique key: decide which to keep before converting"
+page: "02"
+status: built
+when: "Rows break a unique key"
+action: "Keep every row in the copy by making that key non-unique; you decide which rows stay before step 13"
+check: "copy needs --accept-non-unique and convert needs --keep-newest"
+gap: "none"

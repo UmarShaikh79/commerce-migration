@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/company/mine" method="GET">
+        <service class="CommerceMigration\Company\Api\MyCompanyInterface" method="getCompany"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/company/mine/users" method="GET">
+        <service class="CommerceMigration\Company\Api\MyCompanyInterface" method="getUsers"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/company/" method="GET">
+        <service class="CommerceMigration\Company\Api\CompanyApiInterface" method="getList"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/company/" method="POST">
+        <service class="CommerceMigration\Company\Api\CompanyApiInterface" method="save"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/:companyId" method="GET">
+        <service class="CommerceMigration\Company\Api\CompanyApiInterface" method="get"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/company/:companyId" method="PUT">
+        <service class="CommerceMigration\Company\Api\CompanyApiInterface" method="save"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/:companyId" method="DELETE">
+        <service class="CommerceMigration\Company\Api\CompanyApiInterface" method="delete"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/team/" method="GET">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="getList"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/team/:teamId" method="GET">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="get"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/team/:teamId" method="PUT">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="update"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/team/:teamId" method="DELETE">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="delete"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/team/:companyId" method="POST">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="create"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/hierarchy/:id" method="GET">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="getHierarchy"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/hierarchy/move/:id" method="PUT">
+        <service class="CommerceMigration\Company\Api\TeamApiInterface" method="move"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/role/" method="GET">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="getList"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/company/role/" method="POST">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="save"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/role/:roleId" method="GET">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="get"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+    <route url="/V1/company/role/:roleId" method="DELETE">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="delete"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/role/:id" method="PUT">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="save"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/assignRoles" method="PUT">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="assignRoles"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::save"/>
+        </resources>
+    </route>
+    <route url="/V1/company/role/:roleId/users" method="GET">
+        <service class="CommerceMigration\Company\Api\RoleApiInterface" method="getRoleUsers"/>
+        <resources>
+            <resource ref="CommerceMigration_Company::companies"/>
+        </resources>
+    </route>
+</routes>

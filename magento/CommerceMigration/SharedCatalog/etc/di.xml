@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\SharedCatalog\Api\Data\SharedCatalogInterface"
+                type="CommerceMigration\SharedCatalog\Model\Api\SharedCatalog"/>
+    <preference for="CommerceMigration\SharedCatalog\Api\Data\SharedCatalogSearchResultsInterface"
+                type="CommerceMigration\SharedCatalog\Model\Api\SharedCatalogSearchResults"/>
+    <preference for="CommerceMigration\SharedCatalog\Api\SharedCatalogRepositoryInterface"
+                type="CommerceMigration\SharedCatalog\Model\Api\SharedCatalogRepository"/>
+    <preference for="CommerceMigration\SharedCatalog\Api\CompanyManagementInterface"
+                type="CommerceMigration\SharedCatalog\Model\Api\CompanyManagement"/>
+    <preference for="CommerceMigration\SharedCatalog\Api\ProductManagementInterface"
+                type="CommerceMigration\SharedCatalog\Model\Api\ProductManagement"/>
+    <preference for="CommerceMigration\SharedCatalog\Api\CategoryManagementInterface"
+                type="CommerceMigration\SharedCatalog\Model\Api\CategoryManagement"/>
+    <type name="Magento\Customer\Api\GroupRepositoryInterface">
+        <plugin name="commerce_sharedcatalog_group" type="CommerceMigration\SharedCatalog\Plugin\KeepGroup"/>
+    </type>
+    <type name="Magento\Catalog\Model\Product\Copier">
+        <plugin name="commerce_sharedcatalog_copy" type="CommerceMigration\SharedCatalog\Plugin\CopyAssignments"/>
+    </type>
+    <type name="CommerceMigration\CategoryPermissions\Service\CategoryRows">
+        <plugin name="commerce_sharedcatalog_categoryrows" type="CommerceMigration\SharedCatalog\Plugin\FollowCategoryRows"/>
+    </type>
+</config>

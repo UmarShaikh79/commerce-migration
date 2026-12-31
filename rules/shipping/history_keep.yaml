@@ -1,0 +1,9 @@
+id: shipping.history.keep
+class: automatic
+description: "Keep"
+page: "08"
+status: partly
+when: "A test copy is prepared"
+action: "Keep; check the order opens in admin"
+check: "An old order opens in admin"
+gap: "Rows are kept; not tested"

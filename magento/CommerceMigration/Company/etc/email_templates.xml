@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="commerce_company_status" label="Company status changed" file="status.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_member" label="Added to a company" file="member.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_invitation" label="Company invitation" file="invitation.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_user_active" label="Company user activated" file="user_active.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_user_locked" label="Company user locked" file="user_locked.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_registration" label="New company registration" file="registration.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_representative" label="Company sales representative" file="representative.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_admin_assigned" label="Company administrator assigned" file="admin_assigned.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+    <template id="commerce_company_admin_removed" label="Company administrator removed" file="admin_removed.html" type="html"
+              module="CommerceMigration_Company" area="frontend"/>
+</config>

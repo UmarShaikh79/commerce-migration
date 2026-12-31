@@ -1,0 +1,9 @@
+id: database.sequence.replace
+class: automatic
+description: "As commerce.dependency.sequence"
+page: "02"
+status: built
+when: "An entity sequence has no keys left pointing at it"
+action: "As commerce.dependency.sequence"
+check: "Auto increment starts above the highest id and the sequence value"
+gap: "none"

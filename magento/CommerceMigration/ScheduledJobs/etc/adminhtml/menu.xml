@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_ScheduledJobs
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_ScheduledJobs::manage" title="Scheduled Import/Export" translate="title" module="CommerceMigration_ScheduledJobs"
+             parent="Magento_Backend::system_convert" sortOrder="80" action="jobsadmin/manage/index" resource="CommerceMigration_ScheduledJobs::manage"/>
+    </menu>
+</config>

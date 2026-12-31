@@ -1,0 +1,87 @@
+<?php
+/**
+ * @package CommerceMigration_ScheduledJobs
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\ScheduledJobs\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $hint = __('Times are UTC. Files lie under the var folder of this server or on an FTP server.'); ?>
+<p><?= $escaper->escapeHtml($hint) ?></p>
+<form action="<?= $escaper->escapeUrl($block->getUrl('jobsadmin/manage/save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><label><?= $escaper->escapeHtml(__('Name')) ?> <input type="text" name="name" required></label>
+        <label><?= $escaper->escapeHtml(__('Do')) ?>
+            <select name="operation">
+                <option value="export"><?= $escaper->escapeHtml(__('Export')) ?></option>
+                <option value="import"><?= $escaper->escapeHtml(__('Import (add or update)')) ?></option>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('What')) ?>
+            <select name="entity">
+                <?php foreach (['catalog_product', 'customer', 'customer_address', 'advanced_pricing'] as $entity): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($entity) ?>">
+                        <?= $escaper->escapeHtml(str_replace('_', ' ', $entity)) ?></option>
+                <?php endforeach; ?>
+            </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('How often')) ?>
+            <select name="freq">
+                <option value="D"><?= $escaper->escapeHtml(__('Daily')) ?></option>
+                <option value="W"><?= $escaper->escapeHtml(__('Weekly')) ?></option>
+                <option value="M"><?= $escaper->escapeHtml(__('Monthly')) ?></option>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('Time')) ?> <input type="time" name="time" required></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Files on')) ?>
+            <select name="server_type">
+                <option value="file"><?= $escaper->escapeHtml(__('This server, under var')) ?></option>
+                <option value="ftp"><?= $escaper->escapeHtml(__('FTP server')) ?></option>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('Folder')) ?> <input type="text" name="file_path"></label>
+        <label><?= $escaper->escapeHtml(__('File to import')) ?> <input type="text" name="file_name"></label></p>
+    <p><?= $escaper->escapeHtml(__('For FTP:')) ?>
+        <label><?= $escaper->escapeHtml(__('Server[:port]')) ?> <input type="text" name="host"></label>
+        <label><?= $escaper->escapeHtml(__('User')) ?> <input type="text" name="user" autocomplete="off"></label>
+        <label><?= $escaper->escapeHtml(__('Password')) ?>
+            <input type="password" name="password" autocomplete="new-password"></label>
+        <label><input type="checkbox" name="passive" value="1" checked>
+            <?= $escaper->escapeHtml(__('Passive mode')) ?></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Email this address when the job fails')) ?>
+        <input type="email" name="email"></label></p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Add job')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php $headings = [__('Name'), __('Do'), __('What'), __('Time'), __('Last run'), __('Result'), '']; ?>
+            <?php foreach ($headings as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getJobs() as $job): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $job['name']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $job['operation_type']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $job['entity_type']) ?></td>
+                <td><?= $escaper->escapeHtml($job['freq'] . ' ' . $job['start_time']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $job['last_run_date']) ?></td>
+                <?php $result = $job['is_success'] ? __('OK') : __('Failed'); ?>
+                <td><?= $escaper->escapeHtml($job['last_run_date'] ? $result : '') ?></td>
+                <td>
+                    <?php foreach (['apply' => __('Run now'), 'delete' => __('Delete')] as $action => $label): ?>
+                        <form action="<?= $escaper->escapeUrl($block->getUrl('jobsadmin/manage/' . $action)) ?>"
+                              method="post">
+                            <?= $block->getBlockHtml('formkey') ?>
+                            <input type="hidden" name="id" value="<?= (int) $job['id'] ?>">
+                            <button type="submit" class="action-secondary"><?= $escaper->escapeHtml($label) ?></button>
+                        </form>
+                    <?php endforeach; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

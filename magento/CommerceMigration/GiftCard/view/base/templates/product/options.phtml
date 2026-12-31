@@ -1,0 +1,96 @@
+<?php
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+declare(strict_types=1);
+use CommerceMigration\GiftCard\ViewModel\ProductForm;
+
+/** @var \Magento\Catalog\Block\Product\View\AbstractView $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var ProductForm $form */
+$form = $block->getData('form');
+$product = $block->getProduct();
+$amounts = $form->amounts($product);
+$open = $form->isOpenAmount($product);
+$limits = $form->limits($product);
+$fields = ['giftcard_sender_name' => __('Sender Name')];
+if ($form->isSentByEmail($product)) {
+    $fields['giftcard_sender_email'] = __('Sender Email');
+}
+
+$fields['giftcard_recipient_name'] = __('Recipient Name');
+if ($form->isSentByEmail($product)) {
+    $fields['giftcard_recipient_email'] = __('Recipient Email');
+}
+// filled when the customer edits a line of the cart or the wishlist
+$chosen = $product->getPreconfiguredValues();
+?>
+<fieldset class="fieldset commerce-giftcard">
+    <?php if ($amounts): ?>
+        <div class="field required">
+            <label class="label" for="giftcard_amount"><span><?= $escaper->escapeHtml(__('Amount')) ?></span></label>
+            <div class="control">
+                <select name="giftcard_amount" id="giftcard_amount" class="admin__control-select" required>
+                    <?php /* nothing is picked for the customer when there is a choice */ ?>
+                    <?php if ($open || count($amounts) > 1): ?>
+                        <option value=""><?= $escaper->escapeHtml(__('Choose an amount')) ?></option>
+                    <?php endif; ?>
+                    <?php foreach ($amounts as $value => $label): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($value) ?>"
+                            <?= (string) $chosen->getData('giftcard_amount') === (string) $value ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml($label) ?>
+                        </option>
+                    <?php endforeach; ?>
+                    <?php if ($open): ?>
+                        <option value="custom" <?= $chosen->getData('giftcard_amount') === 'custom' ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml(__('Other amount')) ?>
+                        </option>
+                    <?php endif; ?>
+                </select>
+            </div>
+        </div>
+    <?php endif; ?>
+    <?php if ($open): ?>
+        <div class="field">
+            <label class="label" for="custom_giftcard_amount">
+                <span><?= $escaper->escapeHtml($amounts ? __('Other amount') : __('Amount')) ?></span>
+            </label>
+            <div class="control">
+                <input type="number" step="0.01" min="0" name="custom_giftcard_amount" id="custom_giftcard_amount"
+                       value="<?= $escaper->escapeHtmlAttr((string) $chosen->getData('custom_giftcard_amount')) ?>"
+                       class="input-text admin__control-text"/>
+                <?php if ($limits['from'] !== ''): ?>
+                    <div class="note"><?= $escaper->escapeHtml(__('From %1', $limits['from'])) ?></div>
+                <?php endif; ?>
+                <?php if ($limits['to'] !== ''): ?>
+                    <div class="note"><?= $escaper->escapeHtml(__('Up to %1', $limits['to'])) ?></div>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+    <?php foreach ($fields as $name => $label): ?>
+        <div class="field required">
+            <label class="label" for="<?= $escaper->escapeHtmlAttr($name) ?>">
+                <span><?= $escaper->escapeHtml($label) ?></span>
+            </label>
+            <div class="control">
+                <input type="<?= str_ends_with($name, '_email') ? 'email' : 'text' ?>" maxlength="255" required
+                       name="<?= $escaper->escapeHtmlAttr($name) ?>" id="<?= $escaper->escapeHtmlAttr($name) ?>"
+                       value="<?= $escaper->escapeHtmlAttr((string) $chosen->getData($name)) ?>"
+                       class="input-text admin__control-text"/>
+            </div>
+        </div>
+    <?php endforeach; ?>
+    <?php if ($form->isMessageAllowed($product)): ?>
+        <div class="field">
+            <label class="label" for="giftcard_message"><span><?= $escaper->escapeHtml(__('Message')) ?></span></label>
+            <div class="control">
+                <textarea name="giftcard_message" id="giftcard_message" maxlength="<?= (int) $form->messageMaxLength() ?>" rows="3"
+                          class="admin__control-textarea"><?= $escaper->escapeHtml((string) $chosen->getData('giftcard_message')) ?></textarea>
+            </div>
+        </div>
+    <?php endif; ?>
+</fieldset>

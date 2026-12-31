@@ -1,0 +1,174 @@
+<?php
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \CommerceMigration\RequisitionList\ViewModel\Lists $viewModel */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $list = $viewModel->getList(); ?>
+<?php if (!$list) {
+    return;
+} ?>
+<?php $all = $viewModel->getItems(); ?>
+<?php $listParams = ['requisition_id' => $list['entity_id']]; ?>
+<?php $pages = max(1, (int) ceil(count($all) / 20)); ?>
+<?php $page = min($pages, max(1, (int) $block->getRequest()->getParam('p'))); ?>
+<?php $items = array_slice($all, ($page - 1) * 20, 20); ?>
+<?php $others = array_filter($viewModel->getLists(), fn ($other) => $other['entity_id'] !== $list['entity_id']); ?>
+<p>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/print', $listParams)) ?>">
+        <?= $escaper->escapeHtml(__('Print')) ?></a>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/export', $listParams)) ?>">
+        <?= $escaper->escapeHtml(__('Export CSV')) ?></a>
+</p>
+<?php if (!$items): ?>
+    <p><?= $escaper->escapeHtml(__('This list has no items.')) ?></p>
+<?php else: ?>
+    <?php $removeUrl = $block->getUrl('requisition_list/requisition/remove'); ?>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/cart')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="requisition_id" value="<?= (int) $list['entity_id'] ?>">
+        <div class="table-wrapper">
+            <table class="data table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th><?= $escaper->escapeHtml(__('Product')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Price')) ?></th>
+                        <th><?= $escaper->escapeHtml(__('Qty')) ?></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($items as $item): ?>
+                        <tr>
+                            <td>
+                                <?php if (!$item['problem']): ?>
+                                    <input type="checkbox" name="selected[]"
+                                        value="<?= (int) $item['item_id'] ?>" checked
+                                           aria-label="<?= $escaper->escapeHtmlAttr($item['name']) ?>">
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <?php if ($item['url']): ?>
+                                    <a href="<?= $escaper->escapeUrl($item['url']) ?>">
+                                        <?= $escaper->escapeHtml($item['name']) ?></a>
+                                <?php else: ?>
+                                    <?= $escaper->escapeHtml($item['name']) ?>
+                                <?php endif; ?>
+                                <div><?= $escaper->escapeHtml(__('SKU: %1', $item['sku'])) ?></div>
+                                <?php foreach ($item['choices'] as $choice): ?>
+                                    <div><?= $escaper->escapeHtml($choice) ?></div>
+                                <?php endforeach; ?>
+                                <?php $edit = $listParams + ['item_id' => $item['item_id']]; ?>
+                                <div><a href="<?= $escaper->escapeUrl($block->getUrl(
+                                    'requisition_list/item/configure',
+                                    $edit
+                                )) ?>"><?= $escaper->escapeHtml(__('Change options')) ?></a></div>
+                                <?php if ($item['problem']): ?>
+                                    <div class="message error"><span><?= $escaper->escapeHtml($item['problem']) ?>
+                                        </span></div>
+                                <?php endif; ?>
+                            </td>
+                            <td><?= /* @noEscape */ $item['price'] ?></td>
+                            <td>
+                                <input type="number" step="any" min="0" name="qty[<?= (int) $item['item_id'] ?>]"
+                                       value="<?= $escaper->escapeHtmlAttr((string) $item['qty']) ?>"
+                                       class="input-text qty" style="width: 6em;">
+                            </td>
+                            <td>
+                                <button type="submit" class="action" name="item_id"
+                                    value="<?= (int) $item['item_id'] ?>"
+                                        formaction="<?= $escaper->escapeUrl($removeUrl) ?>">
+                                    <span><?= $escaper->escapeHtml(__('Remove')) ?></span>
+                                </button>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        <?php if ($others): ?>
+            <p>
+                <label for="commerce-target"><?= $escaper->escapeHtml(__('Selected items to')) ?></label>
+                <select name="target_id" id="commerce-target">
+                    <?php foreach ($others as $other): ?>
+                        <option value="<?= (int) $other['entity_id'] ?>">
+                            <?= $escaper->escapeHtml($other['name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <?php $transfer = $block->getUrl('requisition_list/requisition/transfer'); ?>
+                <button type="submit" class="action" formaction="<?= $escaper->escapeUrl($transfer) ?>">
+                    <span><?= $escaper->escapeHtml(__('Copy')) ?></span>
+                </button>
+                <button type="submit" class="action" name="move" value="1"
+                        formaction="<?= $escaper->escapeUrl($transfer) ?>">
+                    <span><?= $escaper->escapeHtml(__('Move')) ?></span>
+                </button>
+            </p>
+        <?php endif; ?>
+        <div class="actions-toolbar">
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span>
+                </button>
+            <button type="submit" class="action secondary"
+                    formaction="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/update')) ?>">
+                <span><?= $escaper->escapeHtml(__('Update Quantities')) ?></span>
+            </button>
+        </div>
+    </form>
+<?php endif; ?>
+<?php if ($pages > 1): ?>
+    <p>
+        <?php for ($number = 1; $number <= $pages; $number++): ?>
+            <?php $params = ['requisition_id' => $list['entity_id'], 'p' => $number]; ?>
+            <a href="<?= $escaper->escapeUrl($block->getUrl('*/*/*', $params)) ?>"><?= (int) $number ?></a>
+        <?php endfor; ?>
+    </p>
+<?php endif; ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/sku')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="requisition_id" value="<?= (int) $list['entity_id'] ?>">
+    <label for="commerce-sku"><?= $escaper->escapeHtml(__('Add by SKU')) ?></label>
+    <input type="text" id="commerce-sku" name="sku" class="input-text" required style="width: 12em;">
+    <input type="number" name="sku_qty" value="1" min="0" step="any" class="input-text" style="width: 6em;"
+           aria-label="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>">
+    <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Add')) ?></span></button>
+</form>
+<form action="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/save')) ?>" method="post"
+    class="form">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="requisition_id" value="<?= (int) $list['entity_id'] ?>">
+    <fieldset class="fieldset">
+        <legend class="legend"><span><?= $escaper->escapeHtml(__('Rename')) ?></span></legend>
+        <div class="field required">
+            <label class="label" for="list-name"><span><?= $escaper->escapeHtml(__('Name')) ?></span></label>
+            <div class="control">
+                <input type="text" id="list-name" name="name" maxlength="40" required class="input-text"
+                       value="<?= $escaper->escapeHtmlAttr((string) $list['name']) ?>">
+            </div>
+        </div>
+        <div class="field">
+            <label class="label" for="list-description"><span><?= $escaper->escapeHtml(__('Description')) ?></span>
+                </label>
+            <div class="control">
+                <textarea id="list-description" name="description" maxlength="255"
+                          rows="2"><?= $escaper->escapeHtml((string) $list['description']) ?></textarea>
+            </div>
+        </div>
+    </fieldset>
+    <div class="actions-toolbar">
+        <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+    </div>
+</form>
+<form action="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/delete')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="requisition_id" value="<?= (int) $list['entity_id'] ?>">
+    <p><label><input type="checkbox" required> <?= $escaper->escapeHtml(__('I want to delete this list')) ?></label></p>
+    <button type="submit" class="action"><span><?= $escaper->escapeHtml(__('Delete List')) ?></span></button>
+</form>

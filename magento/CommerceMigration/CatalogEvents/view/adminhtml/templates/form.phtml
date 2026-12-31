@@ -1,0 +1,65 @@
+<?php
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+use CommerceMigration\CatalogEvents\Data\Event;
+
+/** @var \CommerceMigration\CatalogEvents\Block\Adminhtml\Events $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$event = $block->getCurrent();
+$displays = [Event::ON_CATEGORY_PAGE => __('Category Page'), Event::ON_PRODUCT_PAGE => __('Product Page')];
+?>
+<form class="commerce-event-form" method="post" enctype="multipart/form-data"
+      action="<?= $escaper->escapeUrl($block->getUrl('eventsadmin/manage/save')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="event_id" value="<?= (int) $event->id ?>">
+    <p><?= $escaper->escapeHtml(__('Times are in %1.', $block->getZone())) ?></p>
+    <p><label><?= $escaper->escapeHtml(__('Category')) ?>
+        <select name="category_id" class="admin__control-select" required>
+            <option value=""></option>
+            <?php foreach ($block->getCategories() as $categoryId => $name): ?>
+                <option value="<?= (int) $categoryId ?>" <?= $categoryId === $event->categoryId ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($name) ?></option>
+            <?php endforeach; ?>
+        </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Start Date')) ?>
+        <input type="datetime-local" name="start" class="admin__control-text" required
+               value="<?= $escaper->escapeHtmlAttr($block->inputTime($event->start)) ?>"></label>
+        <label><?= $escaper->escapeHtml(__('End Date')) ?>
+            <input type="datetime-local" name="end" class="admin__control-text" required
+                   value="<?= $escaper->escapeHtmlAttr($block->inputTime($event->end)) ?>"></label></p>
+    <p><?= $escaper->escapeHtml(__('Display Countdown Ticker On')) ?>
+        <?php foreach ($displays as $bit => $label): ?>
+            <label><input type="checkbox" name="display[]" value="<?= (int) $bit ?>"
+                <?= $event->showsOn($bit) ? 'checked' : '' ?>> <?= $escaper->escapeHtml($label) ?></label>
+        <?php endforeach; ?></p>
+    <p><label><?= $escaper->escapeHtml(__('Sort Order')) ?>
+        <input type="number" name="sort_order" class="admin__control-text" min="0"
+               value="<?= (int) $event->sortOrder ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Image')) ?> <input type="file" name="image" accept="image/*"></label>
+        <label><?= $escaper->escapeHtml(__('for')) ?>
+            <select name="image_store" class="admin__control-select">
+                <?php foreach ($block->getStoreViews() as $storeId => $name): ?>
+                    <option value="<?= (int) $storeId ?>" <?= $storeId === $block->getImageStore() ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select></label></p>
+    <?php if ($event->image !== ''): ?>
+        <p><img src="<?= $escaper->escapeUrl($block->getImageUrl($event)) ?>" alt="" height="100">
+            <label><input type="checkbox" name="remove_image" value="1">
+                <?= $escaper->escapeHtml(__('Remove image')) ?></label></p>
+    <?php endif; ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('eventsadmin/manage/index')) ?>">
+        <?= $escaper->escapeHtml(__('Back')) ?></a>
+</form>
+<?php if ($event->id !== 0): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('eventsadmin/manage/delete')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="event_id" value="<?= (int) $event->id ?>">
+        <p><button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Delete')) ?></button></p>
+    </form>
+<?php endif; ?>

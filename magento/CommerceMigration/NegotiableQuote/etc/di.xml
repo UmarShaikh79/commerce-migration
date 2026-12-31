@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\NegotiableQuote\Api\MyQuotesInterface"
+                type="CommerceMigration\NegotiableQuote\Model\MyQuotes"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\NegotiableQuoteManagementInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\QuoteManagement"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\CommentLocatorInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\CommentLocator"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\AttachmentContentManagementInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\AttachmentContent"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\NegotiableQuoteShippingManagementInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\ShippingManagement"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\NegotiableQuotePriceManagementInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\PriceManagement"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\Data\AttachmentInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\Attachment"/>
+    <preference for="CommerceMigration\NegotiableQuote\Api\Data\CommentInterface"
+                type="CommerceMigration\NegotiableQuote\Model\Api\Comment"/>
+    <type name="CommerceMigration\Company\Model\ResourcePool">
+        <arguments>
+            <argument name="resources" xsi:type="array">
+                <item name="quotes_all" xsi:type="string">Magento_NegotiableQuote::all</item>
+                <item name="quotes_view_quotes" xsi:type="string">Magento_NegotiableQuote::view_quotes</item>
+                <item name="quotes_manage" xsi:type="string">Magento_NegotiableQuote::manage</item>
+                <item name="quotes_checkout" xsi:type="string">Magento_NegotiableQuote::checkout</item>
+                <item name="quotes_view_quotes_sub" xsi:type="string">Magento_NegotiableQuote::view_quotes_sub</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address">
+        <plugin name="commerce_negotiablequote_shipping" type="CommerceMigration\NegotiableQuote\Plugin\ProposedShipping"/>
+    </type>
+</config>

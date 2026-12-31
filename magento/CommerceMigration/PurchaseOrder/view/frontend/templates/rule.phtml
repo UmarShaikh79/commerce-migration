@@ -1,0 +1,93 @@
+<?php
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\PurchaseOrder\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $form = $viewModel->getRuleForm(); ?>
+<?php $attributes = \CommerceMigration\PurchaseOrder\Service\RuleService::ATTRIBUTES; ?>
+<?php $operators = \CommerceMigration\PurchaseOrder\Service\RuleService::OPERATORS; ?>
+<form method="post" class="form" action="<?= $escaper->escapeUrl($block->getUrl('purchaseorders/rule/save')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="rule_id" value="<?= (int) $form['rule_id'] ?>">
+    <fieldset class="fieldset">
+        <div class="field">
+            <label class="label"><span><?= $escaper->escapeHtml(__('Enabled')) ?></span></label>
+            <div class="control"><input type="checkbox" name="is_active" value="1"
+                <?= $form['is_active'] ? 'checked' : '' ?>></div>
+        </div>
+        <div class="field required">
+            <label class="label" for="rule-name"><span><?= $escaper->escapeHtml(__('Rule Name')) ?></span></label>
+            <div class="control"><input type="text" id="rule-name" name="name" maxlength="255" required
+                class="input-text" value="<?= $escaper->escapeHtmlAttr($form['name']) ?>"></div>
+        </div>
+        <div class="field">
+            <label class="label" for="rule-text"><span><?= $escaper->escapeHtml(__('Description')) ?></span></label>
+            <div class="control"><textarea id="rule-text" name="description" rows="2"><?=
+                $escaper->escapeHtml($form['description']) ?></textarea></div>
+        </div>
+        <div class="field required">
+            <label class="label" for="rule-attribute"><span><?= $escaper->escapeHtml(__('Condition')) ?></span></label>
+            <div class="control">
+                <select name="attribute" id="rule-attribute">
+                    <?php foreach ($attributes as $code => $label): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($code) ?>"
+                            <?= $form['attribute'] === $code ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml(__($label)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <select name="operator" aria-label="<?= $escaper->escapeHtmlAttr(__('Operator')) ?>">
+                    <?php foreach ($operators as $code => $label): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($code) ?>"
+                            <?= $form['operator'] === $code ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml(__($label)) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <input type="number" name="value" min="0" step="0.01" required class="input-text"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Value')) ?>"
+                       value="<?= $escaper->escapeHtmlAttr($form['value']) ?>">
+            </div>
+        </div>
+        <div class="field required">
+            <label class="label"><span><?= $escaper->escapeHtml(__('Requires Approval From')) ?></span></label>
+            <div class="control">
+                <?php foreach ($viewModel->getApproverOptions() as $code => $label): ?>
+                    <label style="display: block;">
+                        <input type="checkbox" name="approvers[]" value="<?= $escaper->escapeHtmlAttr($code) ?>"
+                            <?= in_array((string) $code, $form['approvers'], true) ? 'checked' : '' ?>>
+                        <?= $escaper->escapeHtml($label) ?>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label"><span><?= $escaper->escapeHtml(__('Applies To')) ?></span></label>
+            <div class="control">
+                <label style="display: block;"><input type="radio" name="applies_to_all" value="1"
+                    <?= $form['applies_to'] === [] ? 'checked' : '' ?>>
+                    <?= $escaper->escapeHtml(__('All Users')) ?></label>
+                <label style="display: block;"><input type="radio" name="applies_to_all" value="0"
+                    <?= $form['applies_to'] === [] ? '' : 'checked' ?>>
+                    <?= $escaper->escapeHtml(__('These roles only')) ?></label>
+                <?php foreach ($viewModel->getRoles() as $roleId => $name): ?>
+                    <label style="display: block; margin-left: 20px;">
+                        <input type="checkbox" name="applies_to[]" value="<?= (int) $roleId ?>"
+                            <?= in_array((int) $roleId, $form['applies_to'], true) ? 'checked' : '' ?>>
+                        <?= $escaper->escapeHtml($name) ?>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </fieldset>
+    <?php if ($viewModel->mayManageRules()): ?>
+        <div class="actions-toolbar">
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+        </div>
+    <?php endif; ?>
+</form>

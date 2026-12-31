@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_MultipleWishlist::report" title="Wish Lists"
+             module="CommerceMigration_MultipleWishlist" sortOrder="40" parent="Magento_Reports::report_customers"
+             action="multiplewishlist/report/index" resource="CommerceMigration_MultipleWishlist::report"/>
+    </menu>
+</config>

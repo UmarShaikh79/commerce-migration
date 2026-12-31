@@ -1,0 +1,9 @@
+id: settings.access.keep
+class: automatic
+description: "Keep"
+page: "06"
+status: partly
+when: "Admin users, two-factor settings, integration tokens"
+action: "Keep"
+check: "An admin signs in with password and two factor"
+gap: "Rows are left alone but sign in is not tested by the tool"

@@ -1,0 +1,48 @@
+<div class="payment-method" data-bind="css: {'_active': getCode() == isChecked()}">
+    <div class="payment-method-title field choice">
+        <input type="radio" name="payment[method]" class="radio"
+               data-bind="attr: {'id': getCode()}, value: getCode(), checked: isChecked, click: selectPaymentMethod, visible: isRadioButtonVisible()"/>
+        <label class="label" data-bind="attr: {'for': getCode()}"><span data-bind="text: getTitle()"></span></label>
+    </div>
+    <div class="payment-method-content">
+        <!-- ko foreach: getRegion('messages') -->
+        <!-- ko template: getTemplate() --><!-- /ko -->
+        <!--/ko-->
+        <!-- ko if: credit() -->
+        <p><strong data-bind="i18n: 'Available Credit'"></strong> <span data-bind="text: credit().availableFormatted"></span></p>
+        <div class="message error" role="alert" data-bind="visible: hasNoRate()">
+            <span data-bind="i18n: 'The Payment on Account method is not available in the selected currency. Please contact the seller.'"></span>
+        </div>
+        <div class="message error" role="alert" data-bind="visible: isOverLimit() && !credit().exceedLimit">
+            <span data-bind="i18n: 'Payment On Account cannot be used for this order because your order amount exceeds your credit amount.'"></span>
+        </div>
+        <div class="message notice" data-bind="visible: isOverLimit() && credit().exceedLimit">
+            <span data-bind="text: exceededMessage()"></span>
+        </div>
+        <!-- /ko -->
+        <div class="payment-method-billing-address">
+            <!-- ko foreach: $parent.getRegion(getBillingAddressFormName()) -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <div class="field">
+            <label class="label" for="companycredit_po_number"><span data-bind="i18n: 'Custom Reference Number'"></span></label>
+            <div class="control">
+                <input type="text" id="companycredit_po_number" class="input-text" maxlength="60" data-bind="value: poNumber"/>
+            </div>
+        </div>
+        <div class="checkout-agreements-block">
+            <!-- ko foreach: $parent.getRegion('before-place-order') -->
+            <!-- ko template: getTemplate() --><!-- /ko -->
+            <!--/ko-->
+        </div>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button class="action primary checkout" type="submit"
+                        data-bind="click: placeOrder, enable: isPlaceOrderActionAllowed() && !isBlocked()">
+                    <span data-bind="i18n: 'Place Order'"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,9 @@
+id: integration.component.api
+class: automatic
+description: "Our component provides the same path and fields"
+page: "10"
+status: not_built
+when: "Endpoint provided by Commerce or B2B"
+action: "Our component provides the same path and fields; go-live blocker until it does"
+check: "Same path and fields answer"
+gap: "Component APIs are not built"

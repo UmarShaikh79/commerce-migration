@@ -1,0 +1,9 @@
+id: database.upgrade.dry_run
+class: decision
+description: "Stop"
+page: "02"
+status: built
+when: "The dry run would drop something kept"
+action: "Stop"
+check: "Upgrade stops without --approve-drops"
+gap: "none"

@@ -1,0 +1,50 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\Returns\Block\Adminhtml\Screen $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$save = $block->getUrl('returnsadmin/attributes/save');
+?>
+<?php foreach ($block->getAllFields() as $field): ?>
+    <form class="commerce-return-attribute" method="post" action="<?= $escaper->escapeUrl($save) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="attribute_id" value="<?= (int) $field->id ?>">
+        <p><strong><?= $escaper->escapeHtml($field->code) ?></strong>
+            (<?= $escaper->escapeHtml($field->input) ?>)
+            <input type="text" name="label" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($field->label) ?>">
+            <label><input type="checkbox" name="visible" value="1" <?= $field->visible ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__('Shown')) ?></label>
+            <label><input type="checkbox" name="required" value="1" <?= $field->required ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__('Required')) ?></label></p>
+        <?php foreach ($field->options as $optionId => $label): ?>
+            <p><input type="text" name="options[<?= (int) $optionId ?>]" class="admin__control-text"
+                      value="<?= $escaper->escapeHtmlAttr($label) ?>">
+                <label><input type="checkbox" name="delete[<?= (int) $optionId ?>]" value="1">
+                    <?= $escaper->escapeHtml(__('Delete')) ?></label></p>
+        <?php endforeach; ?>
+        <?php if ($field->input === 'select'): ?>
+            <p><input type="text" name="new_option" class="admin__control-text"
+                      placeholder="<?= $escaper->escapeHtmlAttr(__('New choice')) ?>"></p>
+        <?php endif; ?>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+    </form>
+<?php endforeach; ?>
+<h3><?= $escaper->escapeHtml(__('Add Attribute')) ?></h3>
+<form class="commerce-return-attribute-new" method="post" action="<?= $escaper->escapeUrl($save) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="text" name="code" class="admin__control-text" placeholder="code">
+    <input type="text" name="label" class="admin__control-text"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Label')) ?>">
+    <select name="input" class="admin__control-select">
+        <?php foreach (['text', 'textarea', 'select', 'boolean', 'date', 'image'] as $kind): ?>
+            <option value="<?= $escaper->escapeHtmlAttr($kind) ?>"><?= $escaper->escapeHtml($kind) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <label><input type="checkbox" name="required" value="1"> <?= $escaper->escapeHtml(__('Required')) ?></label>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Add')) ?></button>
+</form>

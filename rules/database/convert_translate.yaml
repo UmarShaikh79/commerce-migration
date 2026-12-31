@@ -1,0 +1,9 @@
+id: database.convert.translate
+class: automatic
+description: "Fill it from the saved temporary column, never from itself"
+page: "02"
+status: built
+when: "A column keeps its name but changes meaning"
+action: "Fill it from the saved temporary column, never from itself"
+check: "Ids are filled from the saved column, so a rerun gives the same result"
+gap: "none"

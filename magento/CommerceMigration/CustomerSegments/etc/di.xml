@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerSegments
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Combine\Root"
+                type="CommerceMigration\CustomerSegments\Model\Condition\Root"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Combine"
+                type="CommerceMigration\CustomerSegments\Model\Condition\Combine"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Attributes"
+                type="CommerceMigration\CustomerSegments\Model\Condition\CustomerAttribute"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Newsletter"
+                type="CommerceMigration\CustomerSegments\Model\Condition\Newsletter"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Storecredit"
+                type="CommerceMigration\CustomerSegments\Model\Condition\StoreCreditAmount"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Address"
+                type="CommerceMigration\CustomerSegments\Model\Condition\Address"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Address\Attributes"
+                type="CommerceMigration\CustomerSegments\Model\Condition\AddressAttribute"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Address\DefaultAddress"
+                type="CommerceMigration\CustomerSegments\Model\Condition\DefaultAddress"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Customer\Address\Region"
+                type="CommerceMigration\CustomerSegments\Model\Condition\HasRegion"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Shoppingcart\Amount"
+                type="CommerceMigration\CustomerSegments\Model\Condition\CartAmount"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Shoppingcart\Itemsquantity"
+                type="CommerceMigration\CustomerSegments\Model\Condition\CartLines"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Shoppingcart\Productsquantity"
+                type="CommerceMigration\CustomerSegments\Model\Condition\CartQuantity"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Product\Combine\ListCombine"
+                type="CommerceMigration\CustomerSegments\Model\Condition\ProductList"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Product\Combine\History"
+                type="CommerceMigration\CustomerSegments\Model\Condition\ProductHistory"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Product\Attributes"
+                type="CommerceMigration\CustomerSegments\Model\Condition\ProductAttribute"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Order\Address"
+                type="CommerceMigration\CustomerSegments\Model\Condition\OrderAddress"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Order\Address\Type"
+                type="CommerceMigration\CustomerSegments\Model\Condition\OrderAddressType"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Order\Address\Attributes"
+                type="CommerceMigration\CustomerSegments\Model\Condition\OrderAddressAttribute"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Order\Status"
+                type="CommerceMigration\CustomerSegments\Model\Condition\OrderStatus"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Uptodate"
+                type="CommerceMigration\CustomerSegments\Model\Condition\Uptodate"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Daterange"
+                type="CommerceMigration\CustomerSegments\Model\Condition\Daterange"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Sales\Salesamount"
+                type="CommerceMigration\CustomerSegments\Model\Condition\SalesAmount"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Sales\Ordersnumber"
+                type="CommerceMigration\CustomerSegments\Model\Condition\OrdersNumber"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Sales\Purchasedquantity"
+                type="CommerceMigration\CustomerSegments\Model\Condition\PurchasedQuantity"/>
+    <preference for="Magento\CustomerSegment\Model\Segment\Condition\Segment"
+                type="CommerceMigration\CustomerSegments\Model\Condition\SegmentCondition"/>
+    <type name="CommerceMigration\StoreCredit\Model\ResourceModel\Balance">
+        <plugin name="commerce_segments_credit" type="CommerceMigration\CustomerSegments\Plugin\CreditChanged"/>
+    </type>
+</config>

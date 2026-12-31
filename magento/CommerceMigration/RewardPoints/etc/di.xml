@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\RewardPoints\Api\CartPaymentInterface" type="CommerceMigration\RewardPoints\Model\CartPayment"/>
+    <type name="CommerceMigration\RewardPoints\Service\PointsService">
+        <plugin name="commerce_reward_notify" type="CommerceMigration\RewardPoints\Plugin\NotifyBalanceChange"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\TotalsCollector">
+        <plugin name="commerce_reward_reset" type="CommerceMigration\RewardPoints\Plugin\ResetQuotePoints"/>
+    </type>
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="commerce_reward_api" type="CommerceMigration\RewardPoints\Plugin\ShowOrderAmounts"/>
+    </type>
+    <type name="Magento\Quote\Api\CartTotalRepositoryInterface">
+        <plugin name="commerce_reward_totals" type="CommerceMigration\RewardPoints\Plugin\ShowTotalPoints"/>
+    </type>
+</config>

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Sales:etc/sales.xsd">
+    <section name="quote">
+        <group name="totals">
+            <!-- After tax, shipping and gift cards: store credit pays what is left. -->
+            <item name="customerbalance" instance="CommerceMigration\StoreCredit\Model\Quote\Total\StoreCredit" sort_order="510"/>
+        </group>
+    </section>
+    <section name="order_invoice">
+        <group name="totals">
+            <item name="customerbalance" instance="CommerceMigration\StoreCredit\Model\Invoice\Total\StoreCredit" sort_order="650"/>
+        </group>
+    </section>
+    <section name="order_creditmemo">
+        <group name="totals">
+            <item name="customerbalance" instance="CommerceMigration\StoreCredit\Model\Creditmemo\Total\StoreCredit" sort_order="450"/>
+        </group>
+    </section>
+</config>

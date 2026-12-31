@@ -1,0 +1,54 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\Returns\Block\Adminhtml\Screen $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<p><a class="action-default primary" href="<?= $escaper->escapeUrl($block->getUrl('returnsadmin/manage/new')) ?>">
+    <?= $escaper->escapeHtml(__('New Return')) ?></a></p>
+<form class="commerce-return-search" method="get"
+      action="<?= $escaper->escapeUrl($block->getUrl('returnsadmin/manage/index')) ?>">
+    <input type="text" name="increment_id" class="admin__control-text"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Return Number')) ?>">
+    <input type="text" name="order_increment_id" class="admin__control-text"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('Order Number')) ?>">
+    <select name="status" class="admin__control-select">
+        <option value=""><?= $escaper->escapeHtml(__('Any Status')) ?></option>
+        <?php foreach ($block->getStatuses() as $status): ?>
+            <option value="<?= $escaper->escapeHtmlAttr($status) ?>">
+                <?= $escaper->escapeHtml($block->getStatusLabel($status)) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Search')) ?></button>
+</form>
+<form class="commerce-return-mass" method="post"
+      action="<?= $escaper->escapeUrl($block->getUrl('returnsadmin/manage/massClose')) ?>">
+<?= $block->getBlockHtml('formkey') ?>
+<table class="data-grid">
+    <thead><tr>
+        <th class="data-grid-th"></th>
+        <?php foreach ([__('Return'), __('Order'), __('Customer'), __('Requested'), __('Status')] as $heading): ?>
+            <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+        <?php endforeach; ?>
+    </tr></thead>
+    <tbody>
+        <?php foreach ($block->getReturns() as $row): ?>
+            <?php $url = $block->getUrl('returnsadmin/manage/edit', ['id' => $row['entity_id']]); ?>
+            <tr>
+                <td><input type="checkbox" name="ids[]" value="<?= (int) $row['entity_id'] ?>"></td>
+                <td><a href="<?= $escaper->escapeUrl($url) ?>">
+                    <?= $escaper->escapeHtml((string) $row['increment_id']) ?></a></td>
+                <td><?= $escaper->escapeHtml((string) $row['order_increment_id']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $row['customer_name']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $row['date_requested']) ?></td>
+                <td><?= $escaper->escapeHtml($block->getStatusLabel((string) $row['status'])) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Close Selected')) ?></button>
+</form>

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_model_service_quote_submit_success">
+        <observer name="commerce_customerattributes_order" instance="CommerceMigration\CustomerAttributes\Observer\SaveOrderValues"/>
+    </event>
+    <event name="sales_quote_save_after">
+        <observer name="commerce_customerattributes_quote" instance="CommerceMigration\CustomerAttributes\Observer\SaveQuoteValues"/>
+    </event>
+    <event name="sales_quote_address_save_after">
+        <observer name="commerce_customerattributes_quote_address" instance="CommerceMigration\CustomerAttributes\Observer\SaveQuoteAddressValues"/>
+    </event>
+    <event name="sales_quote_load_after">
+        <observer name="commerce_customerattributes_quote_load" instance="CommerceMigration\CustomerAttributes\Observer\LoadQuoteValues"/>
+    </event>
+    <event name="sales_quote_address_load_after">
+        <observer name="commerce_customerattributes_quote_address_load" instance="CommerceMigration\CustomerAttributes\Observer\LoadQuoteAddressValues"/>
+    </event>
+    <event name="sales_quote_address_collection_load_after">
+        <observer name="commerce_customerattributes_quote_addresses" instance="CommerceMigration\CustomerAttributes\Observer\LoadQuoteAddressValues"/>
+    </event>
+    <event name="sales_order_load_after">
+        <observer name="commerce_customerattributes_order_load" instance="CommerceMigration\CustomerAttributes\Observer\LoadOrderValues"/>
+    </event>
+    <event name="sales_order_address_load_after">
+        <observer name="commerce_customerattributes_address_load" instance="CommerceMigration\CustomerAttributes\Observer\LoadOrderAddressValues"/>
+    </event>
+    <event name="sales_order_address_collection_load_after">
+        <observer name="commerce_customerattributes_addresses_load" instance="CommerceMigration\CustomerAttributes\Observer\LoadOrderAddressValues"/>
+    </event>
+</config>

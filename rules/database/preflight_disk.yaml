@@ -1,0 +1,9 @@
+id: database.preflight.disk
+class: automatic
+description: "Stop"
+page: "02"
+status: partly
+when: "Free space is less than three times the database size (an estimate until a rehearsal measures it)"
+action: "Stop"
+check: "Convert stops when free space is too small"
+gap: "convert and upgrade check it when the database runs on this machine; a remote server is not checked. The factor of three is an estimate"

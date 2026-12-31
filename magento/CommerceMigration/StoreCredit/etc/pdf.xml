@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Sales:etc/pdf_file.xsd">
+    <totals>
+        <total name="customerbalance">
+            <title translate="true">Store Credit</title>
+            <source_field>customer_balance_amount</source_field>
+            <amount_prefix>-</amount_prefix>
+            <font_size>7</font_size>
+            <display_zero>false</display_zero>
+            <sort_order>660</sort_order>
+        </total>
+    </totals>
+</config>

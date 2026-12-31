@@ -1,0 +1,5 @@
+--- a/vendor/magento/module-catalog/Model/Product.php
++++ b/vendor/magento/module-catalog/Model/Product.php
+@@ -1 +1 @@
+-a
++b

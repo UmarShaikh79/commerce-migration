@@ -1,0 +1,15 @@
+<!--@subject {{trans "%sender shared a gift registry with you" sender=$sender}} @-->
+<!--@vars {"var name":"Invitee","var sender":"Sender","var message":"Message","var title":"Title","var url":"Link"} @-->
+<!--
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%name," name=$name}}</p>
+<p>{{var message}}</p>
+<p>{{trans "%sender shared the gift registry \"%title\":" sender=$sender title=$title}}</p>
+<p><a href="{{var url}}">{{var url}}</a></p>
+{{template config_path="design/email/footer_template"}}

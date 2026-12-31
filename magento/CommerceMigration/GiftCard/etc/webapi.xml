@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/giftCardAccounts/:code" method="GET">
+        <service class="CommerceMigration\GiftCard\Api\AccountManagementInterface" method="get"/>
+        <resources>
+            <resource ref="CommerceMigration_GiftCard::accounts"/>
+        </resources>
+    </route>
+    <route url="/V1/giftCardAccounts" method="POST">
+        <service class="CommerceMigration\GiftCard\Api\AccountManagementInterface" method="save"/>
+        <resources>
+            <resource ref="CommerceMigration_GiftCard::save"/>
+        </resources>
+    </route>
+    <route url="/V1/carts/:cartId/giftCards" method="GET">
+        <service class="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" method="getListByQuoteId"/>
+        <resources>
+            <resource ref="Magento_Cart::manage"/>
+        </resources>
+    </route>
+    <route url="/V1/carts/:cartId/giftCards" method="PUT">
+        <service class="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" method="saveByQuoteId"/>
+        <resources>
+            <resource ref="Magento_Cart::manage"/>
+        </resources>
+    </route>
+    <route url="/V1/carts/:cartId/giftCards/:giftCardCode" method="DELETE">
+        <service class="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" method="deleteByQuoteId"/>
+        <resources>
+            <resource ref="Magento_Cart::manage"/>
+        </resources>
+    </route>
+    <route url="/V1/carts/mine/giftCards" method="POST">
+        <service class="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" method="saveByQuoteId"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/carts/mine/giftCards/:giftCardCode" method="DELETE">
+        <service class="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" method="deleteByQuoteId"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/carts/mine/checkGiftCard/:giftCardCode" method="GET">
+        <service class="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" method="checkGiftCard"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="cartId" force="true">%cart_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/carts/guest-carts/:cartId/giftCards" method="POST">
+        <service class="CommerceMigration\GiftCard\Api\GuestGiftCardAccountManagementInterface" method="saveByQuoteId"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/carts/guest-carts/:cartId/giftCards/:giftCardCode" method="DELETE">
+        <service class="CommerceMigration\GiftCard\Api\GuestGiftCardAccountManagementInterface" method="deleteByQuoteId"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/carts/guest-carts/:cartId/checkGiftCard/:giftCardCode" method="GET">
+        <service class="CommerceMigration\GiftCard\Api\GuestGiftCardAccountManagementInterface" method="checkGiftCard"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

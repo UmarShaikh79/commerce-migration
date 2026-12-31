@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_Company::companies" title="Companies" translate="title"
+             module="CommerceMigration_Company" parent="Magento_Customer::customer" sortOrder="20"
+             action="commerce_company/company/index" resource="CommerceMigration_Company::companies"/>
+    </menu>
+</config>

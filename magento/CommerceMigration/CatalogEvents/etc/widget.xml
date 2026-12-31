@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="event_lister" class="Magento\CatalogEvent\Block\Widget\Lister">
+        <label translate="true">Catalog Events Carousel</label>
+        <description translate="true">Running, coming and ended sale events</description>
+        <parameters>
+            <parameter name="limit" xsi:type="text" required="true" visible="true">
+                <label translate="true">Frame Size</label>
+                <value>5</value>
+            </parameter>
+            <parameter name="scroll" xsi:type="text" required="true" visible="true">
+                <label translate="true">Scroll</label>
+                <value>2</value>
+            </parameter>
+            <parameter name="template" xsi:type="select" visible="false" required="true">
+                <options>
+                    <option name="default" value="widget/lister.phtml" selected="true">
+                        <label translate="true">Catalog Events Carousel Default Template</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+        <containers>
+            <container name="content">
+                <template name="lister" value="default"/>
+            </container>
+            <container name="sidebar.main">
+                <template name="lister" value="default"/>
+            </container>
+            <container name="sidebar.additional">
+                <template name="lister" value="default"/>
+            </container>
+        </containers>
+    </widget>
+</widgets>

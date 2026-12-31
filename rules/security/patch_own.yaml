@@ -1,0 +1,9 @@
+id: security.patch.own
+class: automatic
+description: "Changes app code: kept, checked with custom modules"
+page: "09"
+status: built
+when: "A test copy is prepared"
+action: "Already in the code; keep, check under page 4"
+check: "Listed in the assessment"
+gap: "none"

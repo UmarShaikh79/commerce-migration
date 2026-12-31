@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_SharedCatalog::manage" title="Shared Catalogs" translate="title" module="CommerceMigration_SharedCatalog"
+             parent="Magento_Catalog::inventory" sortOrder="70" action="sharedcatalogs/manage/index" resource="Magento_SharedCatalog::manage"/>
+    </menu>
+</config>

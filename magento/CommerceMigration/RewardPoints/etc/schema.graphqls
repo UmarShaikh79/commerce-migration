@@ -1,0 +1,75 @@
+type Mutation {
+    applyRewardPointsToCart(cartId: ID!): ApplyRewardPointsToCartOutput @resolver(class: "CommerceMigration\\RewardPoints\\Model\\Resolver\\Apply") @doc(description: "Pay with reward points.")
+    removeRewardPointsFromCart(cartId: ID!): RemoveRewardPointsFromCartOutput @resolver(class: "CommerceMigration\\RewardPoints\\Model\\Resolver\\Remove") @doc(description: "Stop paying with reward points.")
+}
+
+type ApplyRewardPointsToCartOutput {
+    cart: Cart!
+}
+
+type RemoveRewardPointsFromCartOutput {
+    cart: Cart!
+}
+
+type Cart {
+    applied_reward_points: RewardPointsAmount @resolver(class: "CommerceMigration\\RewardPoints\\Model\\Resolver\\CartPoints") @doc(description: "Reward points used on the cart.")
+}
+
+type Customer {
+    reward_points: RewardPoints @resolver(class: "CommerceMigration\\RewardPoints\\Model\\Resolver\\Balance") @doc(description: "Reward points of the customer.")
+}
+
+type RewardPoints {
+    balance: RewardPointsAmount
+    exchange_rates: RewardPointsExchangeRates
+    subscription_status: RewardPointsSubscriptionStatus
+    balance_history: [RewardPointsBalanceHistoryItem]
+}
+
+type RewardPointsAmount {
+    points: Float!
+    money: Money!
+}
+
+type RewardPointsExchangeRates {
+    earning: RewardPointsRate
+    redemption: RewardPointsRate
+}
+
+type RewardPointsRate {
+    points: Float!
+    currency_amount: Float!
+}
+
+type RewardPointsSubscriptionStatus {
+    balance_updates: RewardPointsSubscriptionStatusesEnum!
+    points_expiration_notifications: RewardPointsSubscriptionStatusesEnum!
+}
+
+enum RewardPointsSubscriptionStatusesEnum {
+    SUBSCRIBED
+    NOT_SUBSCRIBED
+}
+
+type RewardPointsBalanceHistoryItem {
+    balance: RewardPointsAmount
+    points_change: Float!
+    change_reason: String!
+    date: String!
+}
+
+type StoreConfig {
+    magento_reward_general_is_enabled: String
+    magento_reward_general_is_enabled_on_front: String
+    magento_reward_general_publish_history: String
+    magento_reward_general_min_points_balance: String
+    magento_reward_points_order: String
+    magento_reward_points_register: String
+    magento_reward_points_newsletter: String
+    magento_reward_points_invitation_customer: String
+    magento_reward_points_invitation_customer_limit: String
+    magento_reward_points_invitation_order: String
+    magento_reward_points_invitation_order_limit: String
+    magento_reward_points_review: String
+    magento_reward_points_review_limit: String
+}

@@ -1,0 +1,54 @@
+<?php
+/**
+ * @package CommerceMigration_CustomerSegments
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\CustomerSegments\ViewModel\Screen $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<?php $id = $viewModel->getSegmentId(); ?>
+<?php if ($id): ?>
+    <?php $count = $viewModel->getRowCount(); ?>
+    <h2><?= $escaper->escapeHtml(__('Matched Customers (%1)', $count)) ?></h2>
+    <p>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('segments/manage/export', ['id' => $id])) ?>">
+            <?= $escaper->escapeHtml(__('Export to CSV')) ?>
+        </a>
+    </p>
+    <table class="data-grid">
+        <thead>
+            <tr>
+                <?php $headings = [__('ID'), __('Name'), __('Email'), __('Website'), __('Customer Since')]; ?>
+                <?php foreach ($headings as $heading): ?>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+                <?php endforeach; ?>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($viewModel->getCustomers() as $customer): ?>
+                <tr>
+                    <td><?= (int) $customer['entity_id'] ?></td>
+                    <td><?= $escaper->escapeHtml($customer['firstname'] . ' ' . $customer['lastname']) ?></td>
+                    <td><?= $escaper->escapeHtml((string) $customer['email']) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->getWebsiteName((int) $customer['website_id'])) ?></td>
+                    <td><?= $escaper->escapeHtml((string) $customer['created_at']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php $page = $viewModel->getPage(); ?>
+    <p>
+        <?php if ($page > 1): ?>
+            <?php $previous = $block->getUrl('segments/manage/edit', ['id' => $id, 'page' => $page - 1]); ?>
+            <a href="<?= $escaper->escapeUrl($previous) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        <?php if ($page * $viewModel::PAGE_SIZE < $count): ?>
+            <?php $next = $block->getUrl('segments/manage/edit', ['id' => $id, 'page' => $page + 1]); ?>
+            <a href="<?= $escaper->escapeUrl($next) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+        <?php endif; ?>
+    </p>
+<?php endif; ?>

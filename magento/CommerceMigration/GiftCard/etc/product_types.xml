@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Catalog:etc/product_types.xsd">
+    <type name="giftcard" label="Gift Card" modelInstance="CommerceMigration\GiftCard\Model\Product\Type\GiftCard"
+          isQty="true" indexPriority="10" sortOrder="70">
+        <priceModel instance="CommerceMigration\GiftCard\Model\Product\Price"/>
+        <indexerModel instance="CommerceMigration\GiftCard\Model\Indexer\Price"/>
+        <customAttributes>
+            <attribute name="refundable" value="true"/>
+        </customAttributes>
+    </type>
+    <composableTypes>
+        <type name="giftcard"/>
+    </composableTypes>
+</config>

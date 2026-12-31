@@ -1,0 +1,9 @@
+id: database.baseline.match
+class: automatic
+description: "Stop if anything differs"
+page: "02"
+status: not_built
+when: "Before production rows are added"
+action: "Stop if anything differs"
+check: "Production rows are added only when counts match the baseline"
+gap: "Two phase cutover is not built"

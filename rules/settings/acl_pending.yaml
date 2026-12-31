@@ -1,0 +1,9 @@
+id: settings.acl.pending
+class: automatic
+description: "Keep the row"
+page: "06"
+status: built
+when: "Permission with no component yet"
+action: "Keep the row; the role cannot use what does not exist"
+check: "Rows stay; allowed permissions without a replacement are listed in acl-unmapped.txt"
+gap: "none"

@@ -1,0 +1,12 @@
+id: code.theme.template
+description: Carry a theme's own changes into the template of our component.
+handler: ai_assisted
+instruction: |
+  You get a theme's override of a Commerce template and the template of the component that replaces it.
+  Return the component's template with the theme's own wording, CSS classes and wrapper markup applied to it.
+  Keep every PHP call, variable, form field and link of the component's template. Add no call, script or variable
+  from the theme's file. If nothing of the theme can be carried over, answer cannot_do.
+allowed_paths:
+  - app/design/**/*.phtml
+max_changed_lines: 200
+forbidden_residue: []

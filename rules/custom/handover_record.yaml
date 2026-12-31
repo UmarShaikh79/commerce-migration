@@ -1,0 +1,9 @@
+id: custom.handover.record
+class: automatic
+description: "Record what a step could not answer in handover.yaml, with names and counts only"
+page: "34"
+status: built
+when: "A step stops or ends with something open"
+action: "Record what a step could not answer in handover.yaml, with names and counts only"
+check: "Running a step again replaces what it wrote; an approved answer stays"
+gap: none

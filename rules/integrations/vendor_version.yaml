@@ -1,0 +1,9 @@
+id: integration.vendor.version
+class: automatic
+description: "Page 5"
+page: "10"
+status: not_built
+when: "Vendor connector"
+action: "Page 5"
+check: "First exchange succeeds"
+gap: "By hand"

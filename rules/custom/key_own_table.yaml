@@ -1,0 +1,9 @@
+id: custom.key.own_table
+class: automatic
+description: "Check by commerce.key.detect"
+page: "04"
+status: built
+when: "row_id on a third-party or own table"
+action: "Check by commerce.key.detect; add to the page 2 table definitions if it holds staged ids"
+check: "Every value matches one key"
+gap: "none"

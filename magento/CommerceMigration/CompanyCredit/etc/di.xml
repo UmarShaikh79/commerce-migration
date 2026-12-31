@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\CompanyCredit\Api\MyCreditInterface" type="CommerceMigration\CompanyCredit\Model\MyCredit"/>
+    <type name="CommerceMigration\Company\Api\CompanyRepositoryInterface">
+        <plugin name="commerce_companycredit_openaccount" type="CommerceMigration\CompanyCredit\Plugin\OpenAccount"/>
+    </type>
+    <type name="Magento\Sales\Model\Order">
+        <plugin name="commerce_companycredit_refundcomment" type="CommerceMigration\CompanyCredit\Plugin\RefundComment"/>
+    </type>
+    <type name="CommerceMigration\Company\Ui\DataProvider\CompanyFormDataProvider">
+        <plugin name="commerce_companycredit_formdata" type="CommerceMigration\CompanyCredit\Plugin\CompanyFormCredit"/>
+    </type>
+    <type name="CommerceMigration\Company\Model\ResourceModel\Company\Grid\Collection">
+        <plugin name="commerce_companycredit_grid" type="CommerceMigration\CompanyCredit\Plugin\CompanyGridCredit"/>
+    </type>
+    <preference for="CommerceMigration\CompanyCredit\Api\CreditLimitRepositoryInterface" type="CommerceMigration\CompanyCredit\Model\Api\CreditLimitRepository"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\CreditLimitManagementInterface" type="CommerceMigration\CompanyCredit\Model\Api\CreditLimitManagement"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\CreditBalanceManagementInterface" type="CommerceMigration\CompanyCredit\Model\Api\CreditBalanceManagement"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\CreditHistoryManagementInterface" type="CommerceMigration\CompanyCredit\Model\Api\CreditHistoryManagement"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\Data\CreditLimitInterface" type="CommerceMigration\CompanyCredit\Data\Api\CreditLimit"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\Data\HistoryInterface" type="CommerceMigration\CompanyCredit\Data\Api\History"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\Data\CreditBalanceOptionsInterface" type="CommerceMigration\CompanyCredit\Data\Api\CreditBalanceOptions"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\Data\CreditLimitSearchResultsInterface" type="CommerceMigration\CompanyCredit\Data\Api\CreditLimitSearchResults"/>
+    <preference for="CommerceMigration\CompanyCredit\Api\Data\HistorySearchResultsInterface" type="CommerceMigration\CompanyCredit\Data\Api\HistorySearchResults"/>
+    <type name="Magento\Sales\Model\Order\Payment">
+        <plugin name="commerce_companycredit_refundtarget" type="CommerceMigration\CompanyCredit\Plugin\RefundTarget"/>
+    </type>
+    <type name="CommerceMigration\Returns\ViewModel\Pages">
+        <plugin name="commerce_companycredit_resolutions" type="CommerceMigration\CompanyCredit\Plugin\ReturnResolutions"/>
+    </type>
+</config>

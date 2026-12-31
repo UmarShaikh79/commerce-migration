@@ -1,0 +1,9 @@
+id: database.copy.target
+class: automatic
+description: "Stop"
+page: "02"
+status: built
+when: "The working database has the source's name"
+action: "Stop"
+check: "copy refuses the source name"
+gap: "none"

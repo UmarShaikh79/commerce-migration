@@ -1,0 +1,9 @@
+id: extensions.disabled
+class: decision
+description: "Leave the code out, keep its tables"
+page: "05"
+status: partly
+when: "Disabled in config.php"
+action: "Leave the code out, keep its tables"
+check: "The extension code is absent and its tables are kept"
+gap: "Reported; leaving the code out is by hand"

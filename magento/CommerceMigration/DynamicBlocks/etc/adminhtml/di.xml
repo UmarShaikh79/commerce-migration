@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_DynamicBlocks
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\SalesRule\Model\Rule\DataProvider">
+        <plugin name="commerce_dynamic_blocks" type="CommerceMigration\DynamicBlocks\Plugin\ShowCartRuleBanners"/>
+    </type>
+    <type name="Magento\CatalogRule\Model\Rule\DataProvider">
+        <plugin name="commerce_dynamic_blocks" type="CommerceMigration\DynamicBlocks\Plugin\ShowCatalogRuleBanners"/>
+    </type>
+    <type name="Magento\Framework\View\FileSystem">
+        <plugin name="commerce_dynamic_blocks_widget_template"
+                type="CommerceMigration\DynamicBlocks\Plugin\FindWidgetTemplate"/>
+    </type>
+    <virtualType name="AppearanceSourceDynamicBlock" type="Magento\PageBuilder\Model\Source\VisualSelect">
+        <arguments>
+            <argument name="optionsSize" xsi:type="string">large</argument>
+            <argument name="optionsData" xsi:type="array">
+                <item name="0" xsi:type="array">
+                    <item name="value" xsi:type="string">default</item>
+                    <item name="title" xsi:type="string" translate="true">Default</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Magento\PageBuilder\Model\Stage\RendererPool">
+        <arguments>
+            <argument name="renderers" xsi:type="array">
+                <item name="dynamic_block" xsi:type="object">CommerceMigration\DynamicBlocks\Model\Stage\DynamicBlockRenderer</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

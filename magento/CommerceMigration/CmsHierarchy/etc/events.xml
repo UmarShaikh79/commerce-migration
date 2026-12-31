@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="cms_page_save_before">
+        <observer name="commerce_migration_tree_prepare" instance="CommerceMigration\CmsHierarchy\Observer\PrepareHierarchy"/>
+    </event>
+    <event name="cms_page_save_after">
+        <observer name="commerce_migration_tree_nodes" instance="CommerceMigration\CmsHierarchy\Observer\SavePageNodes"/>
+    </event>
+    <event name="store_delete_after">
+        <observer name="commerce_migration_tree_store" instance="CommerceMigration\CmsHierarchy\Observer\DeleteStoreTree"/>
+    </event>
+    <event name="website_delete_after">
+        <observer name="commerce_migration_tree_website" instance="CommerceMigration\CmsHierarchy\Observer\DeleteStoreTree"/>
+    </event>
+</config>

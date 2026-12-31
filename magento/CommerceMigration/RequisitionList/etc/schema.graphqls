@@ -1,0 +1,20 @@
+type Customer {
+    requisition_lists: [CommerceRequisitionList] @resolver(class: "CommerceMigration\\RequisitionList\\Model\\Resolver\\All")
+}
+
+type CommerceRequisitionList {
+    id: Int
+    name: String
+    description: String
+    items_count: Int
+}
+
+input CommerceRequisitionListInput {
+    name: String!
+    description: String
+}
+
+type Mutation {
+    createRequisitionList(input: CommerceRequisitionListInput!): CommerceRequisitionList @resolver(class: "CommerceMigration\\RequisitionList\\Model\\Resolver\\Create")
+    addSkuToRequisitionList(list_id: Int!, sku: String!, quantity: Float!): Boolean @resolver(class: "CommerceMigration\\RequisitionList\\Model\\Resolver\\AddSku")
+}

@@ -1,0 +1,331 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_giftwrapping" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Gift Wrapping Table">
+        <column xsi:type="int" name="wrapping_id" unsigned="true" identity="true" nullable="false"
+                comment="Wrapping Id"/>
+        <column xsi:type="smallint" name="status" unsigned="true" identity="false" nullable="false"
+                comment="Status"/>
+        <column xsi:type="decimal" name="base_price" precision="12" scale="4" unsigned="false" nullable="false"
+                comment="Base Price"/>
+        <column xsi:type="varchar" name="image" length="255" nullable="true"
+                comment="Image"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="wrapping_id"/>
+        </constraint>
+        <index referenceId="MAGENTO_GIFTWRAPPING_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+    </table>
+    <table name="magento_giftwrapping_store_attributes" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Gift Wrapping Attribute Table">
+        <column xsi:type="int" name="wrapping_id" unsigned="true" identity="false" nullable="false"
+                comment="Wrapping Id"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false"
+                comment="Store Id"/>
+        <column xsi:type="varchar" name="design" length="255" nullable="false"
+                comment="Design"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="wrapping_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_8048F7FF66F3AAB2D429C60D0E4F8A58"
+                    table="magento_giftwrapping_store_attributes" column="wrapping_id"
+                    referenceTable="magento_giftwrapping" referenceColumn="wrapping_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_GIFTWRAPPING_STORE_ATTRIBUTES_STORE_ID_STORE_STORE_ID"
+                    table="magento_giftwrapping_store_attributes" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_GIFTWRAPPING_STORE_ATTRIBUTES_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="magento_giftwrapping_website" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Gift Wrapping Website Table">
+        <column xsi:type="int" name="wrapping_id" unsigned="true" identity="false" nullable="false"
+                comment="Wrapping Id"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" identity="false" nullable="false"
+                comment="Website Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="wrapping_id"/>
+            <column name="website_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_9F4CF77669BFC319A247D8AB96B440B9"
+                    table="magento_giftwrapping_website" column="wrapping_id"
+                    referenceTable="magento_giftwrapping" referenceColumn="wrapping_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_GIFTWRAPPING_WEBSITE_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID"
+                    table="magento_giftwrapping_website" column="website_id"
+                    referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_GIFTWRAPPING_WEBSITE_WEBSITE_ID" indexType="btree">
+            <column name="website_id"/>
+        </index>
+    </table>
+    <table name="quote" resource="checkout">
+        <column xsi:type="int" name="gw_id" nullable="true" comment="Gw id"/>
+        <column xsi:type="int" name="gw_allow_gift_receipt" nullable="true" comment="Gw allow gift receipt"/>
+        <column xsi:type="int" name="gw_add_card" nullable="true" comment="Gw add card"/>
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_items_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw items base price"/>
+        <column xsi:type="decimal" name="gw_items_price" precision="12" scale="4" nullable="true"
+                comment="Gw items price"/>
+        <column xsi:type="decimal" name="gw_card_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw card base price"/>
+        <column xsi:type="decimal" name="gw_card_price" precision="12" scale="4" nullable="true"
+                comment="Gw card price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax amount"/>
+        <column xsi:type="decimal" name="gw_items_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items tax amount"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax amount"/>
+        <column xsi:type="decimal" name="gw_card_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card tax amount"/>
+        <column xsi:type="decimal" name="gw_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw base price incl tax"/>
+        <column xsi:type="decimal" name="gw_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw price incl tax"/>
+        <column xsi:type="decimal" name="gw_items_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw items base price incl tax"/>
+        <column xsi:type="decimal" name="gw_items_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw items price incl tax"/>
+        <column xsi:type="decimal" name="gw_card_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw card base price incl tax"/>
+        <column xsi:type="decimal" name="gw_card_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw card price incl tax"/>
+    </table>
+    <table name="quote_address" resource="checkout">
+        <column xsi:type="int" name="gw_id" nullable="true" comment="Gw id"/>
+        <column xsi:type="int" name="gw_allow_gift_receipt" nullable="true" comment="Gw allow gift receipt"/>
+        <column xsi:type="int" name="gw_add_card" nullable="true" comment="Gw add card"/>
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_items_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw items base price"/>
+        <column xsi:type="decimal" name="gw_items_price" precision="12" scale="4" nullable="true"
+                comment="Gw items price"/>
+        <column xsi:type="decimal" name="gw_card_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw card base price"/>
+        <column xsi:type="decimal" name="gw_card_price" precision="12" scale="4" nullable="true"
+                comment="Gw card price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax amount"/>
+        <column xsi:type="decimal" name="gw_items_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items tax amount"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax amount"/>
+        <column xsi:type="decimal" name="gw_card_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card tax amount"/>
+        <column xsi:type="decimal" name="gw_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw base price incl tax"/>
+        <column xsi:type="decimal" name="gw_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw price incl tax"/>
+        <column xsi:type="decimal" name="gw_items_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw items base price incl tax"/>
+        <column xsi:type="decimal" name="gw_items_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw items price incl tax"/>
+        <column xsi:type="decimal" name="gw_card_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw card base price incl tax"/>
+        <column xsi:type="decimal" name="gw_card_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw card price incl tax"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="int" name="gw_id" nullable="true" comment="Gw id"/>
+        <column xsi:type="int" name="gw_allow_gift_receipt" nullable="true" comment="Gw allow gift receipt"/>
+        <column xsi:type="int" name="gw_add_card" nullable="true" comment="Gw add card"/>
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_items_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw items base price"/>
+        <column xsi:type="decimal" name="gw_items_price" precision="12" scale="4" nullable="true"
+                comment="Gw items price"/>
+        <column xsi:type="decimal" name="gw_card_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw card base price"/>
+        <column xsi:type="decimal" name="gw_card_price" precision="12" scale="4" nullable="true"
+                comment="Gw card price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax amount"/>
+        <column xsi:type="decimal" name="gw_items_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items tax amount"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax amount"/>
+        <column xsi:type="decimal" name="gw_card_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card tax amount"/>
+        <column xsi:type="decimal" name="gw_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw base price incl tax"/>
+        <column xsi:type="decimal" name="gw_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw price incl tax"/>
+        <column xsi:type="decimal" name="gw_items_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw items base price incl tax"/>
+        <column xsi:type="decimal" name="gw_items_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw items price incl tax"/>
+        <column xsi:type="decimal" name="gw_card_base_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw card base price incl tax"/>
+        <column xsi:type="decimal" name="gw_card_price_incl_tax" precision="12" scale="4" nullable="true"
+                comment="Gw card price incl tax"/>
+        <column xsi:type="decimal" name="gw_base_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw base price invoiced"/>
+        <column xsi:type="decimal" name="gw_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw price invoiced"/>
+        <column xsi:type="decimal" name="gw_items_base_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw items base price invoiced"/>
+        <column xsi:type="decimal" name="gw_items_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw items price invoiced"/>
+        <column xsi:type="decimal" name="gw_card_base_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw card base price invoiced"/>
+        <column xsi:type="decimal" name="gw_card_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw card price invoiced"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount invoiced"/>
+        <column xsi:type="decimal" name="gw_tax_amount_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount invoiced"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax invoiced"/>
+        <column xsi:type="decimal" name="gw_items_tax_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw items tax invoiced"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax invoiced"/>
+        <column xsi:type="decimal" name="gw_card_tax_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw card tax invoiced"/>
+        <column xsi:type="decimal" name="gw_base_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw base price refunded"/>
+        <column xsi:type="decimal" name="gw_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw price refunded"/>
+        <column xsi:type="decimal" name="gw_items_base_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw items base price refunded"/>
+        <column xsi:type="decimal" name="gw_items_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw items price refunded"/>
+        <column xsi:type="decimal" name="gw_card_base_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw card base price refunded"/>
+        <column xsi:type="decimal" name="gw_card_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw card price refunded"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount refunded"/>
+        <column xsi:type="decimal" name="gw_tax_amount_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount refunded"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax refunded"/>
+        <column xsi:type="decimal" name="gw_items_tax_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw items tax refunded"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax refunded"/>
+        <column xsi:type="decimal" name="gw_card_tax_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw card tax refunded"/>
+    </table>
+    <table name="quote_item" resource="checkout">
+        <column xsi:type="int" name="gw_id" nullable="true" comment="Gw id"/>
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+    </table>
+    <table name="sales_order_item" resource="sales">
+        <column xsi:type="int" name="gw_id" nullable="true" comment="Gw id"/>
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+        <column xsi:type="decimal" name="gw_base_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw base price invoiced"/>
+        <column xsi:type="decimal" name="gw_price_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw price invoiced"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount invoiced"/>
+        <column xsi:type="decimal" name="gw_tax_amount_invoiced" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount invoiced"/>
+        <column xsi:type="decimal" name="gw_base_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw base price refunded"/>
+        <column xsi:type="decimal" name="gw_price_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw price refunded"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount refunded"/>
+        <column xsi:type="decimal" name="gw_tax_amount_refunded" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount refunded"/>
+    </table>
+    <table name="sales_invoice" resource="sales">
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_items_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw items base price"/>
+        <column xsi:type="decimal" name="gw_items_price" precision="12" scale="4" nullable="true"
+                comment="Gw items price"/>
+        <column xsi:type="decimal" name="gw_card_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw card base price"/>
+        <column xsi:type="decimal" name="gw_card_price" precision="12" scale="4" nullable="true"
+                comment="Gw card price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax amount"/>
+        <column xsi:type="decimal" name="gw_items_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items tax amount"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax amount"/>
+        <column xsi:type="decimal" name="gw_card_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card tax amount"/>
+    </table>
+    <table name="sales_creditmemo" resource="sales">
+        <column xsi:type="decimal" name="gw_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw base price"/>
+        <column xsi:type="decimal" name="gw_price" precision="12" scale="4" nullable="true"
+                comment="Gw price"/>
+        <column xsi:type="decimal" name="gw_items_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw items base price"/>
+        <column xsi:type="decimal" name="gw_items_price" precision="12" scale="4" nullable="true"
+                comment="Gw items price"/>
+        <column xsi:type="decimal" name="gw_card_base_price" precision="12" scale="4" nullable="true"
+                comment="Gw card base price"/>
+        <column xsi:type="decimal" name="gw_card_price" precision="12" scale="4" nullable="true"
+                comment="Gw card price"/>
+        <column xsi:type="decimal" name="gw_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw base tax amount"/>
+        <column xsi:type="decimal" name="gw_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw tax amount"/>
+        <column xsi:type="decimal" name="gw_items_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items base tax amount"/>
+        <column xsi:type="decimal" name="gw_items_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw items tax amount"/>
+        <column xsi:type="decimal" name="gw_card_base_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card base tax amount"/>
+        <column xsi:type="decimal" name="gw_card_tax_amount" precision="12" scale="4" nullable="true"
+                comment="Gw card tax amount"/>
+    </table>
+</schema>

@@ -1,0 +1,94 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Returns\ViewModel\Pages $viewModel */
+$viewModel = $block->getData('view_model');
+$rma = $viewModel->getReturn();
+if ($rma === null) {
+    return;
+}
+$carriers = $viewModel->getCarriers($rma);
+$address = $viewModel->getReturnAddress($rma);
+$post = static fn (string $action): string => $block->getUrl('returns/request/' . $action, ['id' => $rma->id]);
+?>
+<p><?= $escaper->escapeHtml(__(
+    'Return #%1 for order #%2: %3',
+    $rma->incrementId,
+    $rma->orderIncrementId,
+    $viewModel->getStatusLabel($rma->status)
+)) ?></p>
+<?php if ($address): ?>
+    <h3><?= $escaper->escapeHtml(__('Return Address')) ?></h3>
+    <p><?= $escaper->escapeHtml(implode(', ', $address)) ?></p>
+<?php endif; ?>
+<table class="data table">
+    <thead><tr>
+        <?php foreach ([__('Product'), __('Details'), __('Requested'), __('Authorized'), __('Approved'),
+            __('Status')] as $head): ?>
+            <th><?= $escaper->escapeHtml($head) ?></th>
+        <?php endforeach; ?>
+    </tr></thead>
+    <tbody>
+        <?php foreach ($viewModel->getItems($rma) as $item): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($item->name) ?><br><?= $escaper->escapeHtml($item->sku) ?></td>
+                <td><?php foreach ($viewModel->getValues($item) as $value): ?>
+                    <?= $escaper->escapeHtml($value['label'] . ': '
+                        . ($value['file'] ? __('attached') : $value['text'])) ?><br>
+                <?php endforeach; ?></td>
+                <td><?= (float) $item->qtyRequested ?></td>
+                <td><?= $escaper->escapeHtml((string) $item->qtyAuthorized) ?></td>
+                <td><?= $escaper->escapeHtml((string) $item->qtyApproved) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->getStatusLabel($item->status)) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<?php $tracks = $viewModel->getTracks($rma); ?>
+<?php if ($tracks || $carriers): ?>
+    <h3><?= $escaper->escapeHtml(__('Shipping Information')) ?></h3>
+    <?php foreach ($tracks as $track): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($post('delTrack')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="track_id" value="<?= (int) $track->id ?>">
+            <p><?= $escaper->escapeHtml($track->carrierTitle . ': ' . $track->number) ?>
+                <?php if (!$track->byAdmin && $carriers): ?>
+                    <button type="submit" class="action secondary">
+                        <span><?= $escaper->escapeHtml(__('Remove')) ?></span></button>
+                <?php endif; ?></p>
+        </form>
+    <?php endforeach; ?>
+    <?php if ($carriers): ?>
+        <form class="commerce-return-track" method="post" action="<?= $escaper->escapeUrl($post('track')) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <select name="carrier">
+                <?php foreach ($carriers as $code => $title): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($code) ?>"><?= $escaper->escapeHtml($title) ?></option>
+                <?php endforeach; ?>
+            </select>
+            <input type="text" name="number" placeholder="<?= $escaper->escapeHtmlAttr(__('Tracking Number')) ?>">
+            <button type="submit" class="action primary">
+                <span><?= $escaper->escapeHtml(__('Add')) ?></span></button>
+        </form>
+    <?php endif; ?>
+<?php endif; ?>
+<h3><?= $escaper->escapeHtml(__('Comments')) ?></h3>
+<?php foreach ($viewModel->getComments($rma) as $comment): ?>
+    <p><strong><?= $escaper->escapeHtml((int) $comment['is_admin'] ? __('Store') : __('You')) ?>
+        (<?= $escaper->escapeHtml(substr((string) $comment['created_at'], 0, 10)) ?>):</strong>
+        <?= $escaper->escapeHtml((string) $comment['comment']) ?></p>
+<?php endforeach; ?>
+<?php if ($viewModel->isOpen($rma)): ?>
+    <form class="commerce-return-comment" method="post" action="<?= $escaper->escapeUrl($post('comment')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <p><textarea name="comment" rows="3"></textarea></p>
+        <button type="submit" class="action secondary">
+            <span><?= $escaper->escapeHtml(__('Send')) ?></span></button>
+    </form>
+<?php endif; ?>

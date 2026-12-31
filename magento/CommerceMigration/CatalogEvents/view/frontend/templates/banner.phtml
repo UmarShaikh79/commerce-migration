@@ -1,0 +1,38 @@
+<?php
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+use CommerceMigration\CatalogEvents\Data\Event;
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\CatalogEvents\ViewModel\Banner $viewModel */
+$viewModel = $block->getData('view_model');
+$event = $block->getData('page') === 'product' ? $viewModel->onProduct() : $viewModel->onCategory();
+if ($event === null) {
+    return;
+}
+?>
+<div class="block block-category-event">
+    <div class="block-title"><strong>
+        <?php if ($event->status === Event::OPEN): ?>
+            <?= $escaper->escapeHtml(__('Sale Ends In')) ?>
+        <?php elseif ($event->status === Event::UPCOMING): ?>
+            <?= $escaper->escapeHtml(__('Coming Soon')) ?>
+        <?php else: ?>
+            <?= $escaper->escapeHtml(__('Closed')) ?>
+        <?php endif; ?>
+    </strong></div>
+    <div class="block-content">
+        <?php if ($event->isOpen()): ?>
+            <span data-mage-init='{"CommerceMigration_CatalogEvents/js/countdown":
+                {"end": <?= (int) $viewModel->timestamp($event->end) ?>}}'></span>
+        <?php else: ?>
+            <span class="start"><?= $escaper->escapeHtml($viewModel->date($event->start)) ?></span> -
+            <span class="end"><?= $escaper->escapeHtml($viewModel->date($event->end)) ?></span>
+        <?php endif; ?>
+    </div>
+</div>

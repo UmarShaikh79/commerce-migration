@@ -1,0 +1,37 @@
+<?php
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\NegotiableQuote\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php if (!$viewModel->mayRequest()): ?>
+    <?php return; ?>
+<?php endif; ?>
+<form class="form" method="post" enctype="multipart/form-data"
+      action="<?= $escaper->escapeUrl($block->getUrl('quotes/quote/request')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <fieldset class="fieldset">
+        <legend class="legend"><span><?= $escaper->escapeHtml(__('Request a quote for this cart')) ?></span></legend>
+        <div class="field required">
+            <label class="label" for="quote-name"><span><?= $escaper->escapeHtml(__('Quote name')) ?></span></label>
+            <div class="control"><input class="input-text" id="quote-name" type="text" name="name" maxlength="255"
+                                        required></div>
+        </div>
+        <div class="field">
+            <label class="label" for="quote-comment"><span><?= $escaper->escapeHtml(__('Message')) ?></span></label>
+            <div class="control"><textarea id="quote-comment" name="comment" rows="2"></textarea></div>
+        </div>
+        <div class="field">
+            <label class="label" for="quote-files"><span><?= $escaper->escapeHtml(__('Files')) ?></span></label>
+            <div class="control"><input id="quote-files" type="file" name="files[]" multiple
+                                        accept="<?= $escaper->escapeHtmlAttr($viewModel->getAccept()) ?>"></div>
+        </div>
+    </fieldset>
+    <button type="submit" class="action secondary"><?= $escaper->escapeHtml(__('Request a quote')) ?></button>
+</form>

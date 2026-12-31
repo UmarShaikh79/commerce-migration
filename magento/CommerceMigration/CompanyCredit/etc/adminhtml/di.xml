@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Sales\Block\Adminhtml\Order\Creditmemo\Create\Items">
+        <plugin name="commerce_companycredit_refundbutton" type="CommerceMigration\CompanyCredit\Plugin\RefundScreen"/>
+    </type>
+    <type name="CommerceMigration\StoreCredit\Block\Adminhtml\Creditmemo\Refund">
+        <plugin name="commerce_companycredit_nostorecredit" type="CommerceMigration\CompanyCredit\Plugin\NoStoreCreditRefund"/>
+    </type>
+    <type name="Magento\Config\Model\Config">
+        <plugin name="commerce_companycredit_basecurrency" type="CommerceMigration\CompanyCredit\Plugin\BaseCurrencyChange"/>
+    </type>
+    <type name="Magento\Store\Model\Website">
+        <plugin name="commerce_companycredit_website" type="CommerceMigration\CompanyCredit\Plugin\WebsiteRemoved"/>
+    </type>
+    <type name="CommerceMigration\Company\Controller\Adminhtml\Company\Edit">
+        <plugin name="commerce_companycredit_currency" type="CommerceMigration\CompanyCredit\Plugin\InvalidCurrencyNotice"/>
+    </type>
+</config>

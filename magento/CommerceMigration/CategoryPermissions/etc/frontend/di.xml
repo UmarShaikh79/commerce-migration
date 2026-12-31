@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryPermissions
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Catalog\Model\ResourceModel\Product\Collection">
+        <plugin name="commerce_categorypermissions_products" type="CommerceMigration\CategoryPermissions\Plugin\FilterProducts"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote">
+        <plugin name="commerce_categorypermissions_cart" type="CommerceMigration\CategoryPermissions\Plugin\GuardCart"/>
+    </type>
+    <type name="Magento\Catalog\Controller\Category\View">
+        <plugin name="commerce_categorypermissions_category" type="CommerceMigration\CategoryPermissions\Plugin\GuardCategoryPage"/>
+    </type>
+    <type name="Magento\Catalog\Model\ResourceModel\Category\Collection">
+        <plugin name="commerce_categorypermissions_menu" type="CommerceMigration\CategoryPermissions\Plugin\FilterCategories"/>
+    </type>
+    <type name="Magento\Framework\Pricing\Render\PriceBox">
+        <plugin name="commerce_categorypermissions_price" type="CommerceMigration\CategoryPermissions\Plugin\HidePrice"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\View">
+        <plugin name="commerce_categorypermissions_data" type="CommerceMigration\CategoryPermissions\Plugin\HidePriceData"/>
+    </type>
+    <type name="Magento\ConfigurableProduct\Block\Product\View\Type\Configurable">
+        <plugin name="commerce_categorypermissions_options" type="CommerceMigration\CategoryPermissions\Plugin\HidePriceData"/>
+    </type>
+    <type name="Magento\Catalog\Model\Layer\FilterList">
+        <plugin name="commerce_categorypermissions_pricefilter" type="CommerceMigration\CategoryPermissions\Plugin\PriceFilter"/>
+    </type>
+    <type name="Magento\Theme\Block\Html\Topmenu">
+        <plugin name="commerce_categorypermissions_menucache" type="CommerceMigration\CategoryPermissions\Plugin\CacheByGroup"/>
+    </type>
+    <type name="Magento\Framework\Pricing\Render\PriceBox">
+        <plugin name="commerce_categorypermissions_pricecache" type="CommerceMigration\CategoryPermissions\Plugin\CachePriceByGroup"/>
+    </type>
+    <type name="Magento\Elasticsearch\ElasticAdapter\SearchAdapter\Mapper">
+        <plugin name="commerce_categorypermissions_search" type="CommerceMigration\CategoryPermissions\Plugin\FilterSearch"/>
+    </type>
+    <type name="Smile\ElasticsuiteCore\Search\Adapter\Elasticsuite\Request\Mapper">
+        <plugin name="commerce_categorypermissions_searchsuite" type="CommerceMigration\CategoryPermissions\Plugin\FilterSearch"/>
+    </type>
+</config>

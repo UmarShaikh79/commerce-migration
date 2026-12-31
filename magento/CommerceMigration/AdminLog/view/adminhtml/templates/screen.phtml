@@ -1,0 +1,71 @@
+<?php
+/**
+ * @package CommerceMigration_AdminLog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\AdminLog\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('adminlog/manage/index')) ?>" method="get">
+    <label><?= $escaper->escapeHtml(__('User')) ?>
+        <input type="text" name="user" value="<?= $escaper->escapeHtmlAttr($viewModel->getUser()) ?>"></label>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Filter')) ?></button>
+    <?php foreach (['csv' => __('Export CSV'), 'xml' => __('Export XML')] as $format => $label): ?>
+        <?php $query = ['user' => $viewModel->getUser(), 'format' => $format]; ?>
+        <?php $url = $block->getUrl('adminlog/manage/export', ['_query' => $query]); ?>
+        <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($label) ?></a>
+    <?php endforeach; ?>
+</form>
+<details>
+    <summary><?= $escaper->escapeHtml(__('What is recorded')) ?></summary>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('adminlog/manage/choose')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <?php foreach ($viewModel->getGroups() as $code => $group): ?>
+            <label><input type="checkbox" name="logged[]" value="<?= $escaper->escapeHtmlAttr($code) ?>"
+                    <?= $group['logged'] ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__($group['label'])) ?></label><br>
+        <?php endforeach; ?>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+    </form>
+</details>
+<?php $events = $viewModel->getEvents(); ?>
+<?php $changes = $viewModel->getChanges($events); ?>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php $headings = [
+                __('Time, UTC'), __('User'), __('Area'), __('Action'), __('Result'), __('Ids'), __('Changes'),
+            ]; ?>
+            <?php foreach ($headings as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($events as $event): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $event['time']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $event['user']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $event['event_code']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $event['action']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $event['status']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $event['info']) ?></td>
+                <td>
+                    <?php foreach ($changes[(int) $event['log_id']] ?? [] as $change): ?>
+                        <details>
+                            <summary>
+                                <?= $escaper->escapeHtml($change['source_name'] . ' #' . $change['source_id']) ?>
+                            </summary>
+                            <div><?= $escaper->escapeHtml(__('Before: %1', $change['original_data'])) ?></div>
+                            <div><?= $escaper->escapeHtml(__('After: %1', $change['result_data'])) ?></div>
+                        </details>
+                    <?php endforeach; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

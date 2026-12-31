@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_CompanyCredit::manage" title="Company Credit" translate="title" module="CommerceMigration_CompanyCredit"
+             sortOrder="45" parent="Magento_Customer::customer" action="companycredit/credit/index"
+             resource="CommerceMigration_CompanyCredit::manage"/>
+    </menu>
+</config>

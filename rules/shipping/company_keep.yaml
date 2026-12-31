@@ -1,0 +1,9 @@
+id: shipping.company.keep
+class: automatic
+description: "Component 16 provides them"
+page: "08"
+status: built
+when: "A test copy is prepared"
+action: "Component 16 provides them"
+check: "A company keeps its limits"
+gap: none

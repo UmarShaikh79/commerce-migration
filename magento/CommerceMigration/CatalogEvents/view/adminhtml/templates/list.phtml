@@ -1,0 +1,34 @@
+<?php
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CatalogEvents\Block\Adminhtml\Events $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<p><a class="action-primary" href="<?= $escaper->escapeUrl($block->getUrl('eventsadmin/manage/edit')) ?>">
+    <?= $escaper->escapeHtml(__('Add Catalog Event')) ?></a></p>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Category'), __('Starts'), __('Ends'), __('Status'), __('Sort Order')] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($block->getEvents() as $event): ?>
+            <?php $link = $block->getUrl('eventsadmin/manage/edit', ['event_id' => $event->id]); ?>
+            <tr>
+                <td><a href="<?= $escaper->escapeUrl($link) ?>">
+                    <?= $escaper->escapeHtml($block->getCategoryName($event)) ?></a></td>
+                <td><?= $escaper->escapeHtml(str_replace('T', ' ', $block->inputTime($event->start))) ?></td>
+                <td><?= $escaper->escapeHtml(str_replace('T', ' ', $block->inputTime($event->end))) ?></td>
+                <td><?= $escaper->escapeHtml($block->getStatusText($event)) ?></td>
+                <td><?= (int) $event->sortOrder ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

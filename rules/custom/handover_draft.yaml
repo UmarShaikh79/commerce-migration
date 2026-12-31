@@ -1,0 +1,9 @@
+id: custom.handover.draft
+class: automatic
+description: "Let the local model draft an answer from code the tool found, and write it only when a person accepts"
+page: "34"
+status: partly
+when: "A company status is not declared"
+action: "Let the local model draft an answer from code the tool found, and write it only when a person accepts"
+check: "Every quoted line exists where it says and is about the status"
+gap: "Only company statuses are drafted. The meaning of a quote is not checked"

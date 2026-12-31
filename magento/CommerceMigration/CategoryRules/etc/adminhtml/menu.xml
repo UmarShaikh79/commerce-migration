@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_CategoryRules::manage" title="Category Rules" translate="title" module="CommerceMigration_CategoryRules"
+             parent="Magento_Catalog::inventory" sortOrder="80" action="categoryrules/manage/index" resource="CommerceMigration_CategoryRules::manage"/>
+        <add id="CommerceMigration_CategoryRules::merchandiser" title="Merchandiser" translate="title"
+             module="CommerceMigration_CategoryRules" parent="Magento_Catalog::inventory" sortOrder="81"
+             action="categoryrules/merchandiser/index" resource="CommerceMigration_CategoryRules::manage"/>
+    </menu>
+</config>

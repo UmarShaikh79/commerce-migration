@@ -1,0 +1,9 @@
+id: security.patch.vendor
+class: decision
+description: "Changes a third-party extension"
+page: "09"
+status: built
+when: "A test copy is prepared"
+action: "Prefer a fixed vendor version (page 5)"
+check: "Listed in the assessment"
+gap: "none"

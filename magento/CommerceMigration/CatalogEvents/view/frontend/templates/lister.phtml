@@ -1,0 +1,48 @@
+<?php
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+use CommerceMigration\CatalogEvents\Data\Event;
+
+/** @var \CommerceMigration\CatalogEvents\Block\Widget\Lister $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$items = $block->getItems();
+if ($items === []) {
+    return;
+}
+?>
+<div class="events-slider" data-mage-init='{"CommerceMigration_CatalogEvents/js/carousel":
+    {"pageSize": <?= (int) $block->getPageSize() ?>, "scrollSize": <?= (int) $block->getScrollSize() ?>}}'>
+    <button type="button" class="action backward" data-step="-1">&laquo;</button>
+    <ul>
+        <?php foreach ($items as $item): ?>
+            <li class="event">
+                <a href="<?= $escaper->escapeUrl($item['url']) ?>">
+                    <?php if ($item['image'] !== ''): ?>
+                        <img src="<?= $escaper->escapeUrl($item['image']) ?>"
+                             alt="<?= $escaper->escapeHtmlAttr($item['name']) ?>">
+                    <?php else: ?>
+                        <span><?= $escaper->escapeHtml($item['name']) ?></span>
+                    <?php endif; ?>
+                </a>
+                <?php if ($item['event']->status === Event::OPEN): ?>
+                    <strong><?= $escaper->escapeHtml(__('Sale Ends In')) ?></strong>
+                    <span data-mage-init='{"CommerceMigration_CatalogEvents/js/countdown":
+                        {"end": <?= (int) $block->getBanner()->timestamp($item['event']->end) ?>}}'></span>
+                    <a href="<?= $escaper->escapeUrl($item['url']) ?>"><?= $escaper->escapeHtml(__('Go To Sale')) ?></a>
+                <?php else: ?>
+                    <?php $upcoming = $item['event']->status === Event::UPCOMING; ?>
+                    <strong><?= $escaper->escapeHtml($upcoming ? __('Coming Soon') : __('Closed')) ?></strong>
+                    <span><?= $escaper->escapeHtml($block->getBanner()->date($item['event']->start)) ?> -
+                        <?= $escaper->escapeHtml($block->getBanner()->date($item['event']->end)) ?></span>
+                    <a href="<?= $escaper->escapeUrl($item['url']) ?>">
+                        <?= $escaper->escapeHtml($upcoming ? __('Preview Sale') : __('View Sale')) ?></a>
+                <?php endif; ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+    <button type="button" class="action forward" data-step="1">&raquo;</button>
+</div>

@@ -1,0 +1,9 @@
+id: extensions.table.row_id
+class: automatic
+description: "Check by commerce.key.detect"
+page: "05"
+status: built
+when: "Own table holding row_id values"
+action: "Check by commerce.key.detect; add to the page 2 table definitions"
+check: "Convert takes the table when a key or its values leave one answer, else stops"
+gap: "none"

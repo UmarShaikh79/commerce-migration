@@ -1,0 +1,9 @@
+id: shipping.missing
+class: unsupported
+description: "Go-live blocker"
+page: "08"
+status: partly
+when: "A test copy is prepared"
+action: "Go-live blocker"
+check: "Go-live stops"
+gap: "assess --db --target reports them. Nothing stops a go-live yet"

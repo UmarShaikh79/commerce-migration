@@ -1,0 +1,116 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\Returns\Block\Adminhtml\Screen $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$rma = $block->getRma();
+if ($rma === null) {
+    echo $escaper->escapeHtml(__('The return does not exist.'));
+
+    return;
+}
+$open = $block->isOpen($rma);
+$post = static fn (string $action): string => $block->getUrl('returnsadmin/manage/' . $action, ['id' => $rma->id]);
+?>
+<h2><?= $escaper->escapeHtml(__(
+    'Return %1 for order %2: %3',
+    $rma->incrementId,
+    $rma->orderIncrementId,
+    $block->getStatusLabel($rma->status)
+)) ?></h2>
+<p><a href="<?= $escaper->escapeUrl($post('print')) ?>"><?= $escaper->escapeHtml(__('Print')) ?></a></p>
+<form class="commerce-return-items" action="<?= $escaper->escapeUrl($post('save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <table class="data-grid">
+        <thead><tr>
+            <?php foreach ([__('Product'), __('Details'), __('Requested'), __('Authorized'), __('Returned'),
+                __('Approved'), __('Status')] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr></thead>
+        <tbody>
+            <?php foreach ($block->getItems($rma) as $item): ?>
+                <?php $name = 'items[' . $item->id . ']'; ?>
+                <?php $quantities = ['qty_authorized' => $item->qtyAuthorized,
+                    'qty_returned' => $item->qtyReturned, 'qty_approved' => $item->qtyApproved]; ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($item->name) ?><br><?= $escaper->escapeHtml($item->sku) ?></td>
+                    <td><?php foreach ($block->getValues($item->id) as $code => $value): ?>
+                        <?= $escaper->escapeHtml($value['label']) ?>:
+                        <?php if ($value['file']): ?>
+                            <?php $query = ['item_id' => $item->id, 'code' => $code]; ?>
+                            <?php $file = $block->getUrl('returnsadmin/manage/file', $query); ?>
+                            <a href="<?= $escaper->escapeUrl($file) ?>">
+                                <?= $escaper->escapeHtml(__('Download')) ?></a>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml($value['text']) ?>
+                        <?php endif; ?><br>
+                    <?php endforeach; ?></td>
+                    <td><?= (float) $item->qtyRequested ?></td>
+                    <?php foreach ($quantities as $column => $qty): ?>
+                        <td><input type="number" step="any" min="0" class="admin__control-text" style="width: 7em;"
+                                   name="<?= $escaper->escapeHtmlAttr($name . '[' . $column . ']') ?>"
+                                   value="<?= $escaper->escapeHtmlAttr((string) $qty) ?>"
+                                   <?= $open ? '' : 'disabled' ?>></td>
+                    <?php endforeach; ?>
+                    <td><select class="admin__control-select" <?= $open ? '' : 'disabled' ?>
+                                name="<?= $escaper->escapeHtmlAttr($name . '[status]') ?>">
+                        <?php foreach (\CommerceMigration\Returns\Model\Status::ITEM as $status): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($status) ?>"
+                                <?= $item->status === $status ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($block->getStatusLabel($status)) ?></option>
+                        <?php endforeach; ?>
+                    </select></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php if ($open): ?>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+    <?php endif; ?>
+</form>
+<?php if ($open): ?>
+    <form class="commerce-return-close" action="<?= $escaper->escapeUrl($post('close')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Close the Return')) ?></button>
+    </form>
+<?php endif; ?>
+<h3><?= $escaper->escapeHtml(__('Shipping')) ?></h3>
+<p><?= $escaper->escapeHtml(__('Return address: %1', implode(', ', $block->getReturnAddress($rma)))) ?></p>
+<?php foreach ($block->getTracks($rma) as $track): ?>
+    <form action="<?= $escaper->escapeUrl($post('delTrack')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="track_id" value="<?= (int) $track->id ?>">
+        <p><?= $escaper->escapeHtml($track->carrierTitle . ': ' . $track->number) ?>
+            <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Remove')) ?></button></p>
+    </form>
+<?php endforeach; ?>
+<form class="commerce-return-track" action="<?= $escaper->escapeUrl($post('track')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <select name="carrier" class="admin__control-select">
+        <?php foreach ($block->getCarriers($rma) as $code => $title): ?>
+            <option value="<?= $escaper->escapeHtmlAttr($code) ?>"><?= $escaper->escapeHtml($title) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <input type="text" name="number" class="admin__control-text">
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Add Tracking Number')) ?></button>
+</form>
+<h3><?= $escaper->escapeHtml(__('Comments')) ?></h3>
+<form class="commerce-return-comment" action="<?= $escaper->escapeUrl($post('comment')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><textarea name="comment" rows="3" cols="80" class="admin__control-textarea"></textarea></p>
+    <p><label><input type="checkbox" name="visible" value="1" checked>
+        <?= $escaper->escapeHtml(__('Visible on Storefront')) ?></label>
+        <label><input type="checkbox" name="notify" value="1">
+        <?= $escaper->escapeHtml(__('Notify Customer by Email')) ?></label></p>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Submit Comment')) ?></button>
+</form>
+<?php foreach ($block->getComments($rma) as $comment): ?>
+    <p><strong><?= $escaper->escapeHtml((int) $comment['is_admin'] ? __('Store') : __('Customer')) ?>
+        (<?= $escaper->escapeHtml((string) $comment['created_at']) ?>):</strong>
+        <?= $escaper->escapeHtml((string) $comment['comment']) ?></p>
+<?php endforeach; ?>

@@ -1,0 +1,203 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_DynamicBlocks
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">dynamic_block_form.dynamic_block_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">Dynamic Block</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="save" class="CommerceMigration\DynamicBlocks\Block\Adminhtml\SaveButton"/>
+            <button name="save_continue" class="CommerceMigration\DynamicBlocks\Block\Adminhtml\SaveContinueButton"/>
+            <button name="delete" class="CommerceMigration\DynamicBlocks\Block\Adminhtml\DeleteButton"/>
+            <button name="back" class="CommerceMigration\DynamicBlocks\Block\Adminhtml\BackButton"/>
+        </buttons>
+        <namespace>dynamic_block_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>dynamic_block_form.dynamic_block_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="dynamic_block_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="dynamicblocks/manage/save"/>
+        </settings>
+        <dataProvider class="CommerceMigration\DynamicBlocks\Ui\DataProvider\Form" name="dynamic_block_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>banner_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general" sortOrder="10">
+        <settings>
+            <label translate="true">Dynamic Block Properties</label>
+            <opened>true</opened>
+            <collapsible>true</collapsible>
+        </settings>
+        <field name="banner_id" formElement="hidden">
+            <settings>
+                <dataType>text</dataType>
+                <dataScope>banner_id</dataScope>
+            </settings>
+        </field>
+        <field name="store_id" formElement="hidden">
+            <settings>
+                <dataType>text</dataType>
+                <dataScope>store_id</dataScope>
+            </settings>
+        </field>
+        <field name="name" formElement="input" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Dynamic Block Name</label>
+                <dataScope>name</dataScope>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="is_enabled" formElement="checkbox" sortOrder="20">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Enabled</label>
+                <dataScope>is_enabled</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="string">0</map>
+                            <map name="true" xsi:type="string">1</map>
+                        </valueMap>
+                        <prefer>toggle</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="types" formElement="multiselect" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Applies To Types (none means any)</label>
+                <dataScope>types</dataScope>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CommerceMigration\DynamicBlocks\Model\Source\Types"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="segment_ids" formElement="multiselect" sortOrder="40">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Customer Segments (none means everyone)</label>
+                <dataScope>segment_ids</dataScope>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CommerceMigration\DynamicBlocks\Model\Source\Segments"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="content_fieldset" sortOrder="20">
+        <settings>
+            <label translate="true">Content</label>
+            <opened>true</opened>
+            <collapsible>true</collapsible>
+        </settings>
+        <field name="use_default" formElement="checkbox" sortOrder="10">
+            <settings>
+                <dataType>boolean</dataType>
+                <label translate="true">Use Default Content</label>
+                <dataScope>use_default</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <valueMap>
+                            <map name="false" xsi:type="string">0</map>
+                            <map name="true" xsi:type="string">1</map>
+                        </valueMap>
+                        <prefer>checkbox</prefer>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="content" formElement="wysiwyg" sortOrder="20">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="source" xsi:type="string">dynamic_block</item>
+                </item>
+            </argument>
+            <settings>
+                <additionalClasses>
+                    <class name="admin__field-wide">true</class>
+                </additionalClasses>
+                <label/>
+                <dataScope>content</dataScope>
+            </settings>
+            <formElements>
+                <wysiwyg>
+                    <settings>
+                        <rows>8</rows>
+                        <wysiwyg>true</wysiwyg>
+                    </settings>
+                </wysiwyg>
+            </formElements>
+        </field>
+    </fieldset>
+    <fieldset name="promotions" sortOrder="30">
+        <settings>
+            <label translate="true">Related Promotions</label>
+            <collapsible>true</collapsible>
+        </settings>
+        <field name="cart_rule_ids" formElement="multiselect" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Related Cart Price Rules</label>
+                <dataScope>cart_rule_ids</dataScope>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CommerceMigration\DynamicBlocks\Model\Source\CartRules"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="catalog_rule_ids" formElement="multiselect" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Related Catalog Price Rules</label>
+                <dataScope>catalog_rule_ids</dataScope>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CommerceMigration\DynamicBlocks\Model\Source\CatalogRules"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

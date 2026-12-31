@@ -1,0 +1,42 @@
+<?php
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CustomerAttributes\Block\Adminhtml\Attributes $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $types = ['customer' => __('customer'), 'customer_address' => __('address')]; ?>
+<p>
+    <?php foreach ($types as $entity => $name): ?>
+        <?php $new = $block->getUrl('customerattributes/attribute/edit', ['entity' => $entity]); ?>
+        <a class="action-default" href="<?= $escaper->escapeUrl($new) ?>">
+            <?= $escaper->escapeHtml(__('New %1 attribute', $name)) ?></a>
+    <?php endforeach; ?>
+</p>
+<table class="data-grid">
+    <thead>
+    <tr>
+        <?php foreach (['Type', 'Code', 'Label', 'Input', 'Required', 'Visible', 'Sort order', 'Action'] as $title): ?>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__($title)) ?></th>
+        <?php endforeach; ?>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($block->getAttributes() as $row): ?>
+        <?php $edit = $block->getUrl('customerattributes/attribute/edit', ['attribute_id' => $row['attribute_id']]); ?>
+        <tr>
+            <td><?= $escaper->escapeHtml($types[$row['entity']]) ?></td>
+            <td><?= $escaper->escapeHtml($row['attribute_code']) ?></td>
+            <td><?= $escaper->escapeHtml($row['frontend_label']) ?></td>
+            <td><?= $escaper->escapeHtml($row['frontend_input']) ?></td>
+            <td><?= $escaper->escapeHtml($row['is_required'] ? __('Yes') : __('No')) ?></td>
+            <td><?= $escaper->escapeHtml($row['is_visible'] ? __('Yes') : __('No')) ?></td>
+            <td><?= (int) $row['sort_order'] ?></td>
+            <td><a href="<?= $escaper->escapeUrl($edit) ?>"><?= $escaper->escapeHtml(__('Edit')) ?></a></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

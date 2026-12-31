@@ -1,0 +1,9 @@
+id: security.patch.needed
+class: unsupported
+description: "A developer rewrites it as a Composer patch with a test"
+page: "09"
+status: partly
+when: "A test copy is prepared"
+action: "A developer rewrites it as a Composer patch with a test"
+check: "A test fails without the patch and passes with it"
+gap: "A hotfix that applies is reported; rewriting it and its test are by hand. Composer patches are not tried"

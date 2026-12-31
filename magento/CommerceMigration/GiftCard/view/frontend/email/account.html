@@ -1,0 +1,9 @@
+<!--@subject {{trans "Your gift card for %store_name" store_name=$store.frontend_name}} @-->
+<!--@vars {"var name":"Recipient name","var code":"Code","var balance":"Balance","var store_name":"Store name"} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%name," name=$name}}</p>
+<p>{{trans "Here is a gift card to use at %store_name." store_name=$store.frontend_name}}</p>
+<p>{{trans "Gift Card Code: %code" code=$code}}</p>
+<p>{{trans "Balance: %balance" balance=$balance}}</p>
+<p><a href="{{store url=''}}">{{var store_name}}</a></p>
+{{template config_path="design/email/footer_template"}}

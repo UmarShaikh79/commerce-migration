@@ -1,0 +1,9 @@
+id: dependencies.vendor.blocked
+class: decision
+description: "Third-party package that requires Commerce or B2B"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Use the vendor's Open Source edition if there is one; otherwise leave it out, record it as a go-live blocker for page 5"
+check: "composer-proposal lists it"
+gap: "No go-live blocker is recorded"

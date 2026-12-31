@@ -1,0 +1,9 @@
+id: dependencies.edition.replace
+class: decision
+description: "Replaced by magento/product-community-edition 2.4.9"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Replace with magento/product-community-edition 2.4.9"
+check: "composer-proposal lists what was removed"
+gap: "Proposal only; you apply it and resolve it with composer"

@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="btob" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1">
+            <label>B2B Features</label>
+            <tab>customer</tab>
+            <resource>Magento_RequisitionList::config_requisitionlist</resource>
+            <group id="website_configuration" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>Lists and Quick Order</label>
+                <field id="requisition_list_active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
+                    <label>Enable Requisition Lists</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="quickorder_active" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1">
+                    <label>Enable Quick Order</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+        <section id="requisitionlist" translate="label" sortOrder="135" showInDefault="1" showInWebsite="1">
+            <label>Requisition Lists</label>
+            <tab>sales</tab>
+            <resource>Magento_RequisitionList::config_requisitionlist</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>General</label>
+                <field id="number_requisition_lists" translate="label" type="text" sortOrder="10" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Number of Requisition Lists per Customer</label>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

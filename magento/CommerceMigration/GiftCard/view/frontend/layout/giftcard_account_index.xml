@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceBlock name="page.main.title">
+            <action method="setPageTitle">
+                <argument translate="true" name="title" xsi:type="string">Gift Card</argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="CommerceMigration\GiftCard\Block\Account\Balance" name="commerce.giftcard.balance"
+                   template="CommerceMigration_GiftCard::account/balance.phtml" cacheable="false">
+                <block class="Magento\ReCaptchaUi\Block\ReCaptcha" name="commerce.giftcard.balance.captcha" as="recaptcha"
+                       template="Magento_ReCaptchaFrontendUi::recaptcha.phtml" ifconfig="recaptcha_frontend/type_for/giftcard">
+                    <arguments>
+                        <argument name="recaptcha_for" xsi:type="string">giftcard</argument>
+                        <argument name="jsLayout" xsi:type="array">
+                            <item name="components" xsi:type="array">
+                                <item name="recaptcha" xsi:type="array">
+                                    <item name="component" xsi:type="string">Magento_ReCaptchaFrontendUi/js/reCaptcha</item>
+                                </item>
+                            </item>
+                        </argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

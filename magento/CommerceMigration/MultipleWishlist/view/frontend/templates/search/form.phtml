@@ -1,0 +1,27 @@
+<?php
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $url = $block->getUrl('wishlists/search/results'); ?>
+<div class="multiple-wishlists-search">
+    <form action="<?= $escaper->escapeUrl($url) ?>" method="get">
+        <p><?= $escaper->escapeHtml(__('Search by owner name')) ?></p>
+        <input type="text" name="firstname" class="input-text" minlength="2" required
+               placeholder="<?= $escaper->escapeHtmlAttr(__('First Name')) ?>">
+        <input type="text" name="lastname" class="input-text" minlength="2" required
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Last Name')) ?>">
+        <button type="submit" class="action"><?= $escaper->escapeHtml(__('Search')) ?></button>
+    </form>
+    <form action="<?= $escaper->escapeUrl($url) ?>" method="get">
+        <p><?= $escaper->escapeHtml(__('Search by owner email')) ?></p>
+        <input type="email" name="email" class="input-text" required
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Owner Email')) ?>">
+        <button type="submit" class="action"><?= $escaper->escapeHtml(__('Search')) ?></button>
+    </form>
+</div>

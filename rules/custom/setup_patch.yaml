@@ -1,0 +1,9 @@
+id: custom.setup.patch
+class: ai_assisted
+description: "Setup script or data patch uses row_id"
+page: "04"
+status: partly
+when: "Data patch or setup script using row_id"
+action: "Make it use the link field, so a fresh install works"
+check: "A fresh install runs the patch"
+gap: "A proposal is never applied or tested"

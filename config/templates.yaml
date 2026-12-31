@@ -1,0 +1,50 @@
+# Commerce storefront templates and the template of our module that does the same job.
+# A template that is not listed is left to a person.
+Rma:
+  module: Returns
+  templates:
+    return/returns.phtml: index.phtml
+    return/view.phtml: view.phtml
+    return/create.phtml: create.phtml
+Reward:
+  module: RewardPoints
+  templates:
+    customer/reward.phtml: account/balance.phtml
+    checkout/multishipping/payment/additional.phtml: multishipping/payment.phtml
+CustomerBalance:
+  module: StoreCredit
+  templates:
+    account/balance.phtml: account/balance.phtml
+    checkout/multishipping/payment.phtml: multishipping/payment.phtml
+GiftCardAccount:
+  module: GiftCard
+  templates:
+    account/redeem.phtml: account/balance.phtml
+    cart/block.phtml: cart/giftcard.phtml
+    multishipping/payment.phtml: multishipping/payment.phtml
+Company:
+  module: Company
+  templates:
+    company/account/create.phtml: register.phtml
+    company/management/profile/index.phtml: profile.phtml
+NegotiableQuote:
+  module: NegotiableQuote
+  templates:
+    quote/view.phtml: view.phtml
+PurchaseOrder:
+  module: PurchaseOrder
+  templates:
+    purchaseorder/view.phtml: view.phtml
+    purchaseorder/grid.phtml: list.phtml
+Invitation:
+  module: Invitations
+  templates:
+    form.phtml: index.phtml
+MultipleWishlist:
+  module: MultipleWishlist
+  templates:
+    view/management.phtml: lists.phtml
+RequisitionList:
+  module: RequisitionList
+  templates:
+    requisition/view/management.phtml: view.phtml

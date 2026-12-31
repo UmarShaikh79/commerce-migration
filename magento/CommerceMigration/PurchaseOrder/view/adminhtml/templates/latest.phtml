@@ -1,0 +1,30 @@
+<?php
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\PurchaseOrder\Block\Adminhtml\Latest $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Number')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Company')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Total')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($block->getOrders() as $order): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $order['increment_id']) ?></td>
+                <td><?= (int) $order['company_id'] ?></td>
+                <td><?= $escaper->escapeHtml(str_replace('_', ' ', (string) $order['status'])) ?></td>
+                <td><?= $escaper->escapeHtml(number_format((float) $order['grand_total'], 2)) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

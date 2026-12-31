@@ -1,0 +1,9 @@
+id: database.replay.match
+class: automatic
+description: "Stop"
+page: "02"
+status: partly
+when: "Schema, code or decisions differ from the run record"
+action: "Stop"
+check: "Replay stops when code, schema or decisions differ"
+gap: "Two rehearsals count only when code, schema and decisions are the same. No live run yet to hold against the record"

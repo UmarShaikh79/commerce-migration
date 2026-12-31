@@ -1,0 +1,9 @@
+id: custom.staging
+class: decision
+description: "Uses content staging"
+page: "04"
+status: partly
+when: "Code using content staging classes"
+action: "Remove the scheduling use; keep the rest, using component 11 where scheduling is needed"
+check: "A person confirms what the code did with scheduled changes"
+gap: "Reported only"

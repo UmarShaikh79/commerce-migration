@@ -1,0 +1,53 @@
+type Mutation {
+    applyStoreCreditToCart(input: ApplyStoreCreditToCartInput!): ApplyStoreCreditToCartOutput @resolver(class: "CommerceMigration\\StoreCredit\\Model\\Resolver\\Apply") @doc(description: "Pay with store credit.")
+    removeStoreCreditFromCart(input: RemoveStoreCreditFromCartInput!): RemoveStoreCreditFromCartOutput @resolver(class: "CommerceMigration\\StoreCredit\\Model\\Resolver\\Remove") @doc(description: "Stop paying with store credit.")
+}
+
+input ApplyStoreCreditToCartInput {
+    cart_id: String!
+}
+
+type ApplyStoreCreditToCartOutput {
+    cart: Cart!
+}
+
+input RemoveStoreCreditFromCartInput {
+    cart_id: String!
+}
+
+type RemoveStoreCreditFromCartOutput {
+    cart: Cart!
+}
+
+type Cart {
+    applied_store_credit: AppliedStoreCredit @resolver(class: "CommerceMigration\\StoreCredit\\Model\\Resolver\\CartCredit") @doc(description: "Store credit used on the cart.")
+}
+
+type Customer {
+    store_credit: CustomerStoreCredit @resolver(class: "CommerceMigration\\StoreCredit\\Model\\Resolver\\Balance") @doc(description: "Store credit of the customer.")
+}
+
+type AppliedStoreCredit {
+    enabled: Boolean
+    current_balance: Money
+    applied_balance: Money
+}
+
+type CustomerStoreCredit {
+    enabled: Boolean
+    current_balance: Money
+    balance_history(pageSize: Int = 20, currentPage: Int = 1): CustomerStoreCreditHistory @resolver(class: "CommerceMigration\\StoreCredit\\Model\\Resolver\\History")
+}
+
+type CustomerStoreCreditHistory {
+    items: [CustomerStoreCreditHistoryItem]
+    page_info: SearchResultPageInfo
+    total_count: Int
+}
+
+type CustomerStoreCreditHistoryItem {
+    action: String
+    balance_change: Money
+    actual_balance: Money
+    date_time_changed: String
+}

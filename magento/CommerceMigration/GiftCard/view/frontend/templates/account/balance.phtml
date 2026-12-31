@@ -1,0 +1,38 @@
+<?php
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftCard\Block\Account\Balance $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<form class="form" action="<?= $escaper->escapeUrl($block->getUrl('giftcard/account/check')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <fieldset class="fieldset">
+        <div class="field required">
+            <label class="label" for="giftcard_code">
+                <span><?= $escaper->escapeHtml(__('Gift card code')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text" class="input-text" id="giftcard_code" name="giftcard_code"
+                       autocomplete="off" required>
+            </div>
+        </div>
+    </fieldset>
+    <?= $block->getChildHtml('recaptcha') ?>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" class="action primary">
+                <span><?= $escaper->escapeHtml(__('Check Balance')) ?></span>
+            </button>
+            <?php if ($block->canRedeem()): ?>
+                <button type="submit" class="action secondary"
+                        formaction="<?= $escaper->escapeUrl($block->getUrl('giftcard/account/redeem')) ?>">
+                    <span><?= $escaper->escapeHtml(__('Redeem to Store Credit')) ?></span>
+                </button>
+            <?php endif; ?>
+        </div>
+    </div>
+</form>

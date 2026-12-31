@@ -1,0 +1,23 @@
+<?php
+/**
+ * @package CommerceMigration_ScheduledContent
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\ScheduledContent\Block\Adminhtml\Upcoming $block */
+/** @var \Magento\Framework\Escaper $escaper */
+if ($block->getEntityId() === 0) {
+    return;
+}
+?>
+<?php foreach ($block->getUpdates() as $update): ?>
+    <?php $link = $block->getUrl('scheduleadmin/manage/edit', ['update_id' => $update->id]); ?>
+    <p>
+        <a href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($update->name) ?></a>
+        <?= $escaper->escapeHtml($block->local($update->startAt) . ' - ' . $block->local($update->endAt)) ?>
+        (<?= $escaper->escapeHtml($update->status) ?>)
+    </p>
+<?php endforeach; ?>
+<p><a href="<?= $escaper->escapeUrl($block->getNewUrl()) ?>">
+    <?= $escaper->escapeHtml(__('Schedule new update')) ?></a></p>

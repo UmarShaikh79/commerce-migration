@@ -1,0 +1,9 @@
+id: shipping.tablerate.keep
+class: automatic
+description: "Keep rows"
+page: "08"
+status: partly
+when: "A test copy is prepared"
+action: "Keep rows; compare counts and checksum"
+check: "Counts and checksum match"
+gap: "No checksum after upgrade"

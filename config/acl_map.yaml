@@ -1,0 +1,26 @@
+# Which permission of a replacement module stands for a Commerce permission (design page 6, section 5).
+# A role is allowed the right side when it was allowed every left side that names it. The Commerce rows stay.
+# Only a Commerce
+# permission that gives no less than ours is listed, so nobody gets more access than before.
+Magento_Company::index: [CommerceMigration_Company::companies]
+Magento_Company::manage: [CommerceMigration_Company::save, CommerceMigration_CompanyCredit::manage]
+Magento_CustomerCustomAttributes::attributes: [CommerceMigration_CustomerAttributes::manage]
+Magento_CustomerCustomAttributes::customer_attributes: [CommerceMigration_CustomerAttributes::manage]
+Magento_CustomerCustomAttributes::customer_address_attributes: [CommerceMigration_CustomerAttributes::manage]
+Magento_CustomerSegment::segment: [CommerceMigration_CustomerSegments::manage]
+Magento_CustomerSegment::customersegment: [CommerceMigration_CustomerSegments::manage]
+Magento_Banner::magento_banner: [CommerceMigration_DynamicBlocks::manage]
+Magento_TargetRule::targetrule: [CommerceMigration_TargetRules::manage]
+Magento_GiftCardAccount::giftcardaccount: [CommerceMigration_GiftCard::accounts, CommerceMigration_GiftCard::save]
+Magento_GiftCard::giftcard: [CommerceMigration_GiftCard::config]
+Magento_Reward::magento_reward: [CommerceMigration_RewardPoints::manage]
+Magento_Reward::reward_balance: [CommerceMigration_RewardPoints::manage]
+Magento_CustomerBalance::customerbalance: [CommerceMigration_StoreCredit::manage]
+Magento_Logging::magento_logging: [CommerceMigration_AdminLog::manage]
+Magento_Logging::magento_logging_events: [CommerceMigration_AdminLog::manage]
+Magento_Invitation::magento_invitation: [CommerceMigration_Invitations::manage]
+Magento_Reminder::magento_reminder: [CommerceMigration_Reminders::manage]
+Magento_SalesArchive::archive: [CommerceMigration_OrderArchive::manage]
+Magento_ScheduledImportExport::magento_scheduled_operation: [CommerceMigration_ScheduledJobs::manage]
+Magento_Staging::staging: [CommerceMigration_ScheduledContent::manage]
+Magento_MultipleWishlist::wishlist: [CommerceMigration_MultipleWishlist::report]

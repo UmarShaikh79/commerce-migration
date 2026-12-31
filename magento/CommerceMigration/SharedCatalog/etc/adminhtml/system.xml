@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="btob" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1">
+            <label>B2B Features</label>
+            <tab>customer</tab>
+            <resource>Magento_SharedCatalog::manage</resource>
+            <group id="website_configuration" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>Lists and Quick Order</label>
+                <field id="sharedcatalog_active" translate="label" type="select" sortOrder="30" showInDefault="1"
+                       showInWebsite="1">
+                    <label>Enable Shared Catalogs</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="magento_giftregistry_owner_email_template" label="Gift Registry Created" file="owner.html" type="html" module="CommerceMigration_GiftRegistry" area="frontend"/>
+    <template id="magento_giftregistry_sharing_email_template" label="Gift Registry Sharing" file="sharing.html" type="html" module="CommerceMigration_GiftRegistry" area="frontend"/>
+    <template id="magento_giftregistry_update_email_template" label="Gift Registry Update" file="update.html" type="html" module="CommerceMigration_GiftRegistry" area="frontend"/>
+</config>

@@ -1,0 +1,9 @@
+id: security.patch.cloud
+class: automatic
+description: "Drop"
+page: "09"
+status: built
+when: "A test copy is prepared"
+action: "Drop"
+check: "The patch is not in the new project"
+gap: none

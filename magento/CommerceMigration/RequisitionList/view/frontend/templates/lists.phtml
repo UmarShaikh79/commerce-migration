@@ -1,0 +1,65 @@
+<?php
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \CommerceMigration\RequisitionList\ViewModel\Lists $viewModel */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $lists = $viewModel->getLists(); ?>
+<?php if (!$lists): ?>
+    <p><?= $escaper->escapeHtml(__('You have no requisition lists yet.')) ?></p>
+<?php else: ?>
+    <div class="table-wrapper">
+        <table class="data table">
+            <thead>
+                <tr>
+                    <th><?= $escaper->escapeHtml(__('Name')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Description')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Items')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Updated')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($lists as $list): ?>
+                    <?php $params = ['requisition_id' => $list['entity_id']]; ?>
+                    <?php $url = $block->getUrl('requisition_list/requisition/view', $params); ?>
+                    <tr>
+                        <td>
+                            <a href="<?= $escaper->escapeUrl($url) ?>">
+                                <?= $escaper->escapeHtml((string) $list['name']) ?></a>
+                        </td>
+                        <td><?= $escaper->escapeHtml((string) $list['description']) ?></td>
+                        <td><?= (int) $list['items'] ?></td>
+                        <td><?= $escaper->escapeHtml($block->formatDate($list['updated_at'])) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+<?php endif; ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/save')) ?>" method="post"
+    class="form">
+    <?= $block->getBlockHtml('formkey') ?>
+    <fieldset class="fieldset">
+        <legend class="legend"><span><?= $escaper->escapeHtml(__('Create New Requisition List')) ?></span></legend>
+        <div class="field required">
+            <label class="label" for="list-name"><span><?= $escaper->escapeHtml(__('Name')) ?></span></label>
+            <div class="control">
+                <input type="text" id="list-name" name="name" maxlength="40" required class="input-text"></div>
+        </div>
+        <div class="field">
+            <label class="label" for="list-description"><span><?= $escaper->escapeHtml(__('Description')) ?></span>
+                </label>
+            <div class="control"><textarea id="list-description" name="description" maxlength="255" rows="2">
+                </textarea></div>
+        </div>
+    </fieldset>
+    <div class="actions-toolbar">
+        <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+    </div>
+</form>

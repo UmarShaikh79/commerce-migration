@@ -1,0 +1,9 @@
+id: database.preflight.unknown_row_id
+class: unsupported
+description: "row_id column not keyed to a staged table"
+page: "02"
+status: built
+when: "A row_id column is in no rule"
+action: "Run commerce.key.detect; no clear match means report and leave"
+check: "Assess reports it and convert stops"
+gap: "none"

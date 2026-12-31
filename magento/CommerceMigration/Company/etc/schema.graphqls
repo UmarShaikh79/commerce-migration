@@ -1,0 +1,281 @@
+# @package CommerceMigration_Company
+# @author Muhammad Umar
+# Company accounts with the names Commerce uses, so storefronts written for it keep working.
+
+type Query {
+    company: Company @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\Company") @cache(cacheable: false) @doc(description: "The signed in customer's company.")
+    isCompanyEmailAvailable(email: String!): IsCompanyEmailAvailableOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\Availability") @cache(cacheable: false) @doc(description: "Whether no company has this email.")
+    isCompanyAdminEmailAvailable(email: String!): IsCompanyAdminEmailAvailableOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\Availability") @cache(cacheable: false) @doc(description: "Whether no customer has this email.")
+    isCompanyUserEmailAvailable(email: String!): IsCompanyUserEmailAvailableOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\Availability") @cache(cacheable: false) @doc(description: "Whether no company user has this email.")
+    isCompanyRoleNameAvailable(name: String!): IsCompanyRoleNameAvailableOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\Availability") @cache(cacheable: false) @doc(description: "Whether the company has no role of this name.")
+}
+
+type Mutation {
+    createCompany(input: CompanyCreateInput!): CreateCompanyOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyChange") @doc(description: "Ask for a company account.")
+    updateCompany(input: CompanyUpdateInput!): UpdateCompanyOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyChange") @doc(description: "Change the company profile.")
+    createCompanyTeam(input: CompanyTeamCreateInput!): CreateCompanyTeamOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\TeamChange") @doc(description: "Add a team.")
+    updateCompanyTeam(input: CompanyTeamUpdateInput!): UpdateCompanyTeamOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\TeamChange") @doc(description: "Rename a team.")
+    deleteCompanyTeam(id: ID!): DeleteCompanyTeamOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\TeamChange") @doc(description: "Remove an empty team.")
+    updateCompanyStructure(input: CompanyStructureUpdateInput!): UpdateCompanyStructureOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\TeamChange") @doc(description: "Move a user or team.")
+    createCompanyUser(input: CompanyUserCreateInput!): CreateCompanyUserOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\UserChange") @doc(description: "Create or invite a user.")
+    updateCompanyUser(input: CompanyUserUpdateInput!): UpdateCompanyUserOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\UserChange") @doc(description: "Change a user.")
+    deleteCompanyUser(id: ID!): DeleteCompanyUserOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\UserChange") @doc(description: "Set a user to inactive.")
+    createCompanyRole(input: CompanyRoleCreateInput!): CreateCompanyRoleOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\RoleChange") @doc(description: "Add a role.")
+    updateCompanyRole(input: CompanyRoleUpdateInput!): UpdateCompanyRoleOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\RoleChange") @doc(description: "Change a role.")
+    deleteCompanyRole(id: ID!): DeleteCompanyRoleOutput @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\RoleChange") @doc(description: "Remove a role.")
+}
+
+type Company @doc(description: "Company") {
+    id: ID!
+    name: String
+    email: String
+    legal_name: String
+    vat_tax_id: String
+    reseller_id: String
+    legal_address: CompanyLegalAddress
+    company_admin: Customer @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    sales_representative: CompanySalesRepresentative @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    payment_methods: [String] @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    users(filter: CompanyUsersFilterInput, pageSize: Int = 20, currentPage: Int = 1): CompanyUsers @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    user(id: ID!): Customer @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    roles(pageSize: Int = 20, currentPage: Int = 1): CompanyRoles @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    role(id: ID!): CompanyRole @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    acl_resources: [CompanyAclResource] @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    structure(rootId: ID, depth: Int = 10): CompanyStructure @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+    team(id: ID!): CompanyTeam @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CompanyFields")
+}
+
+type CompanyLegalAddress @doc(description: "CompanyLegalAddress") {
+    street: [String]
+    city: String
+    region: CustomerAddressRegion
+    country_code: CountryCodeEnum
+    postcode: String
+    telephone: String
+}
+
+type CompanySalesRepresentative @doc(description: "CompanySalesRepresentative") {
+    email: String
+    firstname: String
+    lastname: String
+}
+
+type CompanyUsers @doc(description: "CompanyUsers") {
+    items: [Customer]!
+    total_count: Int!
+    page_info: SearchResultPageInfo
+}
+
+type CompanyRoles @doc(description: "CompanyRoles") {
+    items: [CompanyRole]!
+    total_count: Int!
+    page_info: SearchResultPageInfo
+}
+
+type CompanyRole @doc(description: "CompanyRole") {
+    id: ID!
+    name: String
+    users_count: Int
+    permissions: [CompanyAclResource]
+}
+
+type CompanyAclResource @doc(description: "CompanyAclResource") {
+    id: ID!
+    text: String
+    sort_order: Int
+    children: [CompanyAclResource]
+}
+
+type IsCompanyRoleNameAvailableOutput @doc(description: "IsCompanyRoleNameAvailableOutput") {
+    is_role_name_available: Boolean!
+}
+
+type IsCompanyUserEmailAvailableOutput @doc(description: "IsCompanyUserEmailAvailableOutput") {
+    is_email_available: Boolean!
+}
+
+type IsCompanyAdminEmailAvailableOutput @doc(description: "IsCompanyAdminEmailAvailableOutput") {
+    is_email_available: Boolean!
+}
+
+type IsCompanyEmailAvailableOutput @doc(description: "IsCompanyEmailAvailableOutput") {
+    is_email_available: Boolean!
+}
+
+union CompanyStructureEntity @typeResolver(class: "CommerceMigration\\Company\\Model\\Resolver\\StructureEntityType") = CompanyTeam | Customer
+
+type CompanyStructureItem @doc(description: "CompanyStructureItem") {
+    id: ID!
+    parent_id: ID
+    entity: CompanyStructureEntity
+}
+
+type CompanyStructure @doc(description: "CompanyStructure") {
+    items: [CompanyStructureItem]
+}
+
+type CompanyTeam @doc(description: "CompanyTeam") {
+    id: ID!
+    name: String
+    description: String
+}
+
+input CompanyUsersFilterInput @doc(description: "CompanyUsersFilterInput") {
+    status: CompanyUserStatusEnum
+}
+
+enum CompanyUserStatusEnum @doc(description: "A company user's state.") {
+    ACTIVE
+    INACTIVE
+}
+
+type CreateCompanyTeamOutput @doc(description: "CreateCompanyTeamOutput") {
+    team: CompanyTeam!
+}
+
+type UpdateCompanyTeamOutput @doc(description: "UpdateCompanyTeamOutput") {
+    team: CompanyTeam!
+}
+
+type DeleteCompanyTeamOutput @doc(description: "DeleteCompanyTeamOutput") {
+    success: Boolean!
+}
+
+type UpdateCompanyStructureOutput @doc(description: "UpdateCompanyStructureOutput") {
+    company: Company!
+}
+
+type CreateCompanyOutput @doc(description: "CreateCompanyOutput") {
+    company: Company!
+}
+
+type UpdateCompanyOutput @doc(description: "UpdateCompanyOutput") {
+    company: Company!
+}
+
+type CreateCompanyUserOutput @doc(description: "CreateCompanyUserOutput") {
+    user: Customer!
+}
+
+type UpdateCompanyUserOutput @doc(description: "UpdateCompanyUserOutput") {
+    user: Customer!
+}
+
+type DeleteCompanyUserOutput @doc(description: "DeleteCompanyUserOutput") {
+    success: Boolean!
+}
+
+type CreateCompanyRoleOutput @doc(description: "CreateCompanyRoleOutput") {
+    role: CompanyRole!
+}
+
+type UpdateCompanyRoleOutput @doc(description: "UpdateCompanyRoleOutput") {
+    role: CompanyRole!
+}
+
+type DeleteCompanyRoleOutput @doc(description: "DeleteCompanyRoleOutput") {
+    success: Boolean!
+}
+
+input CompanyTeamCreateInput @doc(description: "CompanyTeamCreateInput") {
+    name: String!
+    description: String
+    target_id: ID
+}
+
+input CompanyTeamUpdateInput @doc(description: "CompanyTeamUpdateInput") {
+    id: ID!
+    name: String
+    description: String
+}
+
+input CompanyStructureUpdateInput @doc(description: "CompanyStructureUpdateInput") {
+    tree_id: ID!
+    parent_tree_id: ID!
+}
+
+input CompanyCreateInput @doc(description: "CompanyCreateInput") {
+    company_name: String!
+    company_email: String!
+    legal_name: String
+    vat_tax_id: String
+    reseller_id: String
+    legal_address: CompanyLegalAddressCreateInput!
+    company_admin: CompanyAdminInput!
+}
+
+input CompanyAdminInput @doc(description: "CompanyAdminInput") {
+    email: String!
+    firstname: String!
+    lastname: String!
+    job_title: String
+    gender: Int
+}
+
+input CompanyLegalAddressCreateInput @doc(description: "CompanyLegalAddressCreateInput") {
+    street: [String!]!
+    city: String!
+    country_id: CountryCodeEnum!
+    region: CustomerAddressRegionInput!
+    postcode: String!
+    telephone: String!
+}
+
+input CompanyUpdateInput @doc(description: "CompanyUpdateInput") {
+    company_name: String
+    company_email: String
+    legal_name: String
+    vat_tax_id: String
+    reseller_id: String
+    legal_address: CompanyLegalAddressUpdateInput
+}
+
+input CompanyLegalAddressUpdateInput @doc(description: "CompanyLegalAddressUpdateInput") {
+    street: [String!]
+    city: String
+    country_id: CountryCodeEnum
+    region: CustomerAddressRegionInput
+    postcode: String
+    telephone: String
+}
+
+input CompanyUserCreateInput @doc(description: "CompanyUserCreateInput") {
+    job_title: String!
+    role_id: ID!
+    firstname: String!
+    lastname: String!
+    email: String!
+    telephone: String!
+    status: CompanyUserStatusEnum!
+    target_id: ID
+}
+
+input CompanyUserUpdateInput @doc(description: "CompanyUserUpdateInput") {
+    id: ID!
+    role_id: ID
+    status: CompanyUserStatusEnum
+    job_title: String
+    firstname: String
+    lastname: String
+    email: String
+    telephone: String
+}
+
+input CompanyRoleCreateInput @doc(description: "CompanyRoleCreateInput") {
+    name: String!
+    permissions: [String!]!
+}
+
+input CompanyRoleUpdateInput @doc(description: "CompanyRoleUpdateInput") {
+    id: ID!
+    name: String
+    permissions: [String!]
+}
+
+type Customer {
+    job_title: String @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CustomerFields") @doc(description: "Job title in the company.")
+    role: CompanyRole @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CustomerFields") @doc(description: "Role in the company.")
+    team: CompanyTeam @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CustomerFields") @doc(description: "Team the user sits under.")
+    telephone: String @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CustomerFields") @doc(description: "Phone number as a company user.")
+    status: CompanyUserStatusEnum @resolver(class: "CommerceMigration\\Company\\Model\\Resolver\\CustomerFields") @doc(description: "Whether the company user is active.")
+}

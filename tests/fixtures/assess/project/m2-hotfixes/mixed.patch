@@ -1,0 +1,10 @@
+--- a/app/code/Acme/Keys/Model/Query.php
++++ b/app/code/Acme/Keys/Model/Query.php
+@@ -1 +1 @@
+-a
++b
+--- a/vendor/magento/module-reward/Model/Reward.php
++++ b/vendor/magento/module-reward/Model/Reward.php
+@@ -1 +1 @@
+-a
++b

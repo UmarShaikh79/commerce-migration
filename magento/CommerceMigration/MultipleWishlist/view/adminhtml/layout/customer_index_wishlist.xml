@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer.wishlist.edit.tab.columnSet">
+            <block class="Magento\Backend\Block\Widget\Grid\Column" name="customer.wishlist.edit.tab.column.list"
+                   as="list_name" after="product_name">
+                <arguments>
+                    <argument name="header" xsi:type="string" translate="true">Wish List</argument>
+                    <argument name="index" xsi:type="string">wishlist_id</argument>
+                    <argument name="filter" xsi:type="boolean">false</argument>
+                    <argument name="sortable" xsi:type="boolean">false</argument>
+                    <argument name="renderer" xsi:type="string">CommerceMigration\MultipleWishlist\Block\Adminhtml\Customer\ListName</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

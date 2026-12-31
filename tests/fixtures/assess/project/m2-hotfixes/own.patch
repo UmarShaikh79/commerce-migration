@@ -1,0 +1,5 @@
+--- a/app/code/Acme/Keys/Model/Query.php
++++ b/app/code/Acme/Keys/Model/Query.php
+@@ -1 +1 @@
+-a
++b

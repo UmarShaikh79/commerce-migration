@@ -1,0 +1,9 @@
+id: security.patch.commerce
+class: automatic
+description: "Changes only Commerce or B2B code: dropped"
+page: "09"
+status: built
+when: "A test copy is prepared"
+action: "Drop; if our component needs the same behaviour, add it to its parity list"
+check: "The patch is not in the new project"
+gap: none

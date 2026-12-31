@@ -1,0 +1,9 @@
+id: payment.method.drop
+class: decision
+description: "Only if you ask for it"
+page: "07"
+status: not_built
+when: "A test copy is prepared"
+action: "Only if you ask for it"
+check: "Only removed rows you asked for are gone"
+gap: "Not built; nothing is removed"

@@ -1,0 +1,9 @@
+id: database.versions.links
+class: decision
+description: "They do not cascade by row_id: export and remove them by row_id at step 6"
+page: "02"
+status: built
+when: "Bundle or downloadable rows belong to a removed version"
+action: "They do not cascade by row_id: export and remove them by row_id at step 6"
+check: "Bundle and downloadable rows are exported and removed first"
+gap: "none"

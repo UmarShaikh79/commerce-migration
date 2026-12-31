@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_TargetRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="catalog.product.related" class="CommerceMigration\TargetRules\Block\Related">
+            <arguments>
+                <argument name="type" xsi:type="string">related-rule</argument>
+                <argument name="view_model" xsi:type="object">Magento\Catalog\ViewModel\Product\Listing\PreparePostData</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.info.upsell" class="CommerceMigration\TargetRules\Block\Upsell">
+            <arguments>
+                <argument name="type" xsi:type="string">upsell-rule</argument>
+                <argument name="view_model" xsi:type="object">Magento\Catalog\ViewModel\Product\Listing\PreparePostData</argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

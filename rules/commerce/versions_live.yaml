@@ -1,0 +1,9 @@
+id: commerce.versions.live
+class: decision
+description: "Keep it, export the others"
+page: "01"
+status: built
+when: "An id has exactly one live version"
+action: "Keep it, export the others"
+check: "Versions to remove are listed with counts before approval"
+gap: none

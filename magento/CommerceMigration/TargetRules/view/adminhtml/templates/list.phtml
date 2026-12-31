@@ -1,0 +1,43 @@
+<?php
+/**
+ * @package CommerceMigration_TargetRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\TargetRules\ViewModel\RuleList $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div class="page-actions">
+    <a class="action-primary" href="<?= $escaper->escapeUrl($block->getUrl('productrules/manage/new')) ?>">
+        <?= $escaper->escapeHtml(__('Add Rule')) ?>
+    </a>
+</div>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php $headings = [__('ID'), __('Rule'), __('Applies To'), __('Priority')]; ?>
+            <?php array_push($headings, __('Status'), __('From'), __('To'), __('Action')); ?>
+            <?php foreach ($headings as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getRules() as $rule): ?>
+            <?php $url = $block->getUrl('productrules/manage/edit', ['id' => $rule->getId()]); ?>
+            <tr>
+                <td><?= (int) $rule->getId() ?></td>
+                <td><?= $escaper->escapeHtml((string) $rule->getData('name')) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->getAppliesToLabel((int) $rule->getData('apply_to'))) ?></td>
+                <td><?= (int) $rule->getData('sort_order') ?></td>
+                <td><?= $escaper->escapeHtml((int) $rule->getData('is_active') ? __('Active') : __('Inactive')) ?></td>
+                <td><?= $escaper->escapeHtml((string) $rule->getData('from_date')) ?></td>
+                <td><?= $escaper->escapeHtml((string) $rule->getData('to_date')) ?></td>
+                <td><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('Edit')) ?></a></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

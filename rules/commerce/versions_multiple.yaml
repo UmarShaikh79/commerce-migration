@@ -1,0 +1,9 @@
+id: commerce.versions.multiple
+class: unsupported
+description: "More than one live version: conversion stops"
+page: "01"
+status: built
+when: "An id has more than one live version"
+action: "Stop"
+check: "Convert stops and changes nothing"
+gap: "none"

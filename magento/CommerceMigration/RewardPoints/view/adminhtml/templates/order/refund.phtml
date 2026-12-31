@@ -1,0 +1,24 @@
+<?php
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\RewardPoints\Block\Adminhtml\Creditmemo\Refund $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if ($block->getPoints() <= 0): ?>
+    <?php return; ?>
+<?php endif; ?>
+<div class="admin__field admin__field-option field choice">
+    <input type="checkbox" name="creditmemo[refund_reward_points_enable]" value="1"
+           id="commerce-refund-points" class="admin__control-checkbox" checked="checked">
+    <label for="commerce-refund-points" class="admin__field-label">
+        <?= $escaper->escapeHtml(__('Refund Reward Points')) ?>
+    </label>
+    <input type="text" name="creditmemo[refund_reward_points]"
+           aria-label="<?= $escaper->escapeHtmlAttr(__('Reward points to refund')) ?>"
+           value="<?= (int) $block->getPoints() ?>"
+           class="input-text admin__control-text validate-digits">
+</div>

@@ -1,0 +1,120 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\CompanyPages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php if (!$viewModel->can('users_view')): ?>
+    <p><?= $escaper->escapeHtml(__('You may not see the users of your company.')) ?></p>
+<?php else: ?>
+    <?php $edit = $viewModel->can('users_edit'); ?>
+    <?php $roles = $viewModel->getRoles(); ?>
+    <?php $roleNames = array_column($roles, 'role_name', 'role_id'); ?>
+    <?php $administratorId = (int) $viewModel->getCompany()->getAdministratorId(); ?>
+    <?php $page = max(1, (int) $block->getRequest()->getParam('p')); ?>
+    <?php $fields = ['firstname' => __('First Name'), 'lastname' => __('Last Name'), 'job_title' => __('Job Title'),
+        'telephone' => __('Phone Number')]; ?>
+    <table class="data table">
+        <thead>
+            <tr>
+                <th><?= $escaper->escapeHtml(__('Name')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Email')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Role')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($viewModel->getUsers($page) as $user): ?>
+                <?php $id = (int) $user['customer_id']; ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml($user['firstname'] . ' ' . $user['lastname']) ?></td>
+                    <td><?= $escaper->escapeHtml((string) $user['email']) ?></td>
+                    <td><?= $escaper->escapeHtml((int) $user['customer_id'] === $administratorId
+                        ? __('Company Administrator')
+                        : (string) ($roleNames[$user['role_id']] ?? '')) ?></td>
+                    <td><?= $escaper->escapeHtml((int) $user['status'] ? __('Active') : __('Inactive')) ?></td>
+                </tr>
+                <?php if ($edit && $id !== $viewModel->customerId()): ?>
+                    <tr>
+                        <td colspan="4">
+                            <details>
+                                <summary><?= $escaper->escapeHtml(__('Edit')) ?></summary>
+                                <form action="<?= $escaper->escapeUrl($block->getUrl('company/users/update')) ?>"
+                                      method="post">
+                                    <?= $block->getBlockHtml('formkey') ?>
+                                    <input type="hidden" name="user_id" value="<?= (int) $id ?>">
+                                    <?php foreach ($fields as $field => $label): ?>
+                                        <p><label><?= $escaper->escapeHtml($label) ?>
+                                            <input type="text" class="input-text"
+                                                   name="<?= $escaper->escapeHtmlAttr($field) ?>"
+                                                   value="<?= $escaper->escapeHtmlAttr((string) $user[$field]) ?>">
+                                        </label></p>
+                                    <?php endforeach; ?>
+                                    <p><label><?= $escaper->escapeHtml(__('User Role')) ?>
+                                        <select name="role_id">
+                                            <option value="0"><?= $escaper->escapeHtml(__('No role')) ?></option>
+                                            <?php foreach ($roleNames as $roleId => $roleName): ?>
+                                                <option value="<?= (int) $roleId ?>"
+                                                    <?= (int) $user['role_id'] === (int) $roleId ? 'selected' : '' ?>>
+                                                    <?= $escaper->escapeHtml((string) $roleName) ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                        </select></label></p>
+                                    <p><label><input type="checkbox" name="active" value="1"
+                                        <?= (int) $user['status'] ? 'checked' : '' ?>>
+                                        <?= $escaper->escapeHtml(__('Active')) ?></label></p>
+                                    <button type="submit" class="action primary">
+                                        <span><?= $escaper->escapeHtml(__('Save')) ?></span>
+                                    </button>
+                                    <?php $remove = $block->getUrl('company/users/remove'); ?>
+                                    <button type="submit" class="action"
+                                            formaction="<?= $escaper->escapeUrl($remove) ?>">
+                                        <span><?= $escaper->escapeHtml(__('Set as Inactive')) ?></span>
+                                    </button>
+                                </form>
+                            </details>
+                        </td>
+                    </tr>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php for ($number = 1, $pages = $viewModel->getUserPages(); $pages > 1 && $number <= $pages; $number++): ?>
+        <a href="<?= $escaper->escapeUrl($block->getUrl('company/users/index', ['p' => $number])) ?>">
+            <?= (int) $number ?><?= $number === $page ? ' •' : '' ?></a>
+    <?php endfor; ?>
+    <?php if ($edit): ?>
+        <h3><?= $escaper->escapeHtml(__('Add New User')) ?></h3>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('company/users/add')) ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <?php foreach (['email' => __('Email')] + $fields as $field => $label): ?>
+                <p><label><?= $escaper->escapeHtml($label) ?>
+                    <input type="<?= $field === 'email' ? 'email' : 'text' ?>" class="input-text"
+                           name="<?= $escaper->escapeHtmlAttr($field) ?>" <?= $field === 'email' ? 'required' : '' ?>>
+                </label></p>
+            <?php endforeach; ?>
+            <p><label><?= $escaper->escapeHtml(__('User Role')) ?>
+                <select name="role_id">
+                    <?php foreach ($roleNames as $roleId => $roleName): ?>
+                        <option value="<?= (int) $roleId ?>"><?= $escaper->escapeHtml((string) $roleName) ?></option>
+                    <?php endforeach; ?>
+                    <option value="0"><?= $escaper->escapeHtml(__('No role')) ?></option>
+                </select></label></p>
+            <p><label><?= $escaper->escapeHtml(__('Place under')) ?>
+                <select name="target_id">
+                    <?php foreach ($viewModel->getTree() as $node): ?>
+                        <option value="<?= (int) $node['structure_id'] ?>">
+                            <?= $escaper->escapeHtml(str_repeat('— ', (int) $node['depth']) . $node['label']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select></label></p>
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Add')) ?></span></button>
+        </form>
+    <?php endif; ?>
+<?php endif; ?>

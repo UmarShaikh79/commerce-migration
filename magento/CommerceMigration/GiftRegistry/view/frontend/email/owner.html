@@ -1,0 +1,14 @@
+<!--@subject {{trans "Your gift registry %title" title=$title}} @-->
+<!--@vars {"var name":"Owner name","var title":"Title","var url":"Link"} @-->
+<!--
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%name," name=$name}}</p>
+<p>{{trans "Your gift registry \"%title\" is ready." title=$title}}</p>
+<p><a href="{{var url}}">{{var url}}</a></p>
+{{template config_path="design/email/footer_template"}}

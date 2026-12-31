@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="cms_controller_router_match_before">
+        <observer name="commerce_migration_tree_address" instance="CommerceMigration\CmsHierarchy\Observer\RouteAddress"/>
+    </event>
+    <event name="page_block_html_topmenu_gethtml_before">
+        <observer name="commerce_migration_tree_menu" instance="CommerceMigration\CmsHierarchy\Observer\TopMenu"/>
+    </event>
+</config>

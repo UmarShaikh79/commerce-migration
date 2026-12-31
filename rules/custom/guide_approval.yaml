@@ -1,0 +1,9 @@
+id: custom.guide.approval
+class: decision
+description: "Run one step, only after yes; ask again for anything removed"
+page: "37"
+status: built
+when: "A step is to run"
+action: "Run one step, only after yes; ask again for anything removed"
+check: "Nothing runs without a typed yes"
+gap: none

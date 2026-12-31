@@ -1,0 +1,32 @@
+# Commerce components to build. Decided by the owner on 2026-12-27.
+# Next component: the lowest order with status to_build.
+# status: to_build -> page_draft -> page_approved -> built -> verified
+# built: works and is tested on its own. verified: also compared side by side with a running Commerce store.
+# missing: what is not there or not tried yet. A component that stays page_approved is only partly built.
+# page: the design page in docs/areas. A partly built component stays page_approved, so it still blocks go-live.
+# used_when: signs that the store really uses the feature. Without it, any row in its tables counts.
+# go_live_blocker: a store holding data for it must not go live before it is built.
+components:
+  - { order: 1,  id: store_credit,         page: "14", status: verified, go_live_blocker: true,  tables: ["magento_customerbalance*"] }
+  - { order: 2,  id: gift_card,            page: "12", status: verified, go_live_blocker: true,  tables: ["magento_giftcardaccount*", "magento_giftcard_amount"], used_when: [{ table: magento_giftcardaccount }, { table: magento_giftcardaccount_history }, { table: magento_giftcard_amount }, { table: catalog_product_entity, column: type_id, equals: giftcard }, { table: sales_order, column: gift_cards_amount }] }
+  - { order: 3,  id: reward_points,        page: "15", status: built, go_live_blocker: true,  tables: ["magento_reward*"], used_when: [{ table: magento_reward, column: points_balance }, { table: magento_reward_history }, { table: magento_reward_rate }] }
+  - { order: 4,  id: rma,                  page: "27", status: built, go_live_blocker: false, tables: ["magento_rma*"], missing: "carrier labels, is_returnable and file fields in GraphQL" }
+  - { order: 5,  id: customer_attributes,  page: "17", status: built, go_live_blocker: true,  tables: ["magento_customercustomattributes_*"], used_when: [{ customer_attributes: true }] }
+  - { order: 6,  id: customer_segments,    page: "24", status: verified, go_live_blocker: false, tables: ["magento_customersegment_*"] }
+  - { order: 7,  id: target_rules,         page: "25", status: verified, go_live_blocker: false, tables: ["magento_targetrule*"] }
+  - { order: 8,  id: dynamic_blocks,       page: "26", status: verified, go_live_blocker: false, tables: ["magento_banner*"] }
+  - { order: 9,  id: cms_hierarchy,        page: "28", status: verified, go_live_blocker: false, tables: ["magento_versionscms_*"] }
+  - { order: 10, id: category_permissions, page: "19", status: built, go_live_blocker: true,  tables: ["magento_catalogpermissions*"] }
+  - { order: 11, id: scheduled_content,    page: "29", status: built, go_live_blocker: false, tables: ["staging_update"] }
+  - { order: 12, id: events_registry_wrapping, page: "30", status: built, go_live_blocker: false, tables: ["magento_catalogevent_*", "magento_giftregistry_*", "magento_giftwrapping*"] }
+  - { order: 13, id: invitations_reminders, page: "31", status: built, go_live_blocker: false, tables: ["magento_invitation*", "magento_reminder_*"], missing: "product attribute and subselection reminder conditions, editing a reminder rule" }
+  - { order: 14, id: logging_order_archive, page: "32", status: built, go_live_blocker: false, tables: ["magento_logging_event*", "magento_sales_*_grid_archive"], missing: "archive button on the order view page" }
+  - { order: 15, id: merchandiser_filters_jobs_support, page: "33", status: built, go_live_blocker: false, tables: ["visual_merchandiser_rule", "magento_salesrule_filter", "magento_scheduled_operations", "support_*"], missing: "merchandiser tiles with drag and drop, sorting by colour or special price, re-sorting by itself" }
+  - { order: 16, id: b2b_company, page: "13", status: verified, go_live_blocker: true, tables: ["company", "company_advanced_customer_entity", "company_roles", "company_permissions", "company_structure"], used_when: [{ setting: btob/website_configuration/company_active }, { table: company }] }
+  - { order: 17, id: b2b_company_credit, page: "16", status: verified, go_live_blocker: true, tables: ["company_credit*"], used_when: [{ table: company_credit_history }, { table: company_credit, column: credit_limit }] }
+  - { order: 18, id: b2b_shared_catalog, page: "20", status: built, go_live_blocker: true, tables: ["shared_catalog*", "sharedcatalog_category_permissions"], used_when: [{ setting: btob/website_configuration/sharedcatalog_active }, { table: shared_catalog_product_item }, { table: shared_catalog, column: type, equals: 0 }] }
+  - { order: 19, id: b2b_negotiable_quote, page: "21", status: built, go_live_blocker: true, tables: ["negotiable_quote*"], used_when: [{ setting: btob/website_configuration/negotiablequote_active }, { table: negotiable_quote }] }
+  - { order: 20, id: b2b_purchase_order, page: "22", status: built, go_live_blocker: true, tables: ["purchase_order*"], used_when: [{ setting: btob/website_configuration/purchaseorder_enabled }, { table: purchase_order }], missing: "payment after approval with a real gateway" }
+  - { order: 21, id: b2b_requisition_quick_order, page: "18", status: built, go_live_blocker: true, tables: ["requisition_list*"], used_when: [{ setting: btob/website_configuration/requisition_list_active }, { setting: btob/website_configuration/quickorder_active }, { table: requisition_list }] }
+  - { order: 22, id: admin_role_scope, page: "23", status: built, go_live_blocker: true, tables: ["authorization_role (gws_* columns)"] }
+  - { order: 23, id: multiple_wishlists, page: "35", status: built, go_live_blocker: false, tables: ["wishlist"], used_when: [{ setting: wishlist/general/multiple_enabled }] }

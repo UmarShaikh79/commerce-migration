@@ -1,0 +1,9 @@
+id: settings.crypt.keep
+class: automatic
+description: "Copy the full key list"
+page: "06"
+status: built
+when: "Encryption key"
+action: "Copy the full key list; stop if missing or if a sample value cannot be read"
+check: "A sample encrypted value can be read on the new store"
+gap: none

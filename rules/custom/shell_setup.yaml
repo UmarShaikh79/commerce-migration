@@ -1,0 +1,9 @@
+id: custom.shell.setup
+class: decision
+description: "Ask for each, check it, and write nothing before yes"
+page: "38"
+status: built
+when: "A migration has no folder, database files or permission yet"
+action: "Ask for each, check it, and write nothing before yes"
+check: "No folder is made without yes; no password is written"
+gap: none

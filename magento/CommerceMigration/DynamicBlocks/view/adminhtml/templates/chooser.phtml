@@ -1,0 +1,48 @@
+<?php
+/**
+ * @package CommerceMigration_DynamicBlocks
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\DynamicBlocks\Block\Adminhtml\Widget\Chooser $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<?php
+$valueId = (string) $block->getData('value_id');
+$listId = $valueId . '_blocks';
+$chosen = array_values((array) $block->getData('chosen'));
+?>
+<table class="data-grid" id="<?= $escaper->escapeHtmlAttr($listId) ?>">
+    <thead>
+        <tr>
+            <th class="data-grid-th"></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Dynamic Block')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Position')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($block->getBlocks() as $bannerId => $name): ?>
+            <?php $position = array_search((string) $bannerId, $chosen, true); ?>
+            <tr>
+                <td>
+                    <input type="checkbox" value="<?= (int) $bannerId ?>"<?= $position === false ? '' : ' checked' ?>>
+                </td>
+                <td><?= (int) $bannerId ?>. <?= $escaper->escapeHtml((string) $name) ?></td>
+                <td><input type="number" min="1" value="<?= $position === false ? '' : (int) $position + 1 ?>"></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], 'require(["jquery"], function ($) {'
+    . 'var list = $("#' . $escaper->escapeJs($listId) . '");'
+    . 'list.on("change", "input", function () {'
+    . 'var picked = list.find("tbody tr").filter(function () { return $(this).find(":checkbox").prop("checked"); })'
+    . '.get().sort(function (a, b) {'
+    . 'return (Number($(a).find("[type=number]").val()) || 1e9) - (Number($(b).find("[type=number]").val()) || 1e9);'
+    . '});'
+    . '$("#' . $escaper->escapeJs($valueId) . '")'
+    . '.val($.map(picked, function (row) { return $(row).find(":checkbox").val(); }).join(","));'
+    . '});'
+    . '});', false) ?>

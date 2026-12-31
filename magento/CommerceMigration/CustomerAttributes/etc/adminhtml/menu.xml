@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_CustomerAttributes::manage" title="Customer Attributes" translate="title"
+             module="CommerceMigration_CustomerAttributes" sortOrder="45" parent="Magento_Backend::stores_attributes"
+             action="customerattributes/attribute/index" resource="CommerceMigration_CustomerAttributes::manage"/>
+    </menu>
+</config>

@@ -1,0 +1,37 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\Returns\Block\Adminhtml\Screen $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$rma = $block->getRma();
+if ($rma === null) {
+    return;
+}
+?>
+<h2><?= $escaper->escapeHtml(__('Return #%1, order #%2', $rma->incrementId, $rma->orderIncrementId)) ?></h2>
+<p><?= $escaper->escapeHtml(__('Send to: %1', implode(', ', $block->getReturnAddress($rma)))) ?></p>
+<table class="data-grid">
+    <thead><tr>
+        <?php foreach ([__('Product'), __('SKU'), __('Requested'), __('Status')] as $heading): ?>
+            <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+        <?php endforeach; ?>
+    </tr></thead>
+    <tbody>
+        <?php foreach ($block->getItems($rma) as $item): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($item->name) ?></td>
+                <td><?= $escaper->escapeHtml($item->sku) ?></td>
+                <td><?= (float) $item->qtyRequested ?></td>
+                <td><?= $escaper->escapeHtml($block->getStatusLabel($item->status)) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<p><button type="button" class="action-primary commerce-print"><?= $escaper->escapeHtml(__('Print')) ?></button></p>
+<script type="text/x-magento-init">
+    {".commerce-print": {"CommerceMigration_Returns/js/print": {}}}
+</script>

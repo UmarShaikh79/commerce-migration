@@ -1,0 +1,8 @@
+/vendor/
+/work/
+/.phpunit.cache/
+*.sql
+*.sql.gz
+!tests/fixtures/**/*.sql
+/.idea/
+/config/database.yaml

@@ -1,0 +1,26 @@
+<?php
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CustomerAttributes\Block\Adminhtml\Order\Values $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $values = $block->getValues(); ?>
+<?php if ($values): ?>
+    <section class="admin__page-section">
+        <div class="admin__page-section-title">
+            <span class="title"><?= $escaper->escapeHtml(__('Customer attributes')) ?></span>
+        </div>
+        <table class="admin__table-secondary">
+            <?php foreach ($values as $code => $value): ?>
+                <tr>
+                    <th><?= $escaper->escapeHtml($block->getTitle($code)) ?></th>
+                    <td><?= $escaper->escapeHtml($block->getDisplayValue($code, (string) $value)) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    </section>
+<?php endif; ?>

@@ -1,0 +1,9 @@
+id: settings.safety.email
+class: automatic
+description: "Turn off outgoing email"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Turn off outgoing email"
+check: "system/smtp/disable is 1 in every scope. A module that sends through its own service is not stopped by it"
+gap: "none"

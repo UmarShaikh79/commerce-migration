@@ -1,0 +1,5 @@
+--- a/vendor/magento/module-reward/Model/Reward.php
++++ b/vendor/magento/module-reward/Model/Reward.php
+@@ -1 +1 @@
+-a
++b

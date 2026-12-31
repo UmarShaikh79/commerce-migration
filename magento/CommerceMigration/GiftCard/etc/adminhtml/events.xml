@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="adminhtml_sales_order_create_process_data">
+        <observer name="commerce_giftcard_adminorder" instance="CommerceMigration\GiftCard\Observer\ApplyOnAdminOrder"/>
+    </event>
+    <event name="order_cancel_after">
+        <observer name="commerce_giftcard_returnoncancel" instance="CommerceMigration\GiftCard\Observer\ReturnOnAdminCancel"/>
+    </event>
+    <event name="sales_prepare_amount_expression">
+        <observer name="commerce_giftcard_sales_figures" instance="CommerceMigration\GiftCard\Observer\AdjustSalesFigures"/>
+    </event>
+</config>

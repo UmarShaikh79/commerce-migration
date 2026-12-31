@@ -1,0 +1,9 @@
+id: shipping.vendor.version
+class: automatic
+description: "Page 5"
+page: "08"
+status: not_built
+when: "A test copy is prepared"
+action: "Page 5; installed under the page 3 Composer approval"
+check: "The extension installs and returns a rate"
+gap: "By hand"

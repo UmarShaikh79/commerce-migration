@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_AdminRoleLimits
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_AdminRoleLimits::manage" title="Role Website Limits" translate="title" module="CommerceMigration_AdminRoleLimits"
+             parent="Magento_Backend::stores" sortOrder="90" action="rolelimits/manage/index" resource="CommerceMigration_AdminRoleLimits::manage"/>
+    </menu>
+</config>

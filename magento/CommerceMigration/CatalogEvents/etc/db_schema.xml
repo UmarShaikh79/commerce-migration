@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_catalogevent_event" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Catalogevent Event">
+        <column xsi:type="int" name="event_id" unsigned="true" identity="true" nullable="false"
+                comment="Event Id"/>
+        <column xsi:type="int" name="category_id" unsigned="true" identity="false" nullable="true"
+                comment="Category Id"/>
+        <column xsi:type="datetime" name="date_start" nullable="true"
+                comment="Date Start"/>
+        <column xsi:type="datetime" name="date_end" nullable="true"
+                comment="Date End"/>
+        <column xsi:type="smallint" name="display_state" unsigned="true" identity="false" nullable="true" default="0"
+                comment="Display State"/>
+        <column xsi:type="int" name="sort_order" unsigned="true" identity="false" nullable="true"
+                comment="Sort Order"/>
+        <column xsi:type="smallint" name="status" unsigned="true" identity="false" nullable="false" default="1"
+                comment="Status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="event_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MAGENTO_CATALOGEVENT_EVENT_CATEGORY_ID">
+            <column name="category_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_CATEVENT_EVENT_CTGR_ID_SEQUENCE_CAT_CTGR_SEQUENCE_VAL"
+                    table="magento_catalogevent_event" column="category_id"
+                    referenceTable="catalog_category_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_CATALOGEVENT_EVENT_DATE_START_DATE_END" indexType="btree">
+            <column name="date_start"/>
+            <column name="date_end"/>
+        </index>
+    </table>
+    <table name="magento_catalogevent_event_image" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Catalogevent Event Image">
+        <column xsi:type="int" name="event_id" unsigned="true" identity="false" nullable="false"
+                comment="Event Id"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false"
+                comment="Store Id"/>
+        <column xsi:type="varchar" name="image" length="255" nullable="false"
+                comment="Image"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="event_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_62C3B6744DA50C7866378C9D30D06574"
+                    table="magento_catalogevent_event_image" column="event_id"
+                    referenceTable="magento_catalogevent_event" referenceColumn="event_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_CATALOGEVENT_EVENT_IMAGE_STORE_ID_STORE_STORE_ID"
+                    table="magento_catalogevent_event_image" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_CATALOGEVENT_EVENT_IMAGE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="quote_item" resource="checkout">
+        <column xsi:type="int" name="event_id" identity="false" nullable="true" comment="Event Id"/>
+    </table>
+    <table name="sales_order_item" resource="sales">
+        <column xsi:type="int" name="event_id" identity="false" nullable="true" comment="Event Id"/>
+    </table>
+</schema>

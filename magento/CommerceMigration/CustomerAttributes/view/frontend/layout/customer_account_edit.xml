@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <!-- A shared container: other modules add to the same place. -->
+        <referenceBlock name="customer_edit">
+            <container name="fieldset.edit.info.additional" as="fieldset_edit_info_additional"/>
+        </referenceBlock>
+        <referenceContainer name="fieldset.edit.info.additional">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.attributes.edit"
+                   template="CommerceMigration_CustomerAttributes::fields.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">CommerceMigration\CustomerAttributes\ViewModel\Fields</argument>
+                    <argument name="entity" xsi:type="string">customer</argument>
+                    <argument name="form_code" xsi:type="string">customer_account_edit</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,45 @@
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+.multiple-wishlists-toggle {
+    background: none;
+    border: 0;
+    border-left: 1px solid #ccc;
+    box-shadow: none;
+    padding: 0 6px;
+    position: relative;
+    vertical-align: middle;
+}
+
+.multiple-wishlists-menu {
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 3px 3px rgba(0, 0, 0, .15);
+    list-style: none;
+    margin: 0;
+    min-width: 180px;
+    padding: 4px 0;
+    position: absolute;
+    text-align: left;
+    z-index: 100;
+}
+
+.multiple-wishlists-menu li {
+    margin: 0;
+}
+
+.multiple-wishlists-menu button {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    padding: 6px 14px;
+    text-align: left;
+    width: 100%;
+}
+
+.multiple-wishlists-new label {
+    display: block;
+    margin: 8px 0;
+}

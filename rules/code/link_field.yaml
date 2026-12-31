@@ -1,0 +1,24 @@
+id: code.link_field.use
+description: Make custom code work with the entity key on both Commerce and Open Source.
+handler: ai_assisted
+instruction: |
+  The key column of a catalog, CMS or price rule entity is row_id on Commerce and entity_id (or page_id,
+  block_id, rule_id) on Open Source. Never write either name for it. Call $this->getMigrationLinkField(<type>) instead;
+  that method already exists in the class you are changing.
+  Types: \Magento\Catalog\Api\Data\ProductInterface::class, \Magento\Catalog\Api\Data\CategoryInterface::class,
+  \Magento\Cms\Api\Data\PageInterface::class, \Magento\Cms\Api\Data\BlockInterface::class,
+  \Magento\SalesRule\Api\Data\RuleInterface::class, \Magento\CatalogRule\Api\Data\RuleInterface::class.
+  In SQL strings, concatenate: 'price.' . $this->getMigrationLinkField(\Magento\Catalog\Api\Data\ProductInterface::class) . ' = ...'
+  When an entity table is joined to its attribute value table, both sides use the link field.
+  getData('row_id') and getRowId() become getData($this->getMigrationLinkField(<type>)).
+  Change nothing but the column name: concatenate the call, and do not add sprintf placeholders.
+  Do not introduce new variables. If the lines use created_in or updated_in, or you cannot tell the type,
+  answer cannot_do.
+allowed_paths:
+  - app/code/**/*.php
+max_changed_lines: 40
+forbidden_residue:
+  - row_id
+  - getRowId
+  - created_in
+  - updated_in

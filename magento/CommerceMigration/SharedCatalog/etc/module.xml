@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="CommerceMigration_SharedCatalog">
+        <sequence>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_Customer"/>
+            <module name="Magento_Quote"/>
+            <module name="Magento_Config"/>
+            <module name="Magento_Tax"/>
+            <module name="Magento_Ui"/>
+            <module name="Magento_Backend"/>
+            <module name="CommerceMigration_Company"/>
+            <module name="CommerceMigration_CategoryPermissions"/>
+        </sequence>
+    </module>
+</config>

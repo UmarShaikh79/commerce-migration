@@ -1,0 +1,120 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryPermissions
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="category_permissions" sortOrder="50">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Category Permissions</label>
+        </settings>
+        <field name="permissions_sent" formElement="hidden">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="default" xsi:type="string">1</item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <dynamicRows name="permissions">
+            <settings>
+                <addButtonLabel translate="true">New Permission</addButtonLabel>
+                <componentType>dynamicRows</componentType>
+                <additionalClasses>
+                    <class name="admin__field-wide">true</class>
+                </additionalClasses>
+                <dndConfig>
+                    <param name="enabled" xsi:type="boolean">false</param>
+                </dndConfig>
+            </settings>
+            <container name="record" component="Magento_Ui/js/dynamic-rows/record">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="isTemplate" xsi:type="boolean">true</item>
+                        <item name="is_collection" xsi:type="boolean">true</item>
+                        <item name="componentType" xsi:type="string">container</item>
+                        <item name="dataScope" xsi:type="string"/>
+                    </item>
+                </argument>
+                <field name="website_id" formElement="select" sortOrder="10">
+                    <settings>
+                        <label translate="true">Website</label>
+                        <dataType>text</dataType>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CommerceMigration\CategoryPermissions\Model\Source\Websites"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="customer_group_id" formElement="select" sortOrder="20">
+                    <settings>
+                        <label translate="true">Customer Group</label>
+                        <dataType>text</dataType>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CommerceMigration\CategoryPermissions\Model\Source\RowGroups"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="grant_catalog_category_view" formElement="select" sortOrder="30">
+                    <settings>
+                        <label translate="true">Browsing Category</label>
+                        <dataType>text</dataType>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CommerceMigration\CategoryPermissions\Model\Source\RowGrant"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="grant_catalog_product_price" formElement="select" sortOrder="40">
+                    <settings>
+                        <label translate="true">Display Product Prices</label>
+                        <dataType>text</dataType>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CommerceMigration\CategoryPermissions\Model\Source\RowGrant"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <field name="grant_checkout_items" formElement="select" sortOrder="50">
+                    <settings>
+                        <label translate="true">Add to Cart</label>
+                        <dataType>text</dataType>
+                    </settings>
+                    <formElements>
+                        <select>
+                            <settings>
+                                <options class="CommerceMigration\CategoryPermissions\Model\Source\RowGrant"/>
+                            </settings>
+                        </select>
+                    </formElements>
+                </field>
+                <actionDelete name="actionDelete" sortOrder="60">
+                    <settings>
+                        <dataType>text</dataType>
+                        <componentType>actionDelete</componentType>
+                        <label/>
+                    </settings>
+                </actionDelete>
+            </container>
+        </dynamicRows>
+    </fieldset>
+</form>

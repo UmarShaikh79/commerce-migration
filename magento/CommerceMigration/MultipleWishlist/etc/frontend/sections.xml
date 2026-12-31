@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Customer:etc/sections.xsd">
+    <action name="wishlists/wishlist/save">
+        <section name="multiple-wishlists"/>
+        <section name="wishlist"/>
+    </action>
+    <action name="wishlists/wishlist/delete">
+        <section name="multiple-wishlists"/>
+        <section name="wishlist"/>
+    </action>
+    <action name="wishlists/item/transfer">
+        <section name="wishlist"/>
+    </action>
+    <action name="wishlist/index/add">
+        <section name="multiple-wishlists"/>
+    </action>
+    <action name="wishlist/index/fromcart">
+        <section name="multiple-wishlists"/>
+    </action>
+</config>

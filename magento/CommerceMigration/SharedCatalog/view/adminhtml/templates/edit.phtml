@@ -1,0 +1,148 @@
+<?php
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+use CommerceMigration\SharedCatalog\ViewModel\Screen;
+use Magento\Backend\Block\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Screen $viewModel */
+$viewModel = $block->getData('view_model');
+$catalog = $viewModel->getCatalog();
+$catalogId = (int) ($catalog['entity_id'] ?? 0);
+$type = (int) ($catalog['type'] ?? 0);
+$key = $block->getBlockHtml('formkey')
+    . '<input type="hidden" name="entity_id" value="' . $catalogId . '">';
+?>
+<p><a href="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/index')) ?>">
+    <?= $escaper->escapeHtml(__('Back to the list')) ?></a></p>
+
+<form id="catalog-details" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/save')) ?>">
+    <?= /* @noEscape */ $key ?>
+    <h2><?= $escaper->escapeHtml(__('Details')) ?></h2>
+    <p><label><?= $escaper->escapeHtml(__('Name')) ?><br>
+        <input class="admin__control-text" type="text" name="name" maxlength="32" required
+               value="<?= $escaper->escapeHtmlAttr($catalog['name'] ?? '') ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Type')) ?><br>
+        <select class="admin__control-select" name="type">
+            <option value="0"<?= $type === 0 ? ' selected' : '' ?>><?= $escaper->escapeHtml(__('Custom')) ?></option>
+            <option value="1"<?= $type === 1 ? ' selected' : '' ?>><?= $escaper->escapeHtml(__('Public')) ?></option>
+        </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Customer Tax Class')) ?><br>
+        <select class="admin__control-select" name="tax_class_id">
+            <?php foreach ($viewModel->getTaxClasses() as $option): ?>
+                <option value="<?= (int) $option['value'] ?>"
+                    <?= (int) ($catalog['tax_class_id'] ?? 0) === (int) $option['value'] ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($option['label']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Store')) ?><br>
+        <select class="admin__control-select" name="store_id">
+            <option value="0"><?= $escaper->escapeHtml(__('All Stores')) ?></option>
+            <?php foreach ($viewModel->getStoreGroups() as $id => $name): ?>
+                <option value="<?= (int) $id ?>"<?= (int) ($catalog['store_id'] ?? 0) === $id ? ' selected' : '' ?>>
+                    <?= $escaper->escapeHtml($name) ?>
+                </option>
+            <?php endforeach; ?>
+        </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Description')) ?><br>
+        <textarea class="admin__control-textarea" name="description" rows="3" cols="60"
+        ><?= $escaper->escapeHtml($catalog['description'] ?? '') ?></textarea></label></p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save Details')) ?></button>
+</form>
+
+<?php if ($catalogId): ?>
+    <form id="catalog-categories" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/categories')) ?>">
+        <?= /* @noEscape */ $key ?>
+        <h2><?= $escaper->escapeHtml(__('Categories')) ?></h2>
+        <p><?= $escaper->escapeHtml(__('Unticking a category also removes the products that are only in it.')) ?></p>
+        <?php $assigned = $viewModel->getAssignedCategories($catalogId); ?>
+        <div style="max-height: 320px; overflow: auto">
+            <?php foreach ($viewModel->getCategoryOptions() as $id => $label): ?>
+                <label style="display: block">
+                    <input type="checkbox" name="categories[]" value="<?= (int) $id ?>"
+                        <?= in_array($id, $assigned, true) ? 'checked' : '' ?>>
+                    <?= $escaper->escapeHtml($label) ?>
+                </label>
+            <?php endforeach; ?>
+        </div>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save Categories')) ?></button>
+    </form>
+
+    <form id="catalog-products" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/products')) ?>">
+        <?= /* @noEscape */ $key ?>
+        <h2><?= $escaper->escapeHtml(__('Products')) ?></h2>
+        <?php $skus = $viewModel->getSkus($catalogId); ?>
+        <p><?= $escaper->escapeHtml(__('%1 products in this catalog:', count($skus))) ?></p>
+        <?php $picker = $block->getUrl('sharedcatalogs/manage/picker', ['entity_id' => $catalogId]); ?>
+        <p><a href="<?= $escaper->escapeUrl($picker) ?>">
+            <?= $escaper->escapeHtml(__('Choose products from a grid')) ?></a></p>
+        <div style="max-height: 160px; overflow: auto"><?= $escaper->escapeHtml(implode(', ', $skus)) ?></div>
+        <p><label><?= $escaper->escapeHtml(__('SKUs, one per line')) ?><br>
+            <textarea class="admin__control-textarea" name="skus" rows="6" cols="40"></textarea></label></p>
+        <p><label><?= $escaper->escapeHtml(__('What to do with them')) ?><br>
+            <select class="admin__control-select" name="change">
+                <option value="add"><?= $escaper->escapeHtml(__('Add')) ?></option>
+                <option value="remove"><?= $escaper->escapeHtml(__('Remove')) ?></option>
+                <option value="replace"><?= $escaper->escapeHtml(__('Replace the whole list')) ?></option>
+            </select></label></p>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save Products')) ?></button>
+    </form>
+
+    <form id="catalog-prices" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/prices')) ?>">
+        <?= /* @noEscape */ $key ?>
+        <h2><?= $escaper->escapeHtml(__('Own Prices')) ?></h2>
+        <p><?= $escaper->escapeHtml(__(
+            'One "SKU,price" or "SKU,price,quantity" per line. A price ending in % is a discount.'
+        )) ?></p>
+        <textarea class="admin__control-textarea" name="prices" rows="6" cols="40" required></textarea><br>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Import Prices')) ?></button>
+    </form>
+
+    <form id="catalog-companies" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/companies')) ?>">
+        <?= /* @noEscape */ $key ?>
+        <h2><?= $escaper->escapeHtml(__('Companies')) ?></h2>
+        <?php if ($type === 1): ?>
+            <p><?= $escaper->escapeHtml(__('Unticking has no effect here: move a company to another catalog.')) ?></p>
+        <?php endif; ?>
+        <?php foreach ($viewModel->getCompanies() as $company): ?>
+            <label style="display: block">
+                <input type="checkbox" name="companies[]" value="<?= (int) $company['entity_id'] ?>"
+                    <?= (int) $company['customer_group_id'] === (int) $catalog['customer_group_id'] ? 'checked' : '' ?>
+                    <?= $type === 1 && (int) $company['customer_group_id'] === (int) $catalog['customer_group_id']
+                        ? 'onclick="return false"' : '' ?>>
+                <?= $escaper->escapeHtml($company['company_name']) ?>
+            </label>
+        <?php endforeach; ?>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save Companies')) ?></button>
+    </form>
+
+    <form id="catalog-duplicate" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/duplicate')) ?>">
+        <?= /* @noEscape */ $key ?>
+        <h2><?= $escaper->escapeHtml(__('Duplicate')) ?></h2>
+        <p><label><?= $escaper->escapeHtml(__('Name of the copy')) ?><br>
+            <input class="admin__control-text" type="text" name="name" maxlength="32" required></label></p>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Duplicate')) ?></button>
+    </form>
+
+    <?php if ($type !== 1): ?>
+        <form id="catalog-delete" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/delete')) ?>">
+            <?= /* @noEscape */ $key ?>
+            <h2><?= $escaper->escapeHtml(__('Delete')) ?></h2>
+            <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Delete Catalog')) ?></button>
+        </form>
+    <?php endif; ?>
+<?php endif; ?>

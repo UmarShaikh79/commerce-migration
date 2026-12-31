@@ -1,0 +1,6 @@
+<!--@subject {{trans "You were added to a company"}} @-->
+<!--@vars {"var name":"Name","var company":"Company","var status":"Status"} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Hello %name," name=$name}}</p>
+<p>{{trans "You can now order for %company." company=$company}}</p>
+{{template config_path="design/email/footer_template"}}

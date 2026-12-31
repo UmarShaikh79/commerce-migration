@@ -1,0 +1,24 @@
+<?php
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\RewardPoints\Block\Cart\RewardPoints $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $available = $block->getAvailable(); ?>
+<?php if ($available !== ''): ?>
+    <div class="block reward">
+        <form action="<?= $escaper->escapeUrl($block->getUrl('reward/cart/apply')) ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="use" value="<?= $block->isUsed() ? 0 : 1 ?>">
+            <p><?= $escaper->escapeHtml(__('Reward points: %1', $available)) ?></p>
+            <button type="submit" class="action secondary">
+                <?php $label = $block->isUsed() ? __('Do not use reward points') : __('Use reward points'); ?>
+            <span><?= $escaper->escapeHtml($label) ?></span>
+            </button>
+        </form>
+    </div>
+<?php endif; ?>

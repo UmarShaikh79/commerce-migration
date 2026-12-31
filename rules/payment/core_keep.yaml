@@ -1,0 +1,9 @@
+id: payment.core.keep
+class: automatic
+description: "Keep configuration and data"
+page: "07"
+status: partly
+when: "A test copy is prepared"
+action: "Keep configuration and data"
+check: "Method is offered at checkout with the same settings"
+gap: "Kept, not tested"

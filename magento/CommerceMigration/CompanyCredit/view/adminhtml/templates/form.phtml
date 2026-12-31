@@ -1,0 +1,25 @@
+<?php
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CompanyCredit\Block\Form $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $code = $escaper->escapeHtmlAttr($block->getMethodCode()); ?>
+<fieldset class="admin__fieldset payment-method" id="payment_form_<?= /* @noEscape */ $code ?>"
+          style="display:none">
+    <?php if ($block->getAvailableCredit() !== ''): ?>
+        <p><?= $escaper->escapeHtml(__('Available Credit: %1', $block->getAvailableCredit())) ?></p>
+    <?php endif; ?>
+    <div class="admin__field">
+        <label class="admin__field-label" for="po_number">
+            <span><?= $escaper->escapeHtml(__('Custom Reference Number')) ?></span>
+        </label>
+        <div class="admin__field-control">
+            <input type="text" id="po_number" name="payment[po_number]" class="admin__control-text" maxlength="60">
+        </div>
+    </div>
+</fieldset>

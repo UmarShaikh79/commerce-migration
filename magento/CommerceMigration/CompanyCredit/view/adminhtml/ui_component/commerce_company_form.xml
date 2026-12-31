@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="company_credit" sortOrder="40">
+        <settings>
+            <label translate="true">Company Credit</label>
+            <collapsible>true</collapsible>
+        </settings>
+        <field name="currency_code" formElement="select" sortOrder="10">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Credit Currency</label>
+                <dataScope>company_credit.currency_code</dataScope>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CommerceMigration\CompanyCredit\Model\Source\CreditCurrency"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="currency_rate" formElement="input" sortOrder="20">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Rate (only when the currency changes)</label>
+                <dataScope>company_credit.currency_rate</dataScope>
+            </settings>
+        </field>
+        <field name="credit_limit" formElement="input" sortOrder="30">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Credit Limit</label>
+                <dataScope>company_credit.credit_limit</dataScope>
+            </settings>
+        </field>
+        <field name="exceed_limit" formElement="checkbox" sortOrder="40">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Allow To Exceed Credit Limit</label>
+                <dataScope>company_credit.exceed_limit</dataScope>
+            </settings>
+            <formElements>
+                <checkbox>
+                    <settings>
+                        <prefer>toggle</prefer>
+                        <valueMap>
+                            <map name="true" xsi:type="string">1</map>
+                            <map name="false" xsi:type="string">0</map>
+                        </valueMap>
+                    </settings>
+                </checkbox>
+            </formElements>
+        </field>
+        <field name="credit_comment" formElement="textarea" sortOrder="50">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Reason For Change</label>
+                <dataScope>company_credit.credit_comment</dataScope>
+            </settings>
+        </field>
+    </fieldset>
+</form>

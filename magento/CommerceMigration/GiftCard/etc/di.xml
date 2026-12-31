@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\GiftCard\Api\Data\AccountInterface" type="CommerceMigration\GiftCard\Model\Account"/>
+    <!-- Global, not adminhtml: an area file would replace every other grid's entry instead of adding one. -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="commerce_giftcard_listing_data_source" xsi:type="string">CommerceMigration\GiftCard\Model\ResourceModel\Account\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <preference for="CommerceMigration\GiftCard\Api\GiftCardAccountManagementInterface" type="CommerceMigration\GiftCard\Model\CartGiftCardManagement"/>
+    <preference for="CommerceMigration\GiftCard\Api\GuestGiftCardAccountManagementInterface" type="CommerceMigration\GiftCard\Model\GuestCartGiftCardManagement"/>
+    <preference for="CommerceMigration\GiftCard\Api\Data\CartGiftCardsInterface" type="CommerceMigration\GiftCard\Data\CartGiftCards"/>
+    <type name="Magento\Sales\Model\Service\CreditmemoService">
+        <plugin name="commerce_giftcard_check_refund" type="CommerceMigration\GiftCard\Plugin\CheckSoldCardRefund"/>
+    </type>
+    <type name="Magento\Catalog\Helper\Product\ConfigurationPool">
+        <arguments>
+            <argument name="instancesByType" xsi:type="array">
+                <item name="giftcard" xsi:type="object">CommerceMigration\GiftCard\Helper\CartOptions</item>
+            </argument>
+        </arguments>
+    </type>
+    <preference for="CommerceMigration\GiftCard\Api\AccountManagementInterface" type="CommerceMigration\GiftCard\Model\AccountManagement"/>
+    <preference for="CommerceMigration\GiftCard\Api\Data\AccountDetailsInterface" type="CommerceMigration\GiftCard\Data\AccountDetails"/>
+    <type name="Magento\Checkout\CustomerData\AbstractItem">
+        <plugin name="commerce_giftcard_minicart" type="CommerceMigration\GiftCard\Plugin\ShowCardInMiniCart"/>
+    </type>
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="commerce_giftcard_api" type="CommerceMigration\GiftCard\Plugin\ShowOrderCards"/>
+    </type>
+    <type name="Magento\Sales\Api\InvoiceRepositoryInterface">
+        <plugin name="commerce_giftcard_api" type="CommerceMigration\GiftCard\Plugin\ShowInvoiceAmounts"/>
+    </type>
+    <type name="Magento\Sales\Api\CreditmemoRepositoryInterface">
+        <plugin name="commerce_giftcard_api" type="CommerceMigration\GiftCard\Plugin\ShowCreditmemoAmounts"/>
+    </type>
+    <preference for="CommerceMigration\GiftCard\Api\Data\OrderGiftCardInterface" type="CommerceMigration\GiftCard\Data\OrderGiftCard"/>
+    <type name="Magento\ReCaptchaWebapiApi\Model\CompositeWebapiValidationConfigProvider">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="giftcard" xsi:type="object">CommerceMigration\GiftCard\Model\CaptchaWebapiConfig</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\CatalogImportExport\Model\Export\RowCustomizer\Composite">
+        <arguments>
+            <argument name="customizers" xsi:type="array">
+                <item name="commerce_giftcard" xsi:type="string">CommerceMigration\GiftCard\Model\Export\GiftCardColumns</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Magento sets this list for every area: ours must too, or it would replace it -->
+    <type name="Magento\QuoteGraphQl\Model\Resolver\CartItemTypeResolver">
+        <arguments>
+            <argument name="supportedTypes" xsi:type="array">
+                <item name="giftcard" xsi:type="string">GiftCardCartItem</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

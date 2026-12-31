@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="adminhtml_sales_order_create_process_data">
+        <observer name="commerce_rewardpoints_adminorder" instance="CommerceMigration\RewardPoints\Observer\UseOnAdminOrder"/>
+    </event>
+    <event name="review_save_commit_after">
+        <observer name="commerce_reward_review" instance="CommerceMigration\RewardPoints\Observer\AwardReview"/>
+    </event>
+    <event name="adminhtml_sales_order_creditmemo_register_before">
+        <observer name="commerce_reward_refundchoice" instance="CommerceMigration\RewardPoints\Observer\ReadRefundChoice"/>
+    </event>
+    <event name="website_delete_after">
+        <observer name="commerce_reward_currencyondelete" instance="CommerceMigration\RewardPoints\Observer\SetCurrencyOfDeletedWebsite"/>
+    </event>
+    <event name="admin_system_config_changed_section_magento_reward">
+        <observer name="commerce_reward_dynamicexpiry" instance="CommerceMigration\RewardPoints\Observer\UpdateDynamicExpiry"/>
+    </event>
+    <event name="salesrule_rule_save_after">
+        <observer name="commerce_reward_rulepoints" instance="CommerceMigration\RewardPoints\Observer\SaveRulePoints"/>
+    </event>
+</config>

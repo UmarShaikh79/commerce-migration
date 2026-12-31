@@ -1,0 +1,40 @@
+<?php
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $options = [
+    'url' => $block->getUrl($block->getData('path')),
+    'listsUrl' => $block->getUrl('requisition_list/requisition/options'),
+    'form' => $block->getData('form'),
+]; ?>
+<?php $component = 'CommerceMigration_RequisitionList/js/add-to-list'; ?>
+<?php $itemId = (int) $block->getRequest()->getParam('item_id'); ?>
+<?php if ($block->getRequest()->getFullActionName() === 'requisition_list_item_configure' && $itemId): ?>
+    <?php $update = [
+        'url' => $block->getUrl('requisition_list/item/update'),
+        'form' => $block->getData('form'),
+        'fields' => ['list_id' => (int) $block->getRequest()->getParam('requisition_id'), 'item_id' => $itemId],
+    ]; ?>
+    <?php $updater = 'CommerceMigration_RequisitionList/js/update-item'; ?>
+    <div style="margin: 15px 0;" data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode([$updater => $update])) ?>'>
+        <button type="button" class="action secondary">
+            <span><?= $escaper->escapeHtml(__('Update Requisition List Item')) ?></span></button>
+    </div>
+    <?php return; ?>
+<?php endif; ?>
+<div class="commerce-add-to-list" style="display: none; margin: 15px 0;"
+     data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode([$component => $options])) ?>'>
+    <select data-role="list" aria-label="<?= $escaper->escapeHtmlAttr(__('Requisition list')) ?>"></select>
+    <input type="text" data-role="name" maxlength="40" style="display: none; width: auto;"
+           placeholder="<?= $escaper->escapeHtmlAttr(__('New list name')) ?>">
+    <button type="button" class="action secondary" data-role="add">
+        <span><?= $escaper->escapeHtml(__('Add to Requisition List')) ?></span>
+    </button>
+    <span data-role="new-label" style="display: none;"><?= $escaper->escapeHtml(__('Create new list')) ?></span>
+</div>

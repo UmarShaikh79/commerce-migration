@@ -1,0 +1,38 @@
+type Query {
+    dynamicBlocks(
+        input: DynamicBlocksFilterInput @doc(description: "Which dynamic blocks to return.")
+        pageSize: Int = 20 @doc(description: "How many results in a page.")
+        currentPage: Int = 1 @doc(description: "The page to return.")
+    ): DynamicBlocks! @resolver(class: "CommerceMigration\\DynamicBlocks\\Model\\Resolver\\DynamicBlocks") @cache(cacheable: false) @doc(description: "Dynamic blocks by type, location or ID.")
+}
+
+type DynamicBlock @doc(description: "One dynamic block.") {
+    uid: ID! @doc(description: "The unique ID of the block.")
+    content: ComplexTextValue! @doc(description: "The HTML of the block.")
+}
+
+type DynamicBlocks @doc(description: "A page of dynamic blocks.") {
+    items: [DynamicBlock]! @doc(description: "The blocks of this page.")
+    page_info: SearchResultPageInfo @doc(description: "Where this page is in the results.")
+    total_count: Int! @doc(description: "How many blocks match.")
+}
+
+input DynamicBlocksFilterInput @doc(description: "Which dynamic blocks to return.") {
+    type: DynamicBlockTypeEnum! @doc(description: "The kind of block.")
+    locations: [DynamicBlockLocationEnum!] @doc(description: "Only blocks meant for these places.")
+    dynamic_block_uids: [ID!] @doc(description: "Only these blocks.")
+}
+
+enum DynamicBlockTypeEnum @doc(description: "The kind of dynamic block.") {
+    SPECIFIED
+    CART_PRICE_RULE_RELATED
+    CATALOG_PRICE_RULE_RELATED
+}
+
+enum DynamicBlockLocationEnum @doc(description: "A place a dynamic block can be meant for.") {
+    CONTENT
+    HEADER
+    FOOTER
+    LEFT
+    RIGHT
+}

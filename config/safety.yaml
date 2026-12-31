@@ -1,0 +1,42 @@
+# What makes a copy safe to test (design page 6, section 6). Add a path here, not in the code.
+
+# Methods that charge nobody stay as the store has them. Every other payment method is turned off.
+offline_payment_methods: [checkmo, banktransfer, cashondelivery, purchaseorder, free]
+
+# Switches for services that are told about visitors, orders or errors.
+switched_off:
+  - analytics/subscription/enabled
+  - google/analytics/active
+  - google/gtag/analytics4/active
+  - newrelicreporting/general/enable
+
+# An outside address becomes empty, unless its path matches here.
+replacements:
+  '^catalog/search/\w+_server_hostname$': localhost
+
+# A script in a header, footer or other text setting is removed when it names any other outside host.
+library_hosts:
+  - cdnjs.cloudflare.com
+  - cdn.jsdelivr.net
+  - ajax.googleapis.com
+  - code.jquery.com
+  - unpkg.com
+
+# A module's own table may hold the login of an outside system. In a column named like this an encrypted value is
+# emptied, and so is a server named in the same table. The store's own sign-in tables are left alone.
+secret_columns: '/password|passwd|secret|token|api_?key|private_key|credential/i'
+destination_columns: '/^(\w+_)?(host|hostname|server|endpoint)(_url|_name|name)?$|^(api|ftp|remote)_url$/i'
+sign_in_tables: '/^(admin_|customer_|tfa_|oauth_|vault_|login_as_|quote$)/'
+
+# One offline payment and one shipping method must be on for a test order. Each with Magento's default; the
+# first of a list is switched on when none of the list is.
+test_checkout:
+  payment:
+    payment/checkmo/active: 1
+    payment/banktransfer/active: 0
+    payment/cashondelivery/active: 0
+    payment/purchaseorder/active: 0
+  shipping:
+    carriers/flatrate/active: 1
+    carriers/freeshipping/active: 0
+    carriers/tablerate/active: 0

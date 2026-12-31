@@ -1,0 +1,9 @@
+id: settings.safety.network
+class: automatic
+description: "Run a test copy cut off from other machines, and let its pages load nothing from other hosts"
+page: "06"
+status: built
+when: "bin/magento runs on a test copy, or the copy is served with serve"
+action: "Run under the system's network block and send a content security policy that allows only the store itself"
+check: "A request to another host fails in the server and is refused in the browser; local database and search work"
+gap: "none"

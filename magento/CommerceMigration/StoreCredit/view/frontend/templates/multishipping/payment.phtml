@@ -1,0 +1,21 @@
+<?php
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\StoreCredit\Block\Multishipping\Payment $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if ($block->getAvailable() > 0): ?>
+    <div class="field choice">
+        <?php /* the hidden value tells the server the box was unticked */ ?>
+        <input type="hidden" name="payment[use_customer_balance]" value="0">
+        <input type="checkbox" class="checkbox" id="use_customer_balance" name="payment[use_customer_balance]" value="1"
+            <?= $block->isUsed() ? 'checked' : '' ?>>
+        <label class="label" for="use_customer_balance">
+            <span><?= $escaper->escapeHtml(__('Use Store Credit (%1 available)', $block->getFormattedAvailable())) ?></span>
+        </label>
+    </div>
+<?php endif; ?>

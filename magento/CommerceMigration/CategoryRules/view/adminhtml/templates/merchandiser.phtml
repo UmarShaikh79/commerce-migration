@@ -1,0 +1,107 @@
+<?php
+/**
+ * @package CommerceMigration_CategoryRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\CategoryRules\ViewModel\Merchandiser $viewModel */
+?>
+<?php
+$viewModel = $block->getData('view_model');
+$category = $viewModel->getCategoryId();
+$index = $block->getUrl('categoryrules/merchandiser/index');
+$save = $block->getUrl('categoryrules/merchandiser/save');
+?>
+<form action="<?= $escaper->escapeUrl($index) ?>" method="get">
+    <label><?= $escaper->escapeHtml(__('Category')) ?>
+        <select name="category">
+            <?php foreach ($viewModel->getCategories() as $id => $name): ?>
+                <option value="<?= (int) $id ?>"<?= $id === $category ? ' selected' : '' ?>>
+                    <?= $escaper->escapeHtml($name) ?></option>
+            <?php endforeach; ?>
+        </select></label>
+    <label><?= $escaper->escapeHtml(__('Find products by name or SKU')) ?>
+        <input type="text" name="search" value="<?= $escaper->escapeHtmlAttr($viewModel->getSearch()) ?>"></label>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Show')) ?></button>
+</form>
+<?php if ($category >= 2): ?>
+    <?php if ($viewModel->hasRule()): ?>
+        <?php $warning = __('A category rule fills this category every night and will undo changes made here.'); ?>
+        <p class="message message-warning"><?= $escaper->escapeHtml($warning) ?></p>
+    <?php endif; ?>
+    <form action="<?= $escaper->escapeUrl($save) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="category" value="<?= (int) $category ?>">
+        <input type="hidden" name="do" value="add">
+        <?php foreach ($viewModel->getFound() as $product): ?>
+            <p><label><input type="checkbox" name="products[]" value="<?= (int) $product['id'] ?>">
+                <?= $escaper->escapeHtml($product['sku'] . ' ' . $product['name']) ?></label></p>
+        <?php endforeach; ?>
+        <p><label><?= $escaper->escapeHtml(__('Or add by SKU, one per line')) ?><br>
+            <textarea name="skus" rows="2" cols="40"></textarea></label></p>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Add to category')) ?></button>
+    </form>
+    <form action="<?= $escaper->escapeUrl($save) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="category" value="<?= (int) $category ?>">
+        <input type="hidden" name="do" value="sort">
+        <label><?= $escaper->escapeHtml(__('Sort the whole category')) ?>
+            <select name="order">
+                <?php foreach ($viewModel->getSortOrders() as $key => $label): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($key) ?>">
+                        <?= $escaper->escapeHtml(__($label)) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Sort')) ?></button>
+    </form>
+    <?php
+    $products = $viewModel->getProducts();
+    $page = $viewModel->getPage();
+    $pages = max(1, (int) ceil(count($products) / $viewModel::PER_PAGE));
+    ?>
+    <p><?= $escaper->escapeHtml(__('%1 products. Page %2 of %3.', count($products), $page, $pages)) ?>
+        <?php $links = [[__('Previous'), $page - 1], [__('Next'), $page + 1]]; ?>
+        <?php foreach ($links as [$label, $target]): ?>
+            <?php if ($target >= 1 && $target <= $pages): ?>
+                <?php $url = $block->getUrl(
+                    'categoryrules/merchandiser/index',
+                    ['category' => $category, 'page' => $target]
+                ); ?>
+                <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($label) ?></a>
+            <?php endif; ?>
+        <?php endforeach; ?></p>
+    <form action="<?= $escaper->escapeUrl($save) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="category" value="<?= (int) $category ?>">
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <?php foreach (['', __('Position'), __('SKU'), __('Name'), __('Price'), __('Qty')] as $heading): ?>
+                        <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+                    <?php endforeach; ?>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $shown = array_slice($products, ($page - 1) * $viewModel::PER_PAGE, $viewModel::PER_PAGE); ?>
+                <?php foreach ($shown as $product): ?>
+                    <tr>
+                        <td><input type="checkbox" name="products[]" value="<?= (int) $product['id'] ?>"></td>
+                        <td><input type="number" name="position[<?= (int) $product['id'] ?>]"
+                                   value="<?= (int) $product['position'] ?>"></td>
+                        <td><?= $escaper->escapeHtml($product['sku']) ?></td>
+                        <td><?= $escaper->escapeHtml($product['name']) ?></td>
+                        <td><?= $escaper->escapeHtml(number_format($product['price'], 2)) ?></td>
+                        <td><?= $escaper->escapeHtml((string) $product['qty']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+        <button type="submit" class="action-primary" name="do" value="move">
+            <?= $escaper->escapeHtml(__('Save positions')) ?></button>
+        <button type="submit" class="action-secondary" name="do" value="remove">
+            <?= $escaper->escapeHtml(__('Remove ticked')) ?></button>
+    </form>
+<?php endif; ?>

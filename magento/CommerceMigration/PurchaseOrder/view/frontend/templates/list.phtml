@@ -1,0 +1,77 @@
+<?php
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\PurchaseOrder\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php if (!$viewModel->getMember()->getCompanyId()): ?>
+    <p><?= $escaper->escapeHtml(__('Purchase orders are for company accounts.')) ?></p>
+    <?php return; ?>
+<?php endif; ?>
+<?php $tab = $viewModel->getTab(); ?>
+<p>
+    <?php foreach ($viewModel->getTabs() as $code => $label): ?>
+        <?php $url = $block->getUrl('purchaseorders/index/index', ['tab' => $code]); ?>
+        <?php if ($code === $tab): ?>
+            <strong><?= $escaper->escapeHtml($label) ?></strong>
+        <?php else: ?>
+            <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($label) ?></a>
+        <?php endif; ?>
+        &nbsp;
+    <?php endforeach; ?>
+</p>
+<?php if ($tab === 'rules'): ?>
+    <?= $block->getChildHtml('rules') ?>
+    <?php return; ?>
+<?php endif; ?>
+<?php $orders = $viewModel->getOrders(); ?>
+<?php if (!$orders): ?>
+    <p><?= $escaper->escapeHtml(__('There are no purchase orders.')) ?></p>
+    <?php return; ?>
+<?php endif; ?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('purchaseorders/order/bulk')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <div class="table-wrapper">
+        <table class="data table">
+            <thead>
+            <tr>
+                <?php if ($tab === 'approval'): ?><th></th><?php endif; ?>
+                <th><?= $escaper->escapeHtml(__('Number')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Created')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Created By')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Total')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($orders as $order): ?>
+                <?php $url = $block->getUrl('purchaseorders/order/view', ['id' => $order['entity_id']]); ?>
+                <tr>
+                    <?php if ($tab === 'approval'): ?>
+                        <td><input type="checkbox" name="ids[]" value="<?= (int) $order['entity_id'] ?>"
+                                   aria-label="<?= $escaper->escapeHtmlAttr($order['increment_id']) ?>"></td>
+                    <?php endif; ?>
+                    <td><a href="<?= $escaper->escapeUrl($url) ?>">
+                        <?= $escaper->escapeHtml($order['increment_id']) ?></a></td>
+                    <td><?= $escaper->escapeHtml($block->formatDate($order['created_at'])) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->getName((int) $order['creator_id'])) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->price($order['grand_total'])) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->getStatusLabel((string) $order['status'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+    <?php if ($tab === 'approval'): ?>
+        <button type="submit" class="action primary" name="decision" value="approve">
+            <span><?= $escaper->escapeHtml(__('Approve Selected')) ?></span></button>
+        <button type="submit" class="action secondary" name="decision" value="reject">
+            <span><?= $escaper->escapeHtml(__('Reject Selected')) ?></span></button>
+    <?php endif; ?>
+</form>

@@ -1,0 +1,9 @@
+id: payment.custom.port
+class: unsupported
+description: "Reported"
+page: "07"
+status: partly
+when: "A test copy is prepared"
+action: "Reported; a developer adapts it"
+check: "A test order passes with the method"
+gap: "Found by its settings and listed; a developer adapts it"

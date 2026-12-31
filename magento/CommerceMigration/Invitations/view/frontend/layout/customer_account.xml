@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Invitations
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="Magento\Framework\View\Element\Html\Link\Current" name="commerce-invitations">
+                <arguments>
+                    <argument name="path" xsi:type="string">invitation/invite/index</argument>
+                    <argument name="label" xsi:type="string" translate="true">My Invitations</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

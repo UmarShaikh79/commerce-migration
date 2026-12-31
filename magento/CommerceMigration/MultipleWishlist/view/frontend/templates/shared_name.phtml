@@ -1,0 +1,15 @@
+<?php
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\MultipleWishlist\ViewModel\SharedName $model */
+$model = $block->getData('view_model');
+?>
+<?php if ($model->name() !== ''): ?>
+    <p><strong><?= $escaper->escapeHtml($model->name()) ?></strong></p>
+<?php endif ?>

@@ -1,0 +1,104 @@
+<?php
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\MultipleWishlist\ViewModel\Lists $model */
+$model = $block->getData('view_model');
+if (!$model->isEnabled()) {
+    return;
+}
+
+$lists = $model->all();
+$currentId = $model->currentId();
+$current = $lists[$currentId] ?? null;
+$items = $model->items();
+$formKey = $block->getBlockHtml('formkey');
+?>
+<div class="multiple-wishlists">
+    <ul class="multiple-wishlists-names">
+        <?php foreach ($lists as $id => $list): ?>
+            <li>
+                <a href="<?= $escaper->escapeUrl($block->getUrl('wishlist/index/index', ['wishlist_id' => $id])) ?>">
+                    <?php if ($id === $currentId): ?><strong><?php endif ?>
+                    <?= $escaper->escapeHtml($list['name'] ?: __('Wish List')) ?>
+                    <?php if ($id === $currentId): ?></strong><?php endif ?>
+                </a>
+                <?php if ((int) $list['visibility'] === 1): ?>
+                    (<?= $escaper->escapeHtml(__('Public')) ?>)
+                <?php endif ?>
+            </li>
+        <?php endforeach ?>
+    </ul>
+
+    <?php if ($current !== null): ?>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('wishlists/wishlist/save')) ?>" method="post">
+            <?= /* @noEscape */ $formKey ?>
+            <input type="hidden" name="wishlist_id" value="<?= (int) $currentId ?>">
+            <input type="text" name="name" class="input-text" maxlength="255" required
+                   value="<?= $escaper->escapeHtmlAttr($current['name'] ?: __('Wish List')) ?>">
+            <label>
+                <input type="checkbox" name="visibility" value="1"
+                    <?= (int) $current['visibility'] === 1 ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__('Public')) ?>
+            </label>
+            <button type="submit" class="action"><?= $escaper->escapeHtml(__('Save')) ?></button>
+        </form>
+    <?php endif ?>
+
+    <?php if ($currentId !== (int) array_key_first($lists)): ?>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('wishlists/wishlist/delete')) ?>" method="post">
+            <?= /* @noEscape */ $formKey ?>
+            <input type="hidden" name="wishlist_id" value="<?= (int) $currentId ?>">
+            <button type="submit" class="action"><?= $escaper->escapeHtml(__('Delete Wish List')) ?></button>
+        </form>
+    <?php endif ?>
+
+    <?php if ($model->mayCreate()): ?>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('wishlists/wishlist/save')) ?>" method="post">
+            <?= /* @noEscape */ $formKey ?>
+            <input type="text" name="name" class="input-text" maxlength="255" required
+                   placeholder="<?= $escaper->escapeHtmlAttr(__('New wish list name')) ?>">
+            <label><input type="checkbox" name="visibility" value="1"> <?= $escaper->escapeHtml(__('Public')) ?></label>
+            <button type="submit" class="action"><?= $escaper->escapeHtml(__('Create Wish List')) ?></button>
+        </form>
+    <?php endif ?>
+
+    <?php if (count($lists) > 1): ?>
+        <?php if ($items !== []): ?>
+            <form action="<?= $escaper->escapeUrl($block->getUrl('wishlists/item/transfer')) ?>" method="post">
+                <?= /* @noEscape */ $formKey ?>
+                <p><?= $escaper->escapeHtml(__('Move or copy items to another list')) ?></p>
+                <?php foreach ($items as $item): ?>
+                    <div>
+                        <label>
+                            <input type="checkbox" name="items[]" value="<?= (int) $item->getId() ?>">
+                            <?= $escaper->escapeHtml($item->getProduct()->getName()) ?>
+                        </label>
+                        <input type="number" class="input-text" min="0" step="any"
+                               name="qty[<?= (int) $item->getId() ?>]" value="<?= (float) $item->getQty() ?>">
+                    </div>
+                <?php endforeach ?>
+                <select name="target_id">
+                    <?php foreach ($lists as $id => $list): ?>
+                        <?php if ($id !== $currentId): ?>
+                            <option value="<?= (int) $id ?>">
+                                <?= $escaper->escapeHtml($list['name'] ?: __('Wish List')) ?>
+                            </option>
+                        <?php endif ?>
+                    <?php endforeach ?>
+                </select>
+                <button type="submit" class="action" name="mode" value="move">
+                    <?= $escaper->escapeHtml(__('Move Selected')) ?>
+                </button>
+                <button type="submit" class="action" name="mode" value="copy">
+                    <?= $escaper->escapeHtml(__('Copy Selected')) ?>
+                </button>
+            </form>
+        <?php endif ?>
+    <?php endif ?>
+</div>

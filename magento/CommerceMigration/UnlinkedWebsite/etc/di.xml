@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\InventoryConfigurableProduct\Pricing\Price\Indexer\OptionsIndexer">
+        <plugin name="commerce_migration_mark_options_indexing"
+                type="CommerceMigration\UnlinkedWebsite\Plugin\MarkOptionsIndexing"/>
+    </type>
+    <type name="Magento\InventorySalesApi\Api\StockResolverInterface">
+        <plugin name="commerce_migration_default_stock_while_indexing"
+                type="CommerceMigration\UnlinkedWebsite\Plugin\DefaultStockWhileIndexing"/>
+    </type>
+</config>

@@ -1,0 +1,9 @@
+id: database.keys.create
+class: automatic
+description: "Take it from Open Source db_schema.xml"
+page: "02"
+status: built
+when: "A key or index is needed"
+action: "Take it from Open Source db_schema.xml; keys on Commerce and third-party tables come from the recorded original"
+check: "Keys come from Open Source db_schema.xml or the recorded original"
+gap: "none"

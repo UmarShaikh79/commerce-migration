@@ -1,0 +1,9 @@
+id: custom.dependency.unused
+class: automatic
+description: "Commerce module declared but not used"
+page: "04"
+status: built
+when: "Commerce or B2B module in module.xml or composer.json, not used by any code"
+action: "Remove the reference"
+check: "setup:di:compile passes without the reference"
+gap: none

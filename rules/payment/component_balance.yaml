@@ -1,0 +1,9 @@
+id: payment.component.balance
+class: automatic
+description: "Components 1 to 3"
+page: "07"
+status: built
+when: "A test copy is prepared"
+action: "Components 1 to 3 (store credit, gift cards, reward points)"
+check: "Balances match and checkout takes and returns them"
+gap: none

@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="commerce_job_failed" label="Scheduled job failed" file="commerce_job_failed.html" type="html"
+              module="CommerceMigration_ScheduledJobs" area="adminhtml"/>
+</config>

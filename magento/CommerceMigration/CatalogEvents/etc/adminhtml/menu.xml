@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Magento_CatalogEvent::events" title="Events" translate="title" module="CommerceMigration_CatalogEvents" sortOrder="70"
+             parent="Magento_Backend::marketing" action="eventsadmin/manage/index" dependsOnConfig="catalog/magento_catalogevent/enabled"
+             resource="Magento_CatalogEvent::events"/>
+    </menu>
+</config>

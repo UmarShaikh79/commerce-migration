@@ -1,0 +1,49 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\Countries $countries */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<?php $countries = $block->getData('countries'); ?>
+<?php $selected = (string) $block->getData('country_id'); ?>
+<div class="field required">
+    <label class="label" for="company-country"><span><?= $escaper->escapeHtml(__('Country')) ?></span></label>
+    <div class="control">
+        <select id="company-country" name="country_id" required>
+            <?php foreach ($countries->options() as $country): ?>
+                <option value="<?= $escaper->escapeHtmlAttr($country['value']) ?>"
+                    <?= $country['value'] === $selected ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($country['label']) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+</div>
+<div class="field region">
+    <label class="label" for="company-region"><span><?= $escaper->escapeHtml(__('State/Province')) ?></span></label>
+    <div class="control">
+        <select id="company-region-id" name="region_id" style="display:none">
+            <option value=""><?= $escaper->escapeHtml(__('Please select a region, state or province.')) ?></option>
+        </select>
+        <input type="text" class="input-text" id="company-region" name="region"
+               value="<?= $escaper->escapeHtmlAttr((string) $block->getData('region')) ?>">
+    </div>
+</div>
+<script type="text/x-magento-init">
+    {
+        "#company-country": {
+            "regionUpdater": {
+                "optionalRegionAllowed": true,
+                "regionListId": "#company-region-id",
+                "regionInputId": "#company-region",
+                "defaultRegion": "<?= (int) $block->getData('region_id') ?>",
+                "regionJson": <?= /* @noEscape */ $countries->regionJson() ?>
+            }
+        }
+    }
+</script>

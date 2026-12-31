@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="controller_action_predispatch_giftcard_cart_add">
+        <observer name="commerce_giftcard_captcha" instance="CommerceMigration\GiftCard\Observer\CheckCaptcha"/>
+    </event>
+    <event name="controller_action_predispatch_giftcard_account_check">
+        <observer name="commerce_giftcard_captcha" instance="CommerceMigration\GiftCard\Observer\CheckCaptcha"/>
+    </event>
+    <event name="controller_action_predispatch_giftcard_account_redeem">
+        <observer name="commerce_giftcard_captcha" instance="CommerceMigration\GiftCard\Observer\CheckCaptcha"/>
+    </event>
+</config>

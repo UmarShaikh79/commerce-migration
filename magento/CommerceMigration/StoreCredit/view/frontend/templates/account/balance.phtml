@@ -1,0 +1,36 @@
+<?php
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\StoreCredit\Block\Account\Balance $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<p><strong><?= $escaper->escapeHtml(__('Balance: %1', $block->getAmount())) ?></strong></p>
+<?php $history = $block->getHistory(); ?>
+<?php if ($history): ?>
+    <p><strong><?= $escaper->escapeHtml(__('Balance History')) ?></strong></p>
+    <table class="data table">
+        <thead>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Action')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Balance Change')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Balance')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Date')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($history as $row): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($block->actionName((int) $row['action'])) ?></td>
+                <td><?= $escaper->escapeHtml($block->price((float) $row['balance_delta'])) ?></td>
+                <td><?= $escaper->escapeHtml($block->price((float) $row['balance_amount'])) ?></td>
+                <?php $date = $block->formatDate($row['updated_at'], \IntlDateFormatter::SHORT, true); ?>
+                <td><?= $escaper->escapeHtml($date) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>

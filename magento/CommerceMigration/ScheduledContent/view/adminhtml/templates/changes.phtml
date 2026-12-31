@@ -1,0 +1,85 @@
+<?php
+/**
+ * @package CommerceMigration_ScheduledContent
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\ScheduledContent\Block\Adminhtml\Schedule $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$update = $block->getCurrent();
+if ($update->id === 0) {
+    return;
+}
+?>
+<h2><?= $escaper->escapeHtml(__('Changes')) ?></h2>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Kind'), __('Which'), __('Store View'), __('Field'), __('New value'), ''] as $head): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($head) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($block->getChanges() as $change): ?>
+            <tr>
+                <?php foreach ($block->describe($change) as $text): ?>
+                    <td><?= $escaper->escapeHtml($text) ?></td>
+                <?php endforeach; ?>
+                <td><?= $escaper->escapeHtml($block->displayValue($change)) ?></td>
+                <td>
+                    <?php if ($update->isWaiting()): ?>
+                        <form method="post"
+                              action="<?= $escaper->escapeUrl($block->getUrl('scheduleadmin/manage/removeChange')) ?>">
+                            <?= $block->getBlockHtml('formkey') ?>
+                            <input type="hidden" name="update_id" value="<?= (int) $update->id ?>">
+                            <input type="hidden" name="change_id" value="<?= (int) $change->id ?>">
+                            <button type="submit" class="action-secondary">
+                                <?= $escaper->escapeHtml(__('Remove')) ?></button>
+                        </form>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<?php if ($update->isWaiting()): ?>
+    <?php $request = $block->getRequest(); ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('scheduleadmin/manage/addChange')) ?>"
+          data-mage-init='{"CommerceMigration_ScheduledContent/js/change-form": {}}'
+          data-types="<?= $escaper->escapeHtmlAttr(json_encode($block->getTypes())) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="update_id" value="<?= (int) $update->id ?>">
+        <h3><?= $escaper->escapeHtml(__('Add a change')) ?></h3>
+        <p><label><?= $escaper->escapeHtml(__('Kind')) ?>
+            <select name="type" class="admin__control-select">
+                <?php foreach ($block->getTypes() as $code => $type): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($code) ?>"
+                        <?= $code === $request->getParam('type') ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($type['label']) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+            <label><span data-reference-hint></span>
+                <input type="text" name="reference" class="admin__control-text" required
+                       value="<?= $escaper->escapeHtmlAttr((string) $request->getParam('reference')) ?>"></label>
+            <label data-store><?= $escaper->escapeHtml(__('Store View')) ?>
+                <select name="store_id" class="admin__control-select">
+                    <?php foreach ($block->getStoreViews() as $storeId => $name): ?>
+                        <option value="<?= (int) $storeId ?>"><?= $escaper->escapeHtml($name) ?></option>
+                    <?php endforeach; ?>
+                </select></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Field')) ?>
+            <select name="field" class="admin__control-select"></select></label></p>
+        <p><label><?= $escaper->escapeHtml(__('New value')) ?><br><span data-value></span></label></p>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Add change')) ?></button>
+    </form>
+<?php endif; ?>
+<?php if ($update->status !== \CommerceMigration\ScheduledContent\Data\Update::APPLIED): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('scheduleadmin/manage/delete')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="update_id" value="<?= (int) $update->id ?>">
+        <p><button type="submit" class="action-secondary">
+            <?= $escaper->escapeHtml(__('Delete this update')) ?></button></p>
+    </form>
+<?php endif; ?>

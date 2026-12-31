@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="commerce_reward_expire" instance="CommerceMigration\RewardPoints\Service\ExpiryService" method="execute">
+            <schedule>15 1 * * *</schedule>
+        </job>
+        <job name="commerce_reward_expiry_warning" instance="CommerceMigration\RewardPoints\Service\ExpiryWarningService" method="execute">
+            <schedule>30 1 * * *</schedule>
+        </job>
+    </group>
+</config>

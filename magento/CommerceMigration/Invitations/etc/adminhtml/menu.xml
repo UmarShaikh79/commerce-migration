@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Invitations
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_Invitations::manage" title="Invitations" translate="title" module="CommerceMigration_Invitations"
+             parent="Magento_Customer::customer" sortOrder="80" action="invitationadmin/manage/index" resource="CommerceMigration_Invitations::manage"/>
+    </menu>
+</config>

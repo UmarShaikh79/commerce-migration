@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="visual_merchandiser_rule" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="VisualMerchandiser Rules Table">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="true" nullable="false"
+                comment="Rule Id"/>
+        <column xsi:type="int" name="category_id" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Category ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Store ID"/>
+        <column xsi:type="smallint" name="is_active" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Is Active"/>
+        <column xsi:type="mediumtext" name="conditions_serialized" nullable="true"
+                comment="Conditions Serialized"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="VISUAL_MERCHANDISER_RULE_CATEGORY_ID_STORE_ID">
+            <column name="category_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="VISUAL_MERCHANDISER_RULE_CTGR_ID_SEQUENCE_CAT_CTGR_SEQUENCE_VAL"
+                    table="visual_merchandiser_rule" column="category_id"
+                    referenceTable="catalog_category_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="VISUAL_MERCHANDISER_RULE_STORE_ID_STORE_STORE_ID"
+                    table="visual_merchandiser_rule" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="VISUAL_MERCHANDISER_RULE_CATEGORY_ID" indexType="btree">
+            <column name="category_id"/>
+        </index>
+        <index referenceId="VISUAL_MERCHANDISER_RULE_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+</schema>

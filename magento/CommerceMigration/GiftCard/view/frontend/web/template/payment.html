@@ -1,0 +1,28 @@
+<div class="payment-option _collapsible opc-payment-additional giftcard"
+     data-bind="mageInit: {'collapsible': {'openedState': '_active'}}">
+    <div class="payment-option-title field choice" data-role="title">
+        <span class="action action-toggle"><!-- ko i18n: 'Gift Card' --><!-- /ko --></span>
+    </div>
+    <div class="payment-option-content" data-role="content">
+        <form class="form" data-bind="submit: apply">
+            <div class="payment-option-inner">
+                <div class="field">
+                    <label class="label" for="checkout-giftcard-code"><span data-bind="i18n: 'Gift card code'"></span></label>
+                    <div class="control">
+                        <input type="text" class="input-text" id="checkout-giftcard-code" autocomplete="off"
+                               data-bind="value: code">
+                    </div>
+                </div>
+            </div>
+            <!-- ko foreach: getRegion('captcha') -->
+                <!-- ko template: getTemplate() --><!-- /ko -->
+            <!-- /ko -->
+            <div class="actions-toolbar">
+                <button type="submit" class="action secondary" data-bind="disable: busy">
+                    <span data-bind="i18n: 'Apply'"></span>
+                </button>
+            </div>
+            <div role="status" data-bind="text: message"></div>
+        </form>
+    </div>
+</div>

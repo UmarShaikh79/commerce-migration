@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/negotiableQuotes/mine" method="GET">
+        <service class="CommerceMigration\NegotiableQuote\Api\MyQuotesInterface" method="getQuotes"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/negotiableQuotes/mine/:quoteId/accept" method="POST">
+        <service class="CommerceMigration\NegotiableQuote\Api\MyQuotesInterface" method="accept"/>
+        <resources>
+            <resource ref="self"/>
+        </resources>
+        <data>
+            <parameter name="customerId" force="true">%customer_id%</parameter>
+        </data>
+    </route>
+    <route url="/V1/negotiableQuote/request" method="POST">
+        <service class="CommerceMigration\NegotiableQuote\Api\NegotiableQuoteManagementInterface" method="create"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::view_quotes"/>
+        </resources>
+    </route>
+    <route url="/V1/negotiableQuote/submitToCustomer" method="POST">
+        <service class="CommerceMigration\NegotiableQuote\Api\NegotiableQuoteManagementInterface" method="adminSend"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::send"/>
+        </resources>
+    </route>
+    <route url="/V1/negotiableQuote/decline" method="POST">
+        <service class="CommerceMigration\NegotiableQuote\Api\NegotiableQuoteManagementInterface" method="decline"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::decline"/>
+        </resources>
+    </route>
+    <route url="/V1/negotiableQuote/pricesUpdated" method="POST">
+        <service class="CommerceMigration\NegotiableQuote\Api\NegotiableQuotePriceManagementInterface" method="pricesUpdated"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::view_quotes"/>
+        </resources>
+    </route>
+    <route url="/V1/negotiableQuote/attachmentContent" method="GET">
+        <service class="CommerceMigration\NegotiableQuote\Api\AttachmentContentManagementInterface" method="get"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::view_quotes"/>
+        </resources>
+    </route>
+    <route url="/V1/negotiableQuote/:quoteId/comments" method="GET">
+        <service class="CommerceMigration\NegotiableQuote\Api\CommentLocatorInterface" method="getListForQuote"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::view_quotes"/>
+        </resources>
+    </route>
+    <route url="/V1/negotiableQuote/:quoteId/shippingMethod" method="PUT">
+        <service class="CommerceMigration\NegotiableQuote\Api\NegotiableQuoteShippingManagementInterface" method="setShippingMethod"/>
+        <resources>
+            <resource ref="Magento_NegotiableQuote::view_quotes"/>
+        </resources>
+    </route>
+</routes>

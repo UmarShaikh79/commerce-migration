@@ -1,0 +1,9 @@
+id: custom.dependency.component
+class: automatic
+description: "Point to our class, plugin target, layout handle or ACL name, from a mapping file"
+page: "04"
+status: not_built
+when: "Use of a feature that one of our components replaces"
+action: "Point to our class, plugin target, layout handle or ACL name, from a mapping file"
+check: "The module works against our component"
+gap: "No mapping file from Commerce names to ours"

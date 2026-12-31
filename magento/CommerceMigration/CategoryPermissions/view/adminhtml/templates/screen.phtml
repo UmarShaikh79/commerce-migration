@@ -1,0 +1,77 @@
+<?php
+/**
+ * @package CommerceMigration_CategoryPermissions
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\CategoryPermissions\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $names = [0 => __('As parent'), -1 => __('Allow'), -2 => __('Deny')]; ?>
+<?php $columns = [
+    'grant_catalog_category_view' => __('Browsing'),
+    'grant_catalog_product_price' => __('Prices'),
+    'grant_checkout_items' => __('Adding to cart'),
+]; ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('categorypermissions/manage/save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <label>
+        <?= $escaper->escapeHtml(__('Category ID')) ?>
+        <select name="category_id" required>
+            <?php foreach ($block->getData('tree')->getOptions() as $id => $name): ?>
+                <option value="<?= (int) $id ?>"><?= $escaper->escapeHtml($name) ?></option>
+            <?php endforeach; ?>
+        </select></label>
+    <label>
+        <?= $escaper->escapeHtml(__('Website ID, empty for all')) ?>
+        <input type="number" name="website_id" min="1"></label>
+    <label><?= $escaper->escapeHtml(__('Group ID, empty for all')) ?>
+        <input type="number" name="customer_group_id" min="0"></label>
+    <?php foreach ($columns as $column => $label): ?>
+        <label><?= $escaper->escapeHtml($label) ?>
+            <select name="<?= $escaper->escapeHtmlAttr($column) ?>">
+                <?php foreach ($names as $value => $name): ?>
+                    <option value="<?= (int) $value ?>"><?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+    <?php endforeach; ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Category')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Website')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Group')) ?></th>
+            <?php foreach ($columns as $label): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($label) ?></th>
+            <?php endforeach; ?>
+            <th class="data-grid-th"></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getRows() as $row): ?>
+            <tr>
+                <td><?= (int) $row['category_id'] ?></td>
+                <td><?= $escaper->escapeHtml((string) ($row['website_id'] ?? __('All'))) ?></td>
+                <td><?= $escaper->escapeHtml((string) ($row['customer_group_id'] ?? __('All'))) ?></td>
+                <?php foreach (array_keys($columns) as $column): ?>
+                    <td><?= $escaper->escapeHtml($names[(int) $row[$column]] ?? $row[$column]) ?></td>
+                <?php endforeach; ?>
+                <td>
+                    <form action="<?= $escaper->escapeUrl($block->getUrl('categorypermissions/manage/delete')) ?>"
+                          method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="permission_id" value="<?= (int) $row['permission_id'] ?>">
+                        <button type="submit" class="action-secondary">
+                            <?= $escaper->escapeHtml(__('Delete')) ?>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

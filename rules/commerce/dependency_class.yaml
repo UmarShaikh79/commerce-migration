@@ -1,0 +1,9 @@
+id: commerce.dependency.class
+class: automatic
+description: "Record the old value, clear the reference, keep the attribute and its values"
+page: "01"
+status: built
+when: "An attribute names a Commerce class in its backend, source or frontend model (D: gift card, target rule, returns)"
+action: "Record the old value, clear the reference, keep the attribute and its values"
+check: "upgrade asks the project which named classes it lacks, clears and records them; other vendors' classes need --approve-classes"
+gap: "none"

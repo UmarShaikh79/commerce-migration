@@ -1,0 +1,51 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $sections = [
+    [__('Company Information'), ['company_name' => [__('Company Name'), true],
+        'legal_name' => [__('Legal Name'), false],
+        'company_email' => [__('Company Email'), true], 'vat_tax_id' => [__('VAT/TAX ID'), false],
+        'reseller_id' => [__('Re-seller ID'), false]]],
+    [__('Legal Address'), ['street' => [__('Street Address'), true], 'city' => [__('City'), true],
+        'postcode' => [__('ZIP/Postal Code'), true],
+        'telephone' => [__('Phone Number'), true]]],
+    [__('Company Administrator'), ['job_title' => [__('Job Title'), false], 'email' => [__('Email Address'), true],
+        'firstname' => [__('First Name'), true], 'lastname' => [__('Last Name'), true]]],
+]; ?>
+<form class="form" action="<?= $escaper->escapeUrl($block->getUrl('company/account/createPost')) ?>" method="post"
+      data-mage-init='{"validation":{}}'>
+    <?= $block->getBlockHtml('formkey') ?>
+    <?php foreach ($sections as $index => [$title, $fields]): ?>
+        <fieldset class="fieldset">
+            <legend class="legend"><span><?= $escaper->escapeHtml($title) ?></span></legend>
+            <?php foreach ($fields as $field => [$label, $required]): ?>
+                <div class="field <?= $required ? 'required' : '' ?>">
+                    <label class="label" for="company-<?= $escaper->escapeHtmlAttr($field) ?>">
+                        <span><?= $escaper->escapeHtml($label) ?></span></label>
+                    <div class="control">
+                        <input type="<?= str_ends_with($field, 'email') ? 'email' : 'text' ?>" class="input-text"
+                               id="company-<?= $escaper->escapeHtmlAttr($field) ?>"
+                               name="<?= $escaper->escapeHtmlAttr($field) ?>" <?= $required ? 'required' : '' ?>>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+            <?php if ($index === 1): ?>
+                <?= $block->getChildHtml('region') ?>
+            <?php endif; ?>
+        </fieldset>
+    <?php endforeach; ?>
+    <?= $block->getChildHtml('form.additional.info') ?>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" class="action submit primary">
+                <span><?= $escaper->escapeHtml(__('Submit')) ?></span></button>
+        </div>
+    </div>
+</form>

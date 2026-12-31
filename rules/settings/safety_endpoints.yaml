@@ -1,0 +1,9 @@
+id: settings.safety.endpoints
+class: automatic
+description: "Clear or replace addresses of ERP, CRM, search, analytics and other outside systems"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Clear or replace addresses of ERP, CRM, search, analytics and other outside systems"
+check: "Outside addresses, encrypted ones included, are empty and outside scripts are removed; safety-look-at.txt lists text with other links"
+gap: "none"

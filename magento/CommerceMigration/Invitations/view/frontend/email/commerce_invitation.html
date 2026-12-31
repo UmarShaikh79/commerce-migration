@@ -1,0 +1,6 @@
+<!--@subject {{trans "%inviter invited you" inviter=$inviter}} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%inviter invited you to create an account." inviter=$inviter}}</p>
+<p>{{var message}}</p>
+<p><a href="{{var link}}">{{trans "Accept the invitation"}}</a></p>
+{{template config_path="design/email/footer_template"}}

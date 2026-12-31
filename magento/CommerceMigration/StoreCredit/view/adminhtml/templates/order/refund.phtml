@@ -1,0 +1,31 @@
+<?php
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+/** @var \CommerceMigration\StoreCredit\Block\Adminhtml\Creditmemo\Refund $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if (!$block->canRefundToCredit()): ?>
+    <?php return; ?>
+<?php endif; ?>
+<div class="admin__field admin__field-option field choice">
+    <input type="checkbox" name="creditmemo[refund_to_store_credit]" value="1"
+           id="commerce-refund-to-credit" class="admin__control-checkbox"
+        <?= $block->isTicked() ? 'checked="checked"' : '' ?>>
+    <label for="commerce-refund-to-credit" class="admin__field-label">
+        <?= $escaper->escapeHtml(__('Refund to Store Credit')) ?>
+    </label>
+    <input type="text" name="creditmemo[store_credit_amount]"
+           aria-label="<?= $escaper->escapeHtmlAttr(__('Amount to refund to store credit')) ?>"
+           value="<?= $escaper->escapeHtmlAttr(number_format($block->getMaximum(), 2, '.', '')) ?>"
+           class="input-text admin__control-text not-negative-amount">
+    <div class="admin__field-note">
+        <?= $escaper->escapeHtml(__('Store credit used on this order always goes back. Use Refund Offline.')) ?>
+    </div>
+</div>

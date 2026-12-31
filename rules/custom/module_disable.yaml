@@ -1,0 +1,9 @@
+id: custom.module.disable
+class: decision
+description: "Uses a Commerce or B2B feature whose component is not built"
+page: "04"
+status: partly
+when: "The same, before that component is built"
+action: "Disable the module and record a go-live blocker"
+check: "The module is disabled and listed as a blocker"
+gap: "Reported only; not disabled"

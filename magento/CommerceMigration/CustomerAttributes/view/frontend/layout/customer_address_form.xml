@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.address.attributes"
+                   template="CommerceMigration_CustomerAttributes::fields.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">CommerceMigration\CustomerAttributes\ViewModel\Fields</argument>
+                    <argument name="entity" xsi:type="string">customer_address</argument>
+                    <argument name="form_code" xsi:type="string">customer_address_edit</argument>
+                    <argument name="move_to" xsi:type="string">.form-address-edit fieldset:last</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="cms_hierarchy_node" class="Magento\VersionsCms\Block\Widget\Node" is_email_compatible="true">
+        <label translate="true">CMS Hierarchy Node Link</label>
+        <description translate="true">Link to a CMS Hierarchy Node</description>
+        <parameters>
+            <parameter name="node_id" xsi:type="block" visible="true" required="true">
+                <label translate="true">CMS Node</label>
+                <block class="CommerceMigration\CmsHierarchy\Block\Adminhtml\Widget\Chooser"/>
+            </parameter>
+            <parameter name="anchor_text" xsi:type="text" visible="true">
+                <label translate="true">Anchor Custom Text</label>
+                <description translate="true">If empty, the Node Title will be used.</description>
+            </parameter>
+            <parameter name="title" xsi:type="text" visible="true">
+                <label translate="true">Anchor Custom Title</label>
+            </parameter>
+            <parameter name="template" xsi:type="select" visible="true">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="default" value="hierarchy/widget/link/link_block.phtml" selected="true">
+                        <label translate="true">CMS Page Link Block Template</label>
+                    </option>
+                    <option name="inline" value="hierarchy/widget/link/link_inline.phtml">
+                        <label translate="true">CMS Page Link Inline Template</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

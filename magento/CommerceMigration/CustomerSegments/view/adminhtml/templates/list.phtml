@@ -1,0 +1,64 @@
+<?php
+/**
+ * @package CommerceMigration_CustomerSegments
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\CustomerSegments\ViewModel\Screen $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<div class="page-actions">
+    <form action="<?= $escaper->escapeUrl($block->getUrl('segments/manage/recalculate')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <button type="submit" class="action-secondary">
+            <?= $escaper->escapeHtml(__('Refresh All Segments')) ?>
+        </button>
+        <a class="action-primary" href="<?= $escaper->escapeUrl($block->getUrl('segments/manage/new')) ?>">
+            <?= $escaper->escapeHtml(__('Add Segment')) ?>
+        </a>
+    </form>
+</div>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php $headings = [__('ID'), __('Segment'), __('Status'), __('Applies To')]; ?>
+            <?php array_push($headings, __('Customers'), __('Action')); ?>
+            <?php foreach ($headings as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getSegments() as $segment): ?>
+            <?php $url = $block->getUrl('segments/manage/edit', ['id' => $segment['segment_id']]); ?>
+            <tr>
+                <td><?= (int) $segment['segment_id'] ?></td>
+                <td><?= $escaper->escapeHtml((string) $segment['name']) ?></td>
+                <td><?= $escaper->escapeHtml((int) $segment['is_active'] ? __('Active') : __('Inactive')) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->getAppliesToLabel((int) $segment['apply_to'])) ?></td>
+                <td><?= (int) $segment['customers'] ?></td>
+                <td><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('Edit')) ?></a></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+<?php $action = $block->getUrl('segments/manage/attributes'); ?>
+<form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <h2><?= $escaper->escapeHtml(__('Attributes Used in Segments')) ?></h2>
+    <p>
+        <select name="attributes[]" multiple size="15" class="admin__control-multiselect">
+            <?php foreach ($viewModel->getAttributes() as $attribute): ?>
+                <?php $from = $attribute['entity_type_code'] === 'customer' ? __('Customer') : __('Address'); ?>
+                <option value="<?= (int) $attribute['attribute_id'] ?>"
+                    <?= (int) $attribute['is_used_for_customer_segment'] ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($from . ': ' . $attribute['frontend_label']) ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
+    </p>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save Attributes')) ?></button>
+</form>

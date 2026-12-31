@@ -1,0 +1,31 @@
+<?php
+/**
+ * @package CommerceMigration_ScheduledContent
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\ScheduledContent\Block\Adminhtml\Schedule $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Update'), __('Start'), __('End'), __('Status'), __('Action')] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($block->getUpdates() as $update): ?>
+            <?php $link = $block->getUrl('scheduleadmin/manage/edit', ['update_id' => $update->id]); ?>
+            <tr>
+                <td><a href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($update->name) ?></a></td>
+                <td><?= $escaper->escapeHtml($block->local($update->startAt)) ?></td>
+                <td><?= $escaper->escapeHtml($block->local($update->endAt)) ?></td>
+                <td><?= $escaper->escapeHtml(trim($update->status . ' ' . $update->message)) ?></td>
+                <td><a href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml(__('Edit')) ?></a></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

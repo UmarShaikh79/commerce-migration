@@ -1,0 +1,9 @@
+id: dependencies.vendor.keep
+class: decision
+description: "Keep, at the lowest version that supports 2.4.9"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Keep, at the lowest version that supports 2.4.9"
+check: "composer resolves the proposal"
+gap: "Versions are kept as they are; support for 2.4.9 is not checked"

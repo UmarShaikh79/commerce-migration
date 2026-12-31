@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.root">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="checkout" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="sidebar" xsi:type="array">
+                                    <item name="children" xsi:type="array">
+                                        <item name="summary" xsi:type="array">
+                                            <item name="children" xsi:type="array">
+                                                <item name="totals" xsi:type="array">
+                                                    <item name="children" xsi:type="array">
+                                                        <item name="commerce_gw" xsi:type="array">
+                                                            <item name="component" xsi:type="string">CommerceMigration_GiftWrapping/js/total</item>
+                                                            <item name="sortOrder" xsi:type="string">45</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="segment" xsi:type="string">commerce_gw</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="commerce_gw_incl" xsi:type="array">
+                                                            <item name="component" xsi:type="string">CommerceMigration_GiftWrapping/js/total</item>
+                                                            <item name="sortOrder" xsi:type="string">46</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="segment" xsi:type="string">commerce_gw_incl</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="commerce_gw_items" xsi:type="array">
+                                                            <item name="component" xsi:type="string">CommerceMigration_GiftWrapping/js/total</item>
+                                                            <item name="sortOrder" xsi:type="string">47</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="segment" xsi:type="string">commerce_gw_items</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="commerce_gw_items_incl" xsi:type="array">
+                                                            <item name="component" xsi:type="string">CommerceMigration_GiftWrapping/js/total</item>
+                                                            <item name="sortOrder" xsi:type="string">48</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="segment" xsi:type="string">commerce_gw_items_incl</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="commerce_gw_card" xsi:type="array">
+                                                            <item name="component" xsi:type="string">CommerceMigration_GiftWrapping/js/total</item>
+                                                            <item name="sortOrder" xsi:type="string">49</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="segment" xsi:type="string">commerce_gw_card</item>
+                                                            </item>
+                                                        </item>
+                                                        <item name="commerce_gw_card_incl" xsi:type="array">
+                                                            <item name="component" xsi:type="string">CommerceMigration_GiftWrapping/js/total</item>
+                                                            <item name="sortOrder" xsi:type="string">50</item>
+                                                            <item name="config" xsi:type="array">
+                                                                <item name="segment" xsi:type="string">commerce_gw_card_incl</item>
+                                                            </item>
+                                                        </item>
+                                                    </item>
+                                                </item>
+                                            </item>
+                                        </item>
+                                    </item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+    </body>
+</page>

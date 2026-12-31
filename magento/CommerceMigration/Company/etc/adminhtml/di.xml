@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="CommerceMigration\Company\Model\ResourceModel\Company\Grid\Collection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">company</argument>
+            <argument name="resourceModel" xsi:type="string">CommerceMigration\Company\Model\ResourceModel\Company</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Customer\Model\Customer\DataProviderWithDefaultAddresses">
+        <plugin name="commerce_company_customer_form" type="CommerceMigration\Company\Plugin\CustomerFormData"/>
+    </type>
+    <type name="Magento\Sales\Model\ResourceModel\Order\Grid\Collection">
+        <plugin name="commerce_company_order_grid" type="CommerceMigration\Company\Plugin\AddGridCompany"/>
+    </type>
+    <type name="Magento\Customer\Model\ResourceModel\Grid\Collection">
+        <plugin name="commerce_company_customer_grid" type="CommerceMigration\Company\Plugin\AddGridCompany"/>
+    </type>
+</config>

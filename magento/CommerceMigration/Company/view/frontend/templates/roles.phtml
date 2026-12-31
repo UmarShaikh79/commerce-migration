@@ -1,0 +1,65 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\CompanyPages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php if (!$viewModel->can('roles_view')): ?>
+    <p><?= $escaper->escapeHtml(__('You may not see the roles of your company.')) ?></p>
+<?php else: ?>
+    <?php $edit = $viewModel->can('roles_edit'); ?>
+    <?php $roles = $viewModel->getRoles(); ?>
+    <?php $copy = (int) $block->getRequest()->getParam('duplicate'); ?>
+    <?php if ($edit): ?>
+        <?php $new = ['role_id' => 0, 'role_name' => '', 'allowed' => []]; ?>
+        <?php foreach ($roles as $role): ?>
+            <?php if ((int) $role['role_id'] === $copy): ?>
+                <?php $new['role_name'] = mb_substr($role['role_name'] . ' - Duplicated', 0, 40); ?>
+                <?php $new['allowed'] = $role['allowed']; ?>
+            <?php endif; ?>
+        <?php endforeach; ?>
+        <?php $roles[] = $new; ?>
+    <?php endif; ?>
+    <?php foreach ($roles as $role): ?>
+        <?php $id = (int) $role['role_id']; ?>
+        <details <?= $id === 0 && $copy ? 'open' : '' ?>>
+            <summary><?= $escaper->escapeHtml($id ? $role['role_name'] : __('Add New Role')) ?></summary>
+            <form action="<?= $escaper->escapeUrl($block->getUrl('company/roles/save')) ?>" method="post">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="role_id" value="<?= (int) $id ?>">
+                <p><label><?= $escaper->escapeHtml(__('Role Name')) ?>
+                    <input type="text" class="input-text" name="role_name" maxlength="40" required
+                        <?= $edit ? '' : 'disabled' ?>
+                           value="<?= $escaper->escapeHtmlAttr((string) $role['role_name']) ?>"></label></p>
+                <?php foreach ($viewModel->getPermissionRows() as $resource => [$label, $depth]): ?>
+                    <p style="margin-left: <?= (int) $depth * 2 ?>em;">
+                        <label><input type="checkbox" name="allowed[]" <?= $edit ? '' : 'disabled' ?>
+                            value="<?= $escaper->escapeHtmlAttr($resource) ?>"
+                            <?= in_array($resource, $role['allowed'], true) ? 'checked' : '' ?>>
+                            <?= $escaper->escapeHtml(__($label)) ?></label>
+                    </p>
+                <?php endforeach; ?>
+                <?php if ($edit): ?>
+                    <button type="submit" class="action primary">
+                        <span><?= $escaper->escapeHtml(__('Save Role')) ?></span>
+                    </button>
+                    <?php if ($id): ?>
+                        <?php $delete = $block->getUrl('company/roles/delete'); ?>
+                        <button type="submit" class="action" formaction="<?= $escaper->escapeUrl($delete) ?>">
+                            <span><?= $escaper->escapeHtml(__('Delete')) ?></span>
+                        </button>
+                        <?php $duplicate = $block->getUrl('company/roles/index', ['duplicate' => $id]); ?>
+                        <a href="<?= $escaper->escapeUrl($duplicate) ?>">
+                            <?= $escaper->escapeHtml(__('Duplicate')) ?></a>
+                    <?php endif; ?>
+                <?php endif; ?>
+            </form>
+        </details>
+    <?php endforeach; ?>
+<?php endif; ?>

@@ -1,0 +1,105 @@
+<?php
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\CompanyCredit\Block\Adminhtml\CompanyHistory $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if (!$block->getCompanyId() || !$block->getCredit()->getId()): ?>
+    <?php return; ?>
+<?php endif; ?>
+<?php $credit = $block->getCredit(); ?>
+<?php $currency = $credit->getCurrency(); ?>
+<?php $action = $block->getUrl('companycredit/credit/save'); ?>
+<?php $formKey = $block->getFormKey(); ?>
+<section class="admin__page-section">
+    <div class="admin__page-section-title">
+        <strong class="title"><?= $escaper->escapeHtml(__('Company Credit History')) ?></strong>
+    </div>
+    <p>
+        <?= $escaper->escapeHtml(__('Outstanding balance')) ?>:
+        <strong><?= $escaper->escapeHtml($block->money($credit->getBalance(), $currency)) ?></strong>,
+        <?= $escaper->escapeHtml(__('Available credit')) ?>:
+        <strong><?= $escaper->escapeHtml($block->money($credit->getAvailable(), $currency)) ?></strong>
+    </p>
+    <form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
+        <input type="hidden" name="task" value="reimburse">
+        <input type="hidden" name="back" value="company">
+        <input type="hidden" name="company_id" value="<?= (int) $block->getCompanyId() ?>">
+        <input type="text" name="amount" class="admin__control-text"
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Amount')) ?>">
+        <input type="text" name="reference" class="admin__control-text" maxlength="255"
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Custom Reference Number')) ?>">
+        <input type="text" name="comment" class="admin__control-text" maxlength="255"
+               placeholder="<?= $escaper->escapeHtmlAttr(__('Comment')) ?>">
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Reimburse')) ?></button>
+    </form>
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <?php foreach (['Date', 'Operation', 'Amount', 'Outstanding Balance', 'Available Credit',
+                'Credit Limit', 'Updated By', 'Custom Reference Number', 'Comment'] as $title): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__($title)) ?></th>
+            <?php endforeach; ?>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($block->getEntries() as $entry): ?>
+            <tr>
+                <td>
+                    <?= $escaper->escapeHtml($block->formatDate($entry->getDate(), \IntlDateFormatter::MEDIUM, true)) ?>
+                </td>
+                <td><?= $escaper->escapeHtml($entry->getOperation()) ?></td>
+                <?php $amount = $block->money($entry->getCreditAmount(), $entry->getCurrency()); ?>
+                <td>
+                    <?= $escaper->escapeHtml($amount) ?>
+                    <?php if ($entry->getDisplayRate() !== ''): ?>
+                        <?php $paid = $block->money($entry->getOperationAmount(), $entry->getAmountCurrency()); ?>
+                        (<?= $escaper->escapeHtml($paid) ?>)<br>
+                        <?= $escaper->escapeHtml($entry->getCurrency() . '/' . $entry->getAmountCurrency()) ?>:
+                        <?= $escaper->escapeHtml($entry->getDisplayRate()) ?>
+                    <?php endif; ?>
+                </td>
+                <td><?= $escaper->escapeHtml($block->money($entry->getBalance(), $entry->getCurrency())) ?></td>
+                <td><?= $escaper->escapeHtml($block->money($entry->getAvailable(), $entry->getCurrency())) ?></td>
+                <td><?= $escaper->escapeHtml($block->money($entry->getLimit(), $entry->getCurrency())) ?></td>
+                <td><?= $escaper->escapeHtml($entry->getActor()) ?></td>
+                <td><?= $escaper->escapeHtml($entry->getReference()) ?></td>
+                <td>
+                    <?= /* @noEscape */ nl2br($escaper->escapeHtml($entry->getComment())) ?>
+                    <?php if ($entry->getType() === 4): ?>
+                        <form action="<?= $escaper->escapeUrl($action) ?>" method="post">
+                            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($formKey) ?>">
+                            <input type="hidden" name="task" value="correct">
+                            <input type="hidden" name="back" value="company">
+                            <input type="hidden" name="company_id" value="<?= (int) $block->getCompanyId() ?>">
+                            <input type="hidden" name="history_id" value="<?= (int) $entry->getId() ?>">
+                            <input type="text" name="reference" class="admin__control-text"
+                                   value="<?= $escaper->escapeHtmlAttr($entry->getReference()) ?>"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('Custom Reference Number')) ?>">
+                            <input type="text" name="comment" class="admin__control-text"
+                                   placeholder="<?= $escaper->escapeHtmlAttr(__('New comment')) ?>">
+                            <button type="submit" class="action-secondary">
+                                <?= $escaper->escapeHtml(__('Change')) ?>
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+    <?php $pages = $block->getPages() > 1 ? $block->getPages() : 0; ?>
+    <?php for ($page = 1; $page <= $pages; $page++): ?>
+        <?php $link = $block->getUrl('*/*/*', ['id' => $block->getCompanyId(), 'credit_page' => $page]); ?>
+        <?php if ($page === $block->getPage()): ?>
+            <strong><?= (int) $page ?></strong>
+        <?php else: ?>
+            <a href="<?= $escaper->escapeUrl($link) ?>"><?= (int) $page ?></a>
+        <?php endif; ?>
+    <?php endfor; ?>
+</section>

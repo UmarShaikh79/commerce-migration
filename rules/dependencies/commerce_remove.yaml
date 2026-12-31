@@ -1,0 +1,9 @@
+id: dependencies.commerce.remove
+class: decision
+description: "Commerce package: left out, our components replace it"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Leave out; our components replace the behaviour"
+check: "composer-proposal lists what was removed"
+gap: "Proposal only"

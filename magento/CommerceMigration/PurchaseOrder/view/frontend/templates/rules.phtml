@@ -1,0 +1,49 @@
+<?php
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\PurchaseOrder\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $manage = $viewModel->mayManageRules(); ?>
+<?php if ($manage): ?>
+    <p><a class="action primary" href="<?= $escaper->escapeUrl($block->getUrl('purchaseorders/rule/edit')) ?>">
+        <span><?= $escaper->escapeHtml(__('Add New Rule')) ?></span></a></p>
+<?php endif; ?>
+<div class="table-wrapper">
+    <table class="data table">
+        <thead>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Rule Name')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($viewModel->getRules() as $rule): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($rule['name']) ?></td>
+                <td><?= $escaper->escapeHtml((int) $rule['is_active'] ? __('Enabled') : __('Disabled')) ?></td>
+                <td>
+                    <?php if ($manage): ?>
+                        <?php $edit = $block->getUrl('purchaseorders/rule/edit', ['id' => $rule['rule_id']]); ?>
+                        <a href="<?= $escaper->escapeUrl($edit) ?>"><?= $escaper->escapeHtml(__('Edit')) ?></a>
+                        <form method="post" style="display: inline;"
+                              action="<?= $escaper->escapeUrl($block->getUrl('purchaseorders/rule/delete')) ?>">
+                            <?= $block->getBlockHtml('formkey') ?>
+                            <input type="hidden" name="rule_id" value="<?= (int) $rule['rule_id'] ?>">
+                            <button type="submit" class="action">
+                                <span><?= $escaper->escapeHtml(__('Delete')) ?></span></button>
+                        </form>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>

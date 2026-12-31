@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_model_service_quote_submit_before">
+        <observer name="commerce_negotiablequote_check" instance="CommerceMigration\NegotiableQuote\Observer\CheckOffer"/>
+    </event>
+    <event name="sales_model_service_quote_submit_success">
+        <observer name="commerce_negotiablequote_ordered" instance="CommerceMigration\NegotiableQuote\Observer\MarkOrdered"/>
+    </event>
+</config>

@@ -1,0 +1,39 @@
+<?php
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\NegotiableQuote\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $quotes = $viewModel->getQuotes(); ?>
+<?php if (!$quotes): ?>
+    <p><?= $escaper->escapeHtml(__('You have no quotes. Ask for one from your cart.')) ?></p>
+    <?php return; ?>
+<?php endif; ?>
+<table class="data table">
+    <thead>
+    <tr>
+        <?php foreach ([__('Quote'), __('Buyer'), __('Created'), __('Total'), __('Status')] as $heading): ?>
+            <th><?= $escaper->escapeHtml($heading) ?></th>
+        <?php endforeach; ?>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($quotes as $quote): ?>
+        <tr>
+            <?php $link = $block->getUrl('quotes/quote/view', ['id' => $quote['entity_id']]); ?>
+            <td><a href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($quote['quote_name']) ?></a></td>
+            <td><?= $escaper->escapeHtml($quote['submitted_by']) ?></td>
+            <td><?= $escaper->escapeHtml($quote['created_at']) ?></td>
+            <?php $total = $quote['negotiated_grand_total'] ?? $quote['grand_total']; ?>
+            <td><?= $escaper->escapeHtml($viewModel->price($total, $quote['quote_currency_code'])) ?></td>
+            <td><?= $escaper->escapeHtml($viewModel->label($quote['status'])) ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,9 @@
+id: commerce.gift_card.keep
+class: automatic
+description: "Gift card products stay as they are; the gift card module takes them over"
+page: "01"
+status: built
+when: "Gift card products exist"
+action: "Keep them; the upgrade adds the module that sells them"
+check: "Product status is the same after convert"
+gap: "none"

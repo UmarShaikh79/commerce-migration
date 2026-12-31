@@ -1,0 +1,9 @@
+id: settings.env.target
+class: decision
+description: "Take the target environment's values"
+page: "06"
+status: partly
+when: "Database, cache, session, queue, storage settings in env.php"
+action: "Take the target environment's values; never copy live addresses to a test copy"
+check: "No live address is in the test env.php"
+gap: "upgrade stops when env.php of a test copy names another server. Writing the target values into env.php is by hand"

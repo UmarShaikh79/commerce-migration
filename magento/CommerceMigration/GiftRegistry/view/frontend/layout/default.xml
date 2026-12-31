@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="footer_links">
+            <block class="Magento\Framework\View\Element\Html\Link\Current" name="commerce-registry-search"
+                   ifconfig="magento_giftregistry/general/enabled">
+                <arguments>
+                    <argument name="label" xsi:type="string" translate="true">Gift Registry Search</argument>
+                    <argument name="path" xsi:type="string">giftregistry/search/index</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

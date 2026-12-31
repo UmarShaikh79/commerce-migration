@@ -1,0 +1,9 @@
+id: commerce.schema.whitelist
+class: decision
+description: "Stop: setup:upgrade would drop it"
+page: "01"
+status: built
+when: "A db_schema_whitelist.json in the project lists a kept table or column that no module declares"
+action: "Stop: setup:upgrade would drop it"
+check: "Upgrade stops before setup:upgrade when a kept table or column would be dropped"
+gap: none

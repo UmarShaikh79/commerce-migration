@@ -1,0 +1,15 @@
+<!--@subject {{trans "Your return %reference: %status" reference=$reference status=$status}} @-->
+<!--@vars {"var name":"Name","var reference":"Return","var order_number":"Order","var status":"Status","var comment":"Comment","var items":"Items","var return_address":"Return address"} @-->
+<!--
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%name," name=$name}}</p>
+<p>{{trans "Your return %reference is now: %status." reference=$reference status=$status}}</p>
+<p>{{trans "Items: %items" items=$items}}</p>
+<p>{{trans "Return address: %return_address" return_address=$return_address}}</p>
+{{template config_path="design/email/footer_template"}}

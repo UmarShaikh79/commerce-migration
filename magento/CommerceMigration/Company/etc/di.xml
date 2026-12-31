@@ -1,0 +1,106 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\Company\Api\Data\CompanyInterface"
+                type="CommerceMigration\Company\Model\Company"/>
+    <preference for="CommerceMigration\Company\Api\CompanyRepositoryInterface"
+                type="CommerceMigration\Company\Model\CompanyRepository"/>
+    <preference for="CommerceMigration\Company\Api\PermissionCheckerInterface"
+                type="CommerceMigration\Company\Service\PermissionChecker"/>
+    <!-- The standard statuses. A project's own come from its settings. A module may add resources. -->
+    <type name="CommerceMigration\Company\Model\StatusPool">
+        <arguments>
+            <argument name="statuses" xsi:type="array">
+                <item name="0" xsi:type="array">
+                    <item name="label" xsi:type="string">Pending Approval</item>
+                    <item name="can_login" xsi:type="boolean">false</item>
+                    <item name="can_order" xsi:type="boolean">false</item>
+                </item>
+                <item name="1" xsi:type="array">
+                    <item name="label" xsi:type="string">Active</item>
+                    <item name="can_login" xsi:type="boolean">true</item>
+                    <item name="can_order" xsi:type="boolean">true</item>
+                </item>
+                <item name="2" xsi:type="array">
+                    <item name="label" xsi:type="string">Rejected</item>
+                    <item name="can_login" xsi:type="boolean">false</item>
+                    <item name="can_order" xsi:type="boolean">false</item>
+                </item>
+                <item name="3" xsi:type="array">
+                    <item name="label" xsi:type="string">Blocked</item>
+                    <item name="can_login" xsi:type="boolean">true</item>
+                    <item name="can_order" xsi:type="boolean">false</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="CommerceMigration\Company\Model\ResourcePool">
+        <arguments>
+            <argument name="resources" xsi:type="array">
+                <item name="company_index" xsi:type="string">Magento_Company::index</item>
+                <item name="company_view" xsi:type="string">Magento_Company::view</item>
+                <item name="company_view_account" xsi:type="string">Magento_Company::view_account</item>
+                <item name="company_edit_account" xsi:type="string">Magento_Company::edit_account</item>
+                <item name="company_view_address" xsi:type="string">Magento_Company::view_address</item>
+                <item name="company_edit_address" xsi:type="string">Magento_Company::edit_address</item>
+                <item name="company_contacts" xsi:type="string">Magento_Company::contacts</item>
+                <item name="company_payment_information" xsi:type="string">Magento_Company::payment_information</item>
+                <item name="company_shipping_information" xsi:type="string">Magento_Company::shipping_information</item>
+                <item name="company_user_management" xsi:type="string">Magento_Company::user_management</item>
+                <item name="company_roles_view" xsi:type="string">Magento_Company::roles_view</item>
+                <item name="company_roles_edit" xsi:type="string">Magento_Company::roles_edit</item>
+                <item name="company_users_view" xsi:type="string">Magento_Company::users_view</item>
+                <item name="company_users_edit" xsi:type="string">Magento_Company::users_edit</item>
+                <item name="company_credit" xsi:type="string">Magento_Company::credit</item>
+                <item name="company_credit_history" xsi:type="string">Magento_Company::credit_history</item>
+                <item name="sales_all" xsi:type="string">Magento_Sales::all</item>
+                <item name="sales_place_order" xsi:type="string">Magento_Sales::place_order</item>
+                <item name="sales_payment_account" xsi:type="string">Magento_Sales::payment_account</item>
+                <item name="sales_view_orders" xsi:type="string">Magento_Sales::view_orders</item>
+                <item name="sales_view_orders_sub" xsi:type="string">Magento_Sales::view_orders_sub</item>
+                <item name="sales_view_all_orders" xsi:type="string">Magento_Sales::view_all_orders</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Global, not adminhtml: an area file would replace every other grid's entry instead of adding one. -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="commerce_company_listing_data_source" xsi:type="string">CommerceMigration\Company\Model\ResourceModel\Company\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+    <preference for="CommerceMigration\Company\Api\MyCompanyInterface" type="CommerceMigration\Company\Model\MyCompany"/>
+    <type name="CommerceMigration\Company\Model\ResourceModel\Company">
+        <plugin name="commerce_company_status_mail" type="CommerceMigration\Company\Plugin\NotifyStatus"/>
+    </type>
+    <type name="CommerceMigration\Company\Service\MemberService">
+        <plugin name="commerce_company_member_mail" type="CommerceMigration\Company\Plugin\NotifyMember"/>
+    </type>
+    <type name="Magento\Shipping\Model\Shipping">
+        <plugin name="commerce_company_shipping" type="CommerceMigration\Company\Plugin\FilterShipping"/>
+    </type>
+    <preference for="CommerceMigration\Company\Api\Data\OrderCompanyInterface" type="CommerceMigration\Company\Data\OrderCompany"/>
+    <preference for="CommerceMigration\Company\Api\Data\CustomerCompanyInterface" type="CommerceMigration\Company\Data\CustomerCompany"/>
+    <preference for="CommerceMigration\Company\Api\Data\TeamInterface" type="CommerceMigration\Company\Data\Team"/>
+    <preference for="CommerceMigration\Company\Api\Data\HierarchyInterface" type="CommerceMigration\Company\Data\Hierarchy"/>
+    <preference for="CommerceMigration\Company\Api\Data\PermissionInterface" type="CommerceMigration\Company\Data\Permission"/>
+    <preference for="CommerceMigration\Company\Api\Data\RoleInterface" type="CommerceMigration\Company\Data\Role"/>
+    <type name="Magento\Sales\Api\OrderRepositoryInterface">
+        <plugin name="commerce_company_order_attributes" type="CommerceMigration\Company\Plugin\AddOrderCompany"/>
+    </type>
+    <preference for="CommerceMigration\Company\Api\CompanyApiInterface" type="CommerceMigration\Company\Model\Api\CompanyApi"/>
+    <preference for="CommerceMigration\Company\Api\TeamApiInterface" type="CommerceMigration\Company\Model\Api\TeamApi"/>
+    <preference for="CommerceMigration\Company\Api\RoleApiInterface" type="CommerceMigration\Company\Model\Api\RoleApi"/>
+    <preference for="CommerceMigration\Company\Api\Data\CompanyRecordInterface" type="CommerceMigration\Company\Data\CompanyRecord"/>
+    <preference for="CommerceMigration\Company\Api\Data\CompanyRecordSearchResultsInterface" type="CommerceMigration\Company\Data\CompanyRecordSearchResults"/>
+    <preference for="CommerceMigration\Company\Api\Data\TeamSearchResultsInterface" type="CommerceMigration\Company\Data\TeamSearchResults"/>
+    <preference for="CommerceMigration\Company\Api\Data\RoleSearchResultsInterface" type="CommerceMigration\Company\Data\RoleSearchResults"/>
+    <type name="Magento\ReCaptchaWebapiApi\Model\CompositeWebapiValidationConfigProvider">
+        <arguments>
+            <argument name="providers" xsi:type="array">
+                <item name="company_create" xsi:type="object">CommerceMigration\Company\Model\CaptchaWebapiConfig</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

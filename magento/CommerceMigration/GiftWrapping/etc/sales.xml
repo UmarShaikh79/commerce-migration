@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Sales:etc/sales.xsd">
+    <section name="quote">
+        <group name="totals">
+            <item name="commerce_giftwrapping" instance="CommerceMigration\GiftWrapping\Model\Quote\PriceTotal"
+                  sort_order="190"/>
+            <item name="commerce_giftwrapping_taxable" instance="CommerceMigration\GiftWrapping\Model\Quote\TaxableTotal"
+                  sort_order="425"/>
+            <item name="commerce_giftwrapping_tax" instance="CommerceMigration\GiftWrapping\Model\Quote\TaxTotal"
+                  sort_order="475"/>
+        </group>
+    </section>
+    <section name="order_invoice">
+        <group name="totals">
+            <item name="commerce_giftwrapping_tax" instance="CommerceMigration\GiftWrapping\Model\Invoice\TaxTotal"
+                  sort_order="300"/>
+            <item name="commerce_giftwrapping" instance="CommerceMigration\GiftWrapping\Model\Invoice\PriceTotal"
+                  sort_order="400"/>
+        </group>
+    </section>
+    <section name="order_creditmemo">
+        <group name="totals">
+            <item name="commerce_giftwrapping_tax" instance="CommerceMigration\GiftWrapping\Model\Creditmemo\TaxTotal"
+                  sort_order="350"/>
+            <item name="commerce_giftwrapping" instance="CommerceMigration\GiftWrapping\Model\Creditmemo\PriceTotal"
+                  sort_order="450"/>
+        </group>
+    </section>
+</config>

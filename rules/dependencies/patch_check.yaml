@@ -1,0 +1,9 @@
+id: dependencies.patch.check
+class: decision
+description: "Keep if it applies cleanly in a test"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Keep if it applies cleanly in a test; otherwise leave out and record a blocker for page 9"
+check: "The patch applies cleanly in a test install"
+gap: "Hotfix files are tried with assess --target. Composer patches of third-party packages are carried over and composer install stops when one does not apply; nothing records that as a blocker"

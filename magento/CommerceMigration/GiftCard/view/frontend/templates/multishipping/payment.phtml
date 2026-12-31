@@ -1,0 +1,16 @@
+<?php
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftCard\Block\Multishipping\Payment $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<p>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('checkout/cart')) ?>"><?= $escaper->escapeHtml(__('Add or remove gift cards')) ?></a>
+    <?php if ($block->getApplied() > 0): ?>
+        <br><?= $escaper->escapeHtml(__('Gift Card amount applied to order: %1', $block->getFormattedApplied())) ?>
+    <?php endif; ?>
+</p>

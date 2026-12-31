@@ -1,0 +1,72 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\CompanyPages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $company = $viewModel->getCompany(); ?>
+<?php $sections = [
+    'account' => [__('Account Information'), ['company_name' => __('Company Name'), 'legal_name' => __('Legal Name'),
+        'company_email' => __('Company Email'), 'vat_tax_id' => __('VAT/TAX ID'), 'reseller_id' => __('Re-seller ID')]],
+    'address' => [__('Legal Address'), ['street' => __('Street Address'), 'city' => __('City'),
+        'postcode' => __('ZIP/Postal Code'),
+        'telephone' => __('Phone Number')]],
+]; ?>
+<?php if (!$company || !($viewModel->can('view_account') || $viewModel->can('view_address')
+    || $viewModel->can('contacts'))): ?>
+    <p><?= $escaper->escapeHtml(__('There is no company information you may see.')) ?></p>
+<?php else: ?>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('company/profile/save')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <?php $editable = false; ?>
+        <?php foreach ($sections as $section => [$title, $fields]): ?>
+            <?php if ($viewModel->can('view_' . $section)): ?>
+                <?php $edit = $viewModel->can('edit_' . $section); ?>
+                <?php $editable = $editable || $edit; ?>
+                <h3><?= $escaper->escapeHtml($title) ?></h3>
+                <?php foreach ($fields as $field => $label): ?>
+                    <p><label><?= $escaper->escapeHtml($label) ?>
+                        <input type="text" class="input-text" name="<?= $escaper->escapeHtmlAttr($field) ?>"
+                            <?= $edit ? '' : 'disabled' ?>
+                               value="<?= $escaper->escapeHtmlAttr((string) $company->getData($field)) ?>">
+                    </label></p>
+                <?php endforeach; ?>
+                <?php if ($section === 'address'): ?>
+                    <?php if ($edit): ?>
+                        <?php $block->getChildBlock('region')->addData([
+                            'country_id' => $company->getData('country_id'),
+                            'region_id' => $company->getData('region_id'),
+                            'region' => $company->getData('region'),
+                        ]); ?>
+                        <?= $block->getChildHtml('region', false) ?>
+                    <?php else: ?>
+                        <?php $where = [$company->getData('region'), $company->getData('country_id')]; ?>
+                        <p><?= $escaper->escapeHtml(implode(', ', array_filter($where))) ?></p>
+                    <?php endif; ?>
+                <?php endif; ?>
+            <?php endif; ?>
+        <?php endforeach; ?>
+        <?php if ($editable): ?>
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+        <?php endif; ?>
+    </form>
+    <?php if ($viewModel->can('contacts')): ?>
+        <h3><?= $escaper->escapeHtml(__('Contacts')) ?></h3>
+        <?php foreach ($viewModel->getContacts() as $heading => $who): ?>
+            <p><strong><?= $escaper->escapeHtml(__($heading)) ?>:</strong> <?= $escaper->escapeHtml($who) ?></p>
+        <?php endforeach; ?>
+    <?php endif; ?>
+    <?php $kinds = ['payment' => __('Payment Information'), 'shipping' => __('Shipping Information')]; ?>
+    <?php foreach ($kinds as $kind => $title): ?>
+        <?php if ($viewModel->can($kind . '_information') && $viewModel->getMethods($kind)): ?>
+            <h3><?= $escaper->escapeHtml($title) ?></h3>
+            <p><?= $escaper->escapeHtml(implode(', ', $viewModel->getMethods($kind))) ?></p>
+        <?php endif; ?>
+    <?php endforeach; ?>
+<?php endif; ?>

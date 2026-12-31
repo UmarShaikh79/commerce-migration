@@ -1,0 +1,33 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Visitor $viewModel */
+$viewModel = $block->getData('view_model');
+$criteria = $viewModel->getCriteria();
+?>
+<form method="get" action="<?= $escaper->escapeUrl($block->getUrl('giftregistry/search/results')) ?>">
+    <p><label><?= $escaper->escapeHtml(__('First Name')) ?>
+        <input type="text" name="firstname" value="<?= $escaper->escapeHtmlAttr($criteria->firstname) ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Last Name')) ?>
+        <input type="text" name="lastname" value="<?= $escaper->escapeHtmlAttr($criteria->lastname) ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Email')) ?>
+        <input type="email" name="email" value="<?= $escaper->escapeHtmlAttr($criteria->email) ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Gift Registry ID')) ?>
+        <input type="text" name="registry_key"
+               value="<?= $escaper->escapeHtmlAttr($criteria->key) ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Gift Registry Type')) ?>
+        <select name="type_id">
+            <option value=""><?= $escaper->escapeHtml(__('All')) ?></option>
+            <?php foreach ($viewModel->getTypes() as $type): ?>
+                <option value="<?= (int) $type->id ?>" <?= $criteria->typeId === $type->id ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml($type->label) ?></option>
+            <?php endforeach; ?>
+        </select></label></p>
+    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Search')) ?></span></button>
+</form>

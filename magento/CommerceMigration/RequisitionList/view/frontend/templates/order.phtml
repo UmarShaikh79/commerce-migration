@@ -1,0 +1,26 @@
+<?php
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\RequisitionList\ViewModel\Lists $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $lists = $viewModel->getLists(); ?>
+<?php if ($lists): ?>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('requisition_list/requisition/order')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="order_id" value="<?= (int) $block->getRequest()->getParam('order_id') ?>">
+        <label for="commerce-order-list"><?= $escaper->escapeHtml(__('Add this order to a requisition list')) ?></label>
+        <select name="requisition_id" id="commerce-order-list">
+            <?php foreach ($lists as $list): ?>
+                <option value="<?= (int) $list['entity_id'] ?>"><?= $escaper->escapeHtml($list['name']) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Add')) ?></span></button>
+    </form>
+<?php endif; ?>

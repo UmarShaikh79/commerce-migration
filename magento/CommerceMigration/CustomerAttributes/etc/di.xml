@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Quote\Model\Quote\Address\ToOrderAddress">
+        <plugin name="commerce_customerattributes_toorder" type="CommerceMigration\CustomerAttributes\Plugin\CarryAddressValues"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address">
+        <plugin name="commerce_customerattributes_address" type="CommerceMigration\CustomerAttributes\Plugin\CarryAddressValues"/>
+    </type>
+    <type name="Magento\Checkout\Block\Checkout\LayoutProcessor">
+        <plugin name="commerce_customerattributes_layout" type="CommerceMigration\CustomerAttributes\Plugin\CheckoutFields"/>
+    </type>
+    <type name="Magento\Checkout\Api\ShippingInformationManagementInterface">
+        <plugin name="commerce_customerattributes_shipping" type="CommerceMigration\CustomerAttributes\Plugin\CheckoutAddressValues"/>
+    </type>
+    <type name="Magento\Checkout\Api\PaymentInformationManagementInterface">
+        <plugin name="commerce_customerattributes_payment" type="CommerceMigration\CustomerAttributes\Plugin\CheckoutAddressValues"/>
+    </type>
+    <type name="Magento\Checkout\Api\GuestPaymentInformationManagementInterface">
+        <plugin name="commerce_customerattributes_guestpayment" type="CommerceMigration\CustomerAttributes\Plugin\CheckoutAddressValues"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address\CustomAttributeListInterface">
+        <plugin name="commerce_customerattributes_codes" type="CommerceMigration\CustomerAttributes\Plugin\QuoteAddressCodes"/>
+    </type>
+</config>

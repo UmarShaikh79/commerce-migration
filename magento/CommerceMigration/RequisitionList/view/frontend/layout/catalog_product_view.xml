@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.main">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.requisition.add" after="-"
+                   template="CommerceMigration_RequisitionList::add.phtml"
+                   ifconfig="btob/website_configuration/requisition_list_active">
+                <arguments>
+                    <argument name="path" xsi:type="string">requisition_list/item/add</argument>
+                    <argument name="form" xsi:type="string">#product_addtocart_form</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

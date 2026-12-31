@@ -1,0 +1,9 @@
+id: settings.modules.rebuild
+class: automatic
+description: "Rebuild from the installed modules"
+page: "06"
+status: not_built
+when: "config.php module list"
+action: "Rebuild from the installed modules; keep disabled ones disabled"
+check: "config.php matches the installed modules and disabled ones stay disabled"
+gap: "Done by hand"

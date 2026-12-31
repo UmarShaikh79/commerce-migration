@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.requisition.lists" cacheable="false"
+                   template="CommerceMigration_RequisitionList::lists.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">CommerceMigration\RequisitionList\ViewModel\Lists</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

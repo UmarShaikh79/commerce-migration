@@ -1,0 +1,6 @@
+<!--@subject {{var label}} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Hello %name," name=$name}}</p>
+<p>{{var description}}</p>
+{{depend coupon_code}}<p>{{trans "Your coupon code: %code" code=$coupon_code}}</p>{{/depend}}
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,9 @@
+id: shipping.leftover.keep
+class: automatic
+description: "Keep untouched and report"
+page: "08"
+status: partly
+when: "A test copy is prepared"
+action: "Keep untouched and report"
+check: "Table still present"
+gap: "Kept, not reported"

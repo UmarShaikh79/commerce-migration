@@ -1,0 +1,9 @@
+id: custom.schema.reference
+class: automatic
+description: "db_schema.xml references row_id"
+page: "04"
+status: partly
+when: "db_schema.xml key that references row_id"
+action: "Propose entity_id (rule_id for price rules) in the foreign key; convert the values on page 2"
+check: "No row_id left in db_schema.xml"
+gap: "Keys to CMS pages and blocks, and other row_id lines, are left to a person"

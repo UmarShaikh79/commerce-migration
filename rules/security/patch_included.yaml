@@ -1,0 +1,9 @@
+id: security.patch.included
+class: automatic
+description: "Drop, with the proof: the fixed lines in the target"
+page: "09"
+status: partly
+when: "A test copy is prepared"
+action: "Drop, with the proof: the fixed lines in the target"
+check: "The fixed lines exist in the target"
+gap: "assess --target tries hotfix files; composer patches are not tried"

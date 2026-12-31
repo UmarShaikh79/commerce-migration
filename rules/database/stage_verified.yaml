@@ -1,0 +1,9 @@
+id: database.stage.verified
+class: automatic
+description: "It is done only when its verification passes"
+page: "02"
+status: built
+when: "A stage that changes data ends"
+action: "It is done only when its verification passes; the next stage refuses to start otherwise, and rechecks the baseline before writing"
+check: "The next stage refuses to start without a done record for the same database name"
+gap: none

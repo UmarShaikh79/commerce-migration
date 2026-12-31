@@ -1,0 +1,9 @@
+id: commerce.structure.remove
+class: decision
+description: "One recorded approval per run, listing what is removed and exported"
+page: "01"
+status: built
+when: "Before the staging columns and entity sequences are dropped"
+action: "One recorded approval per run, listing what is removed and exported"
+check: "Nothing changes without --approve-removals; convert checks the result"
+gap: "none"

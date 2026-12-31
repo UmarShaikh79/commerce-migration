@@ -1,0 +1,9 @@
+id: settings.safety.checkout
+class: automatic
+description: "Keep one offline payment and one shipping method on for test orders"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Keep one offline payment and one shipping method on for test orders"
+check: "An order can be placed on the test copy"
+gap: "none"

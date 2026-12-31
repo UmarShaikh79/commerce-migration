@@ -1,0 +1,13 @@
+<!--@subject {{trans "Customer message on return %reference" reference=$reference}} @-->
+<!--@vars {"var name":"Name","var reference":"Return","var order_number":"Order","var status":"Status","var comment":"Comment","var items":"Items","var return_address":"Return address"} @-->
+<!--
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Return %reference of order %order_number, from %name:" reference=$reference order_number=$order_number name=$name}}</p>
+<p>{{var comment}}</p>
+{{template config_path="design/email/footer_template"}}

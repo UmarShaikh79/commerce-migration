@@ -1,0 +1,9 @@
+id: custom.guide.check
+class: automatic
+description: "Look at what every earlier step left, then list it"
+page: "37"
+status: built
+when: "A step is about to be suggested"
+action: "Look at what every earlier step left, then list it"
+check: "A change sends every later step back"
+gap: none

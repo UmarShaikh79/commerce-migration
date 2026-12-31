@@ -1,0 +1,252 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="purchase_order" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="purchase_order">
+        <column xsi:type="int" name="entity_id" unsigned="true" identity="true" nullable="false" comment="Entity ID"/>
+        <column xsi:type="varchar" name="increment_id" length="50" nullable="true"
+                comment="Purchase Order Increment Id"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" identity="false" nullable="false" comment="Quote ID"/>
+        <column xsi:type="varchar" name="status" length="255" nullable="false" comment="Purchase Order Request status"/>
+        <column xsi:type="int" name="creator_id" unsigned="true" identity="false" nullable="true"
+                comment="Purchase Order Request creator id"/>
+        <column xsi:type="int" name="company_id" unsigned="true" identity="false" nullable="false"
+                comment="Company ID"/>
+        <column xsi:type="int" name="address_id" unsigned="true" identity="false" nullable="false"
+                comment="Address ID"/>
+        <column xsi:type="varchar" name="shipping_method" length="40" nullable="true" comment="Shipping Method"/>
+        <column xsi:type="varchar" name="payment_method" length="255" nullable="true" comment="Payment Method"/>
+        <column xsi:type="decimal" name="grand_total" precision="12" scale="4" unsigned="false" nullable="false"
+                comment="PO Grand Total"/>
+        <column xsi:type="mediumtext" name="snapshot" nullable="true" comment="Associated Quote Snapshot"/>
+        <column xsi:type="smallint" name="is_validate" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Is Validate"/>
+        <column xsi:type="int" name="order_id" unsigned="true" identity="false" nullable="true"
+                comment="Order Reference ID"/>
+        <column xsi:type="varchar" name="order_increment_id" length="50" nullable="true"
+                comment="Order Reference Increment ID"/>
+        <column xsi:type="boolean" name="auto_approved" nullable="true" default="false"
+                comment="Was the order auto approved?"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="PURCHASE_ORDER_QUOTE_ID">
+            <column name="quote_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_COMPANY_ID_COMPANY_ENTITY_ID"
+                    table="purchase_order" column="company_id"
+                    referenceTable="company" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_CREATOR_ID_CUSTOMER_ENTITY_ENTITY_ID"
+                    table="purchase_order" column="creator_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id" onDelete="SET NULL"/>
+        <index referenceId="PURCHASE_ORDER_CREATOR_ID" indexType="btree">
+            <column name="creator_id"/>
+        </index>
+    </table>
+    <table name="purchase_order_rule" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Purchase Order Approval Rules Table">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="true" nullable="false" comment="Rule ID"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Rule Name"/>
+        <column xsi:type="text" name="description" nullable="true" comment="Rule Description"/>
+        <column xsi:type="boolean" name="is_active" nullable="false" comment="Rule Status"/>
+        <column xsi:type="boolean" name="applies_to_all" nullable="false" comment="Does this rule apply to all roles?"/>
+        <column xsi:type="int" name="company_id" unsigned="true" identity="false" nullable="false"
+                comment="Company ID"/>
+        <column xsi:type="mediumtext" name="conditions_serialized" nullable="true"
+                comment="Serialized conditions for rule"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Updated At"/>
+        <column xsi:type="int" name="created_by" unsigned="true" identity="false" nullable="true"
+                comment="Customer ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="PURCHASE_ORDER_RULE_COMPANY_ID_NAME">
+            <column name="company_id"/>
+            <column name="name"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_RULE_COMPANY_ID_COMPANY_ENTITY_ID"
+                    table="purchase_order_rule" column="company_id"
+                    referenceTable="company" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_RULE_CREATED_BY_CUSTOMER_ENTITY_ENTITY_ID"
+                    table="purchase_order_rule" column="created_by"
+                    referenceTable="customer_entity" referenceColumn="entity_id" onDelete="SET NULL"/>
+    </table>
+    <table name="purchase_order_rule_applies_to" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Defines which roles the rule applies to within the company">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order Rule ID"/>
+        <column xsi:type="int" name="role_id" unsigned="true" identity="false" nullable="false"
+                comment="Company Role ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+            <column name="role_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_2770582793B6AFD2C67AE30F6098DA29"
+                    table="purchase_order_rule_applies_to" column="rule_id"
+                    referenceTable="purchase_order_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_RULE_APPLIES_TO_ROLE_ID_COMPANY_ROLES_ROLE_ID"
+                    table="purchase_order_rule_applies_to" column="role_id"
+                    referenceTable="company_roles" referenceColumn="role_id" onDelete="CASCADE"/>
+    </table>
+    <table name="purchase_order_rule_approver" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Purchase Order Approval Rules Approvers">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order Rule ID"/>
+        <column xsi:type="int" name="role_id" unsigned="true" identity="false" nullable="true"
+                comment="Company Role ID"/>
+        <column xsi:type="boolean" name="requires_admin_approval" nullable="true" comment="Admin Approval Required"/>
+        <column xsi:type="boolean" name="requires_manager_approval" nullable="true"
+                comment="Manager Approval Required"/>
+        <column xsi:type="int" name="approver_id" unsigned="true" identity="true" nullable="false"
+                comment="Approver ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="approver_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="PURCHASE_ORDER_RULE_APPROVER_RULE_ID_ROLE_ID">
+            <column name="rule_id"/>
+            <column name="role_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_RULE_APPROVER_ROLE_ID_COMPANY_ROLES_ROLE_ID"
+                    table="purchase_order_rule_approver" column="role_id"
+                    referenceTable="company_roles" referenceColumn="role_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_RULE_APPROVER_RULE_ID_PURCHASE_ORDER_RULE_RULE_ID"
+                    table="purchase_order_rule_approver" column="rule_id"
+                    referenceTable="purchase_order_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+    </table>
+    <table name="purchase_order_applied_rule" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Rules that were applied to a Purchase Order during validation">
+        <column xsi:type="int" name="applied_rule_id" unsigned="true" identity="true" nullable="false"
+                comment="Approver ID"/>
+        <column xsi:type="int" name="purchase_order_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order ID"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order Rule ID"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="applied_rule_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="PURCHASE_ORDER_APPLIED_RULE_PURCHASE_ORDER_ID_RULE_ID">
+            <column name="purchase_order_id"/>
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_CB68DDA8E2A2D84FD4D1D2108225A89F"
+                    table="purchase_order_applied_rule" column="purchase_order_id"
+                    referenceTable="purchase_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_APPLIED_RULE_RULE_ID_PURCHASE_ORDER_RULE_RULE_ID"
+                    table="purchase_order_applied_rule" column="rule_id"
+                    referenceTable="purchase_order_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+    </table>
+    <table name="purchase_order_applied_rule_approver" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Approvers required for an applied rule on a Purchase Order">
+        <column xsi:type="int" name="applied_rule_approver_id" unsigned="true" identity="true" nullable="false"
+                comment="Applied rule approver ID"/>
+        <column xsi:type="int" name="applied_rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order Applied ID"/>
+        <column xsi:type="int" name="role_id" unsigned="true" identity="false" nullable="true"
+                comment="Company Role ID"/>
+        <column xsi:type="varchar" name="approver_type" length="32" nullable="false" default="simple"
+                comment="Approver Type"/>
+        <column xsi:type="smallint" name="status" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Current state of the approver"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" identity="false" nullable="true"
+                comment="The customer ID who acted upon this approver entry"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="true" comment="Updated At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="applied_rule_approver_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_7B6FCE06BFC0F90422CAD1120E7E0A73"
+                    table="purchase_order_applied_rule_approver" column="role_id"
+                    referenceTable="company_roles" referenceColumn="role_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FK_BC4840611D8686B8FACBE334C370F99D"
+                    table="purchase_order_applied_rule_approver" column="applied_rule_id"
+                    referenceTable="purchase_order_applied_rule" referenceColumn="applied_rule_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_APPLIED_RULE_APPROVER_CSTR_ID_CSTR_ENTT_ENTT_ID"
+                    table="purchase_order_applied_rule_approver" column="customer_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+    <table name="purchase_order_approved_by" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Record which customers have approved the PO">
+        <column xsi:type="int" name="purchase_order_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" identity="false" nullable="false"
+                comment="Approving Customer ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="purchase_order_id"/>
+            <column name="customer_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_7143BBCD4952E9158F21CC9B496899B8"
+                    table="purchase_order_approved_by" column="purchase_order_id"
+                    referenceTable="purchase_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_APPROVED_BY_CUSTOMER_ID_CUSTOMER_ENTITY_ENTITY_ID"
+                    table="purchase_order_approved_by" column="customer_id"
+                    referenceTable="customer_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+    <table name="purchase_order_comment" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="PO Request Comments Table">
+        <column xsi:type="int" name="entity_id" unsigned="true" identity="true" nullable="false" comment="Entity Id"/>
+        <column xsi:type="int" name="purchase_order_id" unsigned="true" identity="false" nullable="false"
+                comment="Purchase Order Id"/>
+        <column xsi:type="int" name="creator_id" unsigned="true" identity="false" nullable="false"
+                comment="Comment author ID"/>
+        <column xsi:type="text" name="comment" nullable="false" comment="Comment"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_COMMENT_PURCHASE_ORDER_ID_PURCHASE_ORDER_ENTT_ID"
+                    table="purchase_order_comment" column="purchase_order_id"
+                    referenceTable="purchase_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="PURCHASE_ORDER_COMMENT_PURCHASE_ORDER_ID" indexType="btree">
+            <column name="purchase_order_id"/>
+        </index>
+        <index referenceId="PURCHASE_ORDER_COMMENT_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+    <table name="purchase_order_log" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="purchase_order_log">
+        <column xsi:type="int" name="id" unsigned="true" identity="true" nullable="false" comment="ID"/>
+        <column xsi:type="int" name="request_id" unsigned="true" identity="false" nullable="false"
+                comment="Request Id"/>
+        <column xsi:type="text" name="request_log" nullable="false" comment="Request Log"/>
+        <column xsi:type="text" name="activity_type" nullable="false" comment="Activity Type"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"
+                comment="Log Time"/>
+        <column xsi:type="int" name="owner_id" unsigned="true" identity="false" nullable="true" comment="Owner ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_LOG_REQUEST_ID_PURCHASE_ORDER_ENTITY_ID"
+                    table="purchase_order_log" column="request_id"
+                    referenceTable="purchase_order" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+    <table name="purchase_order_company_config" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="purchase_order_company_config">
+        <column xsi:type="int" name="company_entity_id" unsigned="true" identity="false" nullable="false"
+                comment="Company ID"/>
+        <column xsi:type="smallint" name="is_purchase_order_enabled" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Is Purchase Order Enabled For This Company"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="company_entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="PURCHASE_ORDER_COMPANY_CONFIG_COMPANY_ENTT_ID_COMPANY_ENTT_ID"
+                    table="purchase_order_company_config" column="company_entity_id"
+                    referenceTable="company" referenceColumn="entity_id" onDelete="CASCADE"/>
+    </table>
+</schema>

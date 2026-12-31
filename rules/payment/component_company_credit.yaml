@@ -1,0 +1,9 @@
+id: payment.component.company_credit
+class: automatic
+description: "Component 17"
+page: "07"
+status: built
+when: "A test copy is prepared"
+action: "Component 17 (Payment on Account)"
+check: "Go-live stops while the component is missing"
+gap: none

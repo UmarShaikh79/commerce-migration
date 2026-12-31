@@ -1,0 +1,11 @@
+{
+    "wishlist": {
+        "column": {
+            "name": true,
+            "visibility": true
+        },
+        "index": {
+            "WISHLIST_CUSTOMER_ID": true
+        }
+    }
+}

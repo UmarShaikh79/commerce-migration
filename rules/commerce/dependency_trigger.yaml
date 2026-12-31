@@ -1,0 +1,9 @@
+id: commerce.dependency.trigger
+class: automatic
+description: "Record and drop them, convert, then set the indexer modes again so they are recreated"
+page: "01"
+status: built
+when: "Triggers exist on a changed table"
+action: "Record and drop them, convert, then set the indexer modes again so they are recreated"
+check: "Triggers are saved to triggers.sql before they are dropped"
+gap: none

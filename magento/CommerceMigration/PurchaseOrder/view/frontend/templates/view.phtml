@@ -1,0 +1,69 @@
+<?php
+/**
+ * @package CommerceMigration_PurchaseOrder
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\PurchaseOrder\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $order = $viewModel->getOrder(); ?>
+<p>
+    <strong><?= $escaper->escapeHtml(__('Purchase order %1', $order['increment_id'])) ?></strong>:
+    <?= $escaper->escapeHtml($viewModel->getStatusLabel((string) $order['status'])) ?>
+    — <?= $escaper->escapeHtml($viewModel->getName((int) $order['creator_id'])) ?>
+</p>
+<?php if ($order['order_increment_id']): ?>
+    <p><?= $escaper->escapeHtml(__('Placed as order %1.', $order['order_increment_id'])) ?></p>
+<?php endif; ?>
+<?php foreach ($viewModel->getActions($order) as $action => $label): ?>
+    <form method="post" style="display: inline;"
+          action="<?= $escaper->escapeUrl($block->getUrl('purchaseorders/order/' . $action)) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="id" value="<?= (int) $order['entity_id'] ?>">
+        <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml($label) ?></span></button>
+    </form>
+<?php endforeach; ?>
+<div class="table-wrapper">
+    <table class="data table">
+        <thead>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('SKU')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Product')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Qty')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Subtotal')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($viewModel->getLines($order) as $line): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($line['sku'] ?? '') ?></td>
+                <td><?= $escaper->escapeHtml($line['name'] ?? '') ?></td>
+                <td><?= (float) ($line['qty'] ?? 0) ?></td>
+                <td><?= $escaper->escapeHtml($viewModel->price($line['row_total'] ?? 0)) ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+</div>
+<p><strong><?= $escaper->escapeHtml(__('Total: %1', $viewModel->price($order['grand_total']))) ?></strong></p>
+<h3><?= $escaper->escapeHtml(__('History')) ?></h3>
+<?php foreach ($viewModel->getHistory($order) as $entry): ?>
+    <p><?= $escaper->escapeHtml($block->formatDate($entry['date']) . ': ' . $entry['text']) ?></p>
+<?php endforeach; ?>
+<h3><?= $escaper->escapeHtml(__('Comments')) ?></h3>
+<?php foreach ($viewModel->getComments($order) as $comment): ?>
+    <?php $text = $viewModel->getName((int) $comment['creator_id']) . ': ' . $comment['comment']; ?>
+    <p><?= $escaper->escapeHtml($text) ?></p>
+<?php endforeach; ?>
+<form method="post" class="form"
+      action="<?= $escaper->escapeUrl($block->getUrl('purchaseorders/order/comment')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="id" value="<?= (int) $order['entity_id'] ?>">
+    <textarea name="comment" rows="3" required
+              aria-label="<?= $escaper->escapeHtmlAttr(__('Comment')) ?>"></textarea>
+    <button type="submit" class="action secondary"><span><?= $escaper->escapeHtml(__('Add Comment')) ?></span></button>
+</form>

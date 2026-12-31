@@ -1,0 +1,7 @@
+<!--@subject {{trans "Credit allocated to %company_name" company_name=$companyCredit.companyName}} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Dear %name," name=$companyCredit.customerName}}</p>
+<p>{{trans "A credit limit of %limit has been allocated to %company_name." limit=$companyCredit.availableCredit company_name=$companyCredit.companyName}}</p>
+<p>{{trans "Outstanding balance: %balance" balance=$companyCredit.outStandingBalance}}</p>
+<p>{{trans "The history of your credit operations is available on the Company Credit page."}}</p>
+{{template config_path="design/email/footer_template"}}

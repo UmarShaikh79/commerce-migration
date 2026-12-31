@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryPermissions
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="catalog">
+            <group id="magento_catalogpermissions" translate="label" sortOrder="500" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Category Permissions</label>
+                <field id="enabled" translate="label" type="select" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="grant_catalog_category_view" translate="label" type="select" sortOrder="2" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Allow Browsing Category</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\LandingGrant</source_model>
+                </field>
+                <field id="grant_catalog_category_view_groups" translate="label" type="multiselect" sortOrder="3" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Customer Groups</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\Groups</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="grant_catalog_category_view">2</field>
+                    </depends>
+                </field>
+                <field id="restricted_landing_page" translate="label" type="select" sortOrder="4" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Landing Page</label>
+                    <source_model>Magento\Cms\Model\Config\Source\Page</source_model>
+                </field>
+                <field id="grant_catalog_product_price" translate="label" type="select" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Display Product Prices</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\Grant</source_model>
+                </field>
+                <field id="grant_catalog_product_price_groups" translate="label" type="multiselect" sortOrder="6" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Customer Groups</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\Groups</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="grant_catalog_product_price">2</field>
+                    </depends>
+                </field>
+                <field id="grant_checkout_items" translate="label" type="select" sortOrder="7" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Allow Adding to Cart</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\Grant</source_model>
+                </field>
+                <field id="grant_checkout_items_groups" translate="label" type="multiselect" sortOrder="8" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Customer Groups</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\Groups</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <depends>
+                        <field id="grant_checkout_items">2</field>
+                    </depends>
+                </field>
+                <field id="deny_catalog_search" translate="label" type="multiselect" sortOrder="9" showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Disallow Catalog Search By</label>
+                    <source_model>CommerceMigration\CategoryPermissions\Model\Source\Groups</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

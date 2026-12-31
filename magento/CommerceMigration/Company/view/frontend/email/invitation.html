@@ -1,0 +1,8 @@
+<!--@subject Invitation to join {{var company}} @-->
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "%name," name=$name}}</p>
+<p>{{var company}} invited you to join the company.</p>
+<p><a href="{{var link|raw}}">Accept the invitation</a></p>
+
+{{template config_path="design/email/footer_template"}}

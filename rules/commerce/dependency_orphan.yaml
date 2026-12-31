@@ -1,0 +1,9 @@
+id: commerce.dependency.orphan
+class: automatic
+description: "Carry over unchanged and count them"
+page: "01"
+status: built
+when: "Rows have no matching id"
+action: "Carry over unchanged and count them. Where a new key that cascades would refuse one, list it for removal, export it and remove it only with approval. Otherwise stop"
+check: "Convert lists the table, key and count and changes nothing"
+gap: "none"

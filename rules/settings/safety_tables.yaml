@@ -1,0 +1,9 @@
+id: settings.safety.tables
+class: automatic
+description: "Empty logins and servers that modules keep in their own tables"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Empty logins and servers that modules keep in their own tables"
+check: "An encrypted login in a module table, and the server next to it, are empty"
+gap: "none"

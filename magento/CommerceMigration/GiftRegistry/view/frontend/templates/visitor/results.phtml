@@ -1,0 +1,46 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Visitor $viewModel */
+$viewModel = $block->getData('view_model');
+$results = $viewModel->getResults();
+$types = $viewModel->getTypes();
+if ($results === null) {
+    echo '<p>' . $escaper->escapeHtml(__('Enter a first and last name, an email or a registry number.')) . '</p>';
+
+    return;
+}
+if ($results === []) {
+    echo '<p>' . $escaper->escapeHtml(__('No gift registries match.')) . '</p>';
+
+    return;
+}
+?>
+<table class="data table">
+    <thead><tr>
+        <?php foreach ([__('Type'), __('Title'), __('Registrant'), __('Event Date'), __('Location')] as $head): ?>
+            <th><?= $escaper->escapeHtml($head) ?></th>
+        <?php endforeach; ?>
+    </tr></thead>
+    <tbody>
+        <?php foreach ($results as $registry): ?>
+            <?php $names = array_map(static fn ($p) => $p->firstname . ' ' . $p->lastname, $registry->registrants); ?>
+            <tr>
+                <?php $type = isset($types[$registry->typeId]) ? $types[$registry->typeId]->label : ''; ?>
+                <td><?= $escaper->escapeHtml($type) ?></td>
+                <td><a href="<?= $escaper->escapeUrl($block->getUrl('giftregistry/view/index', [
+                    '_query' => ['id' => $registry->key],
+                ])) ?>"><?= $escaper->escapeHtml($registry->title) ?></a></td>
+                <td><?= $escaper->escapeHtml(implode(', ', $names)) ?></td>
+                <td><?= $escaper->escapeHtml($registry->event['event_date'] ?? '') ?></td>
+                <td><?= $escaper->escapeHtml($registry->event['event_location'] ?? '') ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

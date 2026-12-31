@@ -1,0 +1,9 @@
+id: custom.theme.override
+class: ai_assisted
+description: "Theme overrides a Commerce or B2B module"
+page: "04"
+status: partly
+when: "Theme override of a Commerce or B2B template"
+action: "Rewrite against our component's template; do not carry Adobe markup over"
+check: "The page renders with the same content"
+gap: "Proposals for listed templates only; you check that the page renders"

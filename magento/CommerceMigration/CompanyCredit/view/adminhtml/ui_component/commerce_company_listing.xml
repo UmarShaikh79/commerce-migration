@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CompanyCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <columns name="commerce_company_columns">
+        <column name="balance" sortOrder="110">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Outstanding Balance</label>
+            </settings>
+        </column>
+        <column name="credit_limit" sortOrder="120">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Credit Limit</label>
+            </settings>
+        </column>
+        <column name="currency_code" sortOrder="130">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Credit Currency</label>
+            </settings>
+        </column>
+    </columns>
+</listing>

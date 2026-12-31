@@ -1,0 +1,57 @@
+<?php
+/**
+ * @package CommerceMigration_CategoryRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\CategoryRules\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php if ($viewModel->getPreview() !== ''): ?>
+    <p class="message message-notice"><?= $escaper->escapeHtml($viewModel->getPreview()) ?></p>
+<?php endif; ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('categoryrules/manage/save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><label><?= $escaper->escapeHtml(__('Category ID')) ?>
+        <input type="number" name="category_id" min="1" required></label></p>
+    <p><label><?= $escaper->escapeHtml(__('One condition per line, such as: name like hammer AND')) ?><br>
+        <textarea name="conditions" rows="4" cols="60" required></textarea></label></p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save rule')) ?></button>
+</form>
+<form action="<?= $escaper->escapeUrl($block->getUrl('categoryrules/manage/apply')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <button type="submit" class="action-secondary">
+        <?= $escaper->escapeHtml(__('Apply all active rules now')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Category'), __('Conditions'), __('Active'), ''] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getRules() as $rule): ?>
+            <?php $preview = $block->getUrl('categoryrules/manage/index', ['preview' => $rule['rule_id']]); ?>
+            <tr>
+                <td><?= (int) $rule['category_id'] ?></td>
+                <td><?= $escaper->escapeHtml((string) $rule['conditions_serialized']) ?></td>
+                <td><?= $escaper->escapeHtml((int) $rule['is_active'] ? __('Yes') : __('No')) ?></td>
+                <td>
+                    <a href="<?= $escaper->escapeUrl($preview) ?>"><?= $escaper->escapeHtml(__('Preview')) ?></a>
+                    <form action="<?= $escaper->escapeUrl($block->getUrl('categoryrules/manage/delete')) ?>"
+                          method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="rule_id" value="<?= (int) $rule['rule_id'] ?>">
+                        <button type="submit" class="action-secondary">
+                            <?= $escaper->escapeHtml(__('Delete')) ?></button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,371 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">commerce_company_form.commerce_company_form_data_source</item>
+        </item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="back">
+                <url path="*/*/"/>
+                <class>back</class>
+                <label translate="true">Back</label>
+            </button>
+            <button name="save" class="CommerceMigration\Company\Block\Adminhtml\SaveButton"/>
+        </buttons>
+        <namespace>commerce_company_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>commerce_company_form.commerce_company_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="commerce_company_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="commerce_company/company/save"/>
+        </settings>
+        <dataProvider class="CommerceMigration\Company\Ui\DataProvider\CompanyFormDataProvider"
+                      name="commerce_company_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>entity_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="general" sortOrder="10">
+        <settings>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+            <label translate="true">Company Information</label>
+        </settings>
+        <field name="entity_id" formElement="hidden">
+            <settings>
+                <dataType>text</dataType>
+            </settings>
+        </field>
+        <field name="company_name" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Company Name</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="max_text_length" xsi:type="number">40</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="status" formElement="select">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Status</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\Status"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="legal_name" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Legal Name</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">80</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="company_email" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Company Email</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">255</rule>
+                    <rule name="validate-email" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="vat_tax_id" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">VAT/TAX ID</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">40</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="reseller_id" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Reseller ID</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">40</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="customer_group_id" formElement="select">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Customer Group</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\CustomerGroup"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="sales_representative_id" formElement="select">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Sales Representative</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\SalesRepresentative"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="comment" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Comment</label>
+            </settings>
+        </field>
+        <field name="reject_reason" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Reason for Rejection</label>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="address" sortOrder="20">
+        <settings>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+            <label translate="true">Legal Address</label>
+        </settings>
+        <field name="street" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Street Address</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">40</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="city" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">City</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">40</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="country_id" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Country</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Directory\Model\Config\Source\Country"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="region_id" component="Magento_Ui/js/form/element/region" formElement="select">
+            <argument name="data" xsi:type="array">
+                <item name="config" xsi:type="array">
+                    <item name="customEntry" xsi:type="string">region</item>
+                    <item name="filterBy" xsi:type="array">
+                        <item name="target" xsi:type="string">${ $.provider }:data.country_id</item>
+                        <item name="field" xsi:type="string">country_id</item>
+                    </item>
+                </item>
+            </argument>
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">State/Province</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Directory\Model\ResourceModel\Region\Collection"/>
+                        <caption translate="true">-- Please Select --</caption>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="postcode" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">ZIP/Postal Code</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">30</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="telephone" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Phone Number</label>
+                <validation>
+                    <rule name="max_text_length" xsi:type="number">20</rule>
+                </validation>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="administrator" sortOrder="30">
+        <settings>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+            <label translate="true">Company Administrator</label>
+        </settings>
+        <field name="website_id" formElement="select">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Website</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Config\Model\Config\Source\Website"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="administrator_email" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Administrator Email</label>
+                <notice translate="true">A customer of that website; give names to create a new one.</notice>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="validate-email" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+        <field name="administrator_firstname" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">First Name</label>
+                <notice translate="true">Only for an email that has no account yet.</notice>
+            </settings>
+        </field>
+        <field name="administrator_lastname" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Last Name</label>
+                <notice translate="true">Only for an email that has no account yet.</notice>
+            </settings>
+        </field>
+    </fieldset>
+    <fieldset name="advanced" sortOrder="40">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Payment and Shipping Methods</label>
+        </settings>
+        <field name="use_config_payment" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Use the store settings for payment</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="applicable_payment_method" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Applicable Payment Methods</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\MethodChoice"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="available_payment_methods" formElement="multiselect">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Payment Methods</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\PaymentMethods"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+        <field name="use_config_shipping" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Use the store settings for shipping</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Magento\Config\Model\Config\Source\Yesno"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="applicable_shipping_method" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Applicable Shipping Methods</label>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\MethodChoice"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+        <field name="available_shipping_methods" formElement="multiselect">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Shipping Methods</label>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="CommerceMigration\Company\Model\Source\Carriers"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+    </fieldset>
+</form>

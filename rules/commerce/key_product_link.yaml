@@ -1,0 +1,9 @@
+id: commerce.key.product_link
+class: automatic
+description: "Every value must match a row_id of the right product type"
+page: "01"
+status: built
+when: "Bundle and downloadable parent columns"
+action: "Every value must match a row_id of the right product type. Translate to that row's entity_id, live version only. Any mismatch: stop"
+check: "Convert stops when a value is no row_id of the product table; verify compares links"
+gap: none

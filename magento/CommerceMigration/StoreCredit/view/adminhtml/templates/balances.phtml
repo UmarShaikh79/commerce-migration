@@ -1,0 +1,59 @@
+<?php
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\StoreCredit\Block\Adminhtml\Balances $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $websites = $block->getWebsiteNames(); ?>
+<?php $save = $block->getUrl('storecredit/balance/save'); ?>
+<form action="<?= $escaper->escapeUrl($save) ?>" method="post" class="admin__fieldset">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <p>
+        <label><?= $escaper->escapeHtml(__('Customer email')) ?>
+            <input type="email" name="email" class="admin__control-text" required></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Website')) ?>
+            <select name="website_id" class="admin__control-select">
+                <?php foreach ($websites as $id => $name): ?>
+                    <option value="<?= (int) $id ?>"><?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Amount to add or remove')) ?>
+            <input type="text" name="amount" class="admin__control-text" required></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Comment')) ?>
+            <input type="text" name="comment" class="admin__control-text" maxlength="255"></label>
+    </p>
+    <p>
+        <label><input type="checkbox" name="notify" value="1">
+            <?= $escaper->escapeHtml(__('Email the customer')) ?></label>
+    </p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+    <tr>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Website')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Balance')) ?></th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($block->getBalances() as $row): ?>
+        <tr>
+            <td><?= $escaper->escapeHtml($row['email']) ?></td>
+            <td><?= $escaper->escapeHtml($websites[(int) $row['website_id']] ?? '') ?></td>
+            <?php $amount = number_format((float) $row['amount'], 2) . ' ' . $row['base_currency_code']; ?>
+            <td><?= $escaper->escapeHtml($amount) ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

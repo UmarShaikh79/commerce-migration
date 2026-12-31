@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_GiftCard::accounts" title="Gift Card Accounts" translate="title"
+             module="CommerceMigration_GiftCard" parent="Magento_Backend::marketing" sortOrder="90"
+             action="commerce_giftcard/account/index" resource="CommerceMigration_GiftCard::accounts"/>
+    </menu>
+</config>

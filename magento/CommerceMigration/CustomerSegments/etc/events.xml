@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CustomerSegments
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="customer_save_commit_after">
+        <observer name="commerce_segments_customer_save_commit_after" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="customer_address_save_commit_after">
+        <observer name="commerce_segments_customer_address_save_commit_after" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="customer_address_delete_commit_after">
+        <observer name="commerce_segments_customer_address_delete_commit_after" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="customer_balance_save_commit_after">
+        <observer name="commerce_segments_customer_balance_save_commit_after" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="sales_order_save_commit_after">
+        <observer name="commerce_segments_sales_order_save_commit_after" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="newsletter_subscriber_save_commit_after">
+        <observer name="commerce_segments_newsletter_subscriber_save_commit_after" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="customer_login">
+        <observer name="commerce_segments_customer_login" instance="CommerceMigration\CustomerSegments\Observer\SegmentEvent"/>
+    </event>
+    <event name="salesrule_rule_condition_combine">
+        <observer name="commerce_segments_rule" instance="CommerceMigration\CustomerSegments\Observer\AddRuleCondition"/>
+    </event>
+</config>

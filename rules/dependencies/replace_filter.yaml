@@ -1,0 +1,9 @@
+id: dependencies.replace.filter
+class: automatic
+description: "Keep if the replaced package exists in the target, else remove"
+page: "03"
+status: built
+when: "A test copy is prepared"
+action: "Keep if the replaced package exists in the target, else remove"
+check: "Left out keys are listed"
+gap: none

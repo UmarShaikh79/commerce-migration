@@ -1,0 +1,9 @@
+id: integration.unknown
+class: unsupported
+description: "Keep disabled on test copies"
+page: "10"
+status: not_built
+when: "Owner or purpose unknown"
+action: "Keep disabled on test copies; go-live blocker until identified"
+check: "Disabled on test copies and listed as a blocker"
+gap: "No integration finder"

@@ -1,0 +1,32 @@
+<?php
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\MultipleWishlist\ViewModel\Search $model */
+$model = $block->getData('view_model');
+$results = $model->results();
+?>
+<?php if ($results === []): ?>
+    <p><?= $escaper->escapeHtml($model->message() ?: __('Your search returned no results.')) ?></p>
+<?php else: ?>
+    <table class="data table">
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Wish List')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Owner')) ?></th>
+            <th></th>
+        </tr>
+        <?php foreach ($results as $list): ?>
+            <?php $url = $block->getUrl('wishlists/search/view', ['wishlist_id' => $list['wishlist_id']]); ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($list['name'] ?: __('Wish List')) ?></td>
+                <td><?= $escaper->escapeHtml($list['firstname'] . ' ' . $list['lastname']) ?></td>
+                <td><a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml(__('View')) ?></a></td>
+            </tr>
+        <?php endforeach ?>
+    </table>
+<?php endif ?>

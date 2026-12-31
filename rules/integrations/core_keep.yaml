@@ -1,0 +1,9 @@
+id: integration.core.keep
+class: automatic
+description: "Keep"
+page: "10"
+status: not_built
+when: "Built-in API or queue"
+action: "Keep; compare responses"
+check: "Same response before and after"
+gap: "No response comparison"

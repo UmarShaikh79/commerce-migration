@@ -1,0 +1,9 @@
+id: settings.safety.urls
+class: automatic
+description: "Set test base URLs"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Set test base URLs"
+check: "Every base URL is the --base-url value"
+gap: "none"

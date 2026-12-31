@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="CommerceMigration_RewardPoints::manage" title="Reward Points" translate="title" module="CommerceMigration_RewardPoints"
+             sortOrder="50" parent="Magento_Customer::customer" action="reward/points/index"
+             resource="CommerceMigration_RewardPoints::manage"/>
+    </menu>
+</config>

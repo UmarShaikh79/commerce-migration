@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="hierarchy" sortOrder="80">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Hierarchy</label>
+        </settings>
+        <container name="hierarchy_container">
+            <htmlContent name="html_content">
+                <block name="cms.tree.page" class="CommerceMigration\CmsHierarchy\Block\Adminhtml\PageTree" template="CommerceMigration_CmsHierarchy::page_tree.phtml"/>
+            </htmlContent>
+        </container>
+    </fieldset>
+</form>

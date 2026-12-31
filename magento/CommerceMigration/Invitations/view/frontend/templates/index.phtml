@@ -1,0 +1,39 @@
+<?php
+/**
+ * @package CommerceMigration_Invitations
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Invitations\ViewModel\Pages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('invitation/invite/send')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><label><?= $escaper->escapeHtml(__('Email addresses')) ?><br>
+        <textarea name="emails" rows="3" required></textarea></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Message')) ?><br><textarea name="message" rows="3"></textarea></label></p>
+    <button type="submit" class="action primary">
+        <span><?= $escaper->escapeHtml(__('Send invitations')) ?></span>
+    </button>
+</form>
+<table class="data table">
+    <thead>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Email')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Sent')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getMine() as $invitation): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $invitation['email']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $invitation['invitation_date']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $invitation['status']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

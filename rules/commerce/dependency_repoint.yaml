@@ -1,0 +1,9 @@
+id: commerce.dependency.repoint
+class: automatic
+description: "Count orphans"
+page: "01"
+status: built
+when: "A foreign key points at a sequence_* table (D)"
+action: "Count orphans; point the key at the real id column, keeping its delete rule (CASCADE or SET NULL). Open Source tables take the key as their db_schema.xml declares it"
+check: "Planner counts orphans against the new parent before anything changes"
+gap: "none"

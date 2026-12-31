@@ -1,0 +1,48 @@
+<?php
+/**
+ * @package CommerceMigration_RequisitionList
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('quickorder/index/add')) ?>" method="post"
+      enctype="multipart/form-data" class="form">
+    <?= $block->getBlockHtml('formkey') ?>
+    <fieldset class="fieldset">
+        <?php $component = 'CommerceMigration_RequisitionList/js/sku-suggest'; ?>
+        <?php $suggest = [$component => ['url' => $block->getUrl('quickorder/sku/suggest')]]; ?>
+        <div class="field" data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode($suggest)) ?>'>
+            <label class="label" for="quickorder-sku">
+                <span><?= $escaper->escapeHtml(__('Find a product by SKU or name')) ?></span></label>
+            <div class="control">
+                <input type="text" id="quickorder-sku" class="input-text" list="quickorder-found" data-role="sku"
+                       autocomplete="off">
+                <datalist id="quickorder-found" data-role="found"></datalist>
+                <input type="number" class="input-text" data-role="qty" value="1" min="0" step="any"
+                       aria-label="<?= $escaper->escapeHtmlAttr(__('Qty')) ?>">
+                <button type="button" class="action secondary" data-role="add">
+                    <span><?= $escaper->escapeHtml(__('Add line')) ?></span></button>
+            </div>
+        </div>
+        <div class="field">
+            <label class="label" for="quickorder-lines">
+                <span><?= $escaper->escapeHtml(__('One product on each line: SKU,quantity')) ?></span>
+            </label>
+            <div class="control"><textarea id="quickorder-lines" name="lines" rows="10"></textarea></div>
+        </div>
+        <div class="field">
+            <label class="label" for="quickorder-file"><span><?= $escaper->escapeHtml(__('Or upload a CSV file')) ?>
+                </span></label>
+            <div class="control"><input type="file" id="quickorder-file" name="file" accept=".csv">
+                <a href="<?= $escaper->escapeUrl($block->getUrl('quickorder/sku/sample')) ?>">
+                    <?= $escaper->escapeHtml(__('Download a sample file')) ?></a></div>
+        </div>
+    </fieldset>
+    <div class="actions-toolbar">
+        <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span>
+            </button>
+    </div>
+</form>

@@ -1,0 +1,89 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\CompanyPages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $tree = $viewModel->getTree(); ?>
+<?php if (!$tree): ?>
+    <p><?= $escaper->escapeHtml(__('There is no structure you may see.')) ?></p>
+<?php else: ?>
+    <?php $edit = $viewModel->can('users_edit'); ?>
+    <?php $options = []; ?>
+    <?php foreach ($tree as $node): ?>
+        <?php $options[(int) $node['structure_id']] = str_repeat('— ', (int) $node['depth']) . $node['label']; ?>
+    <?php endforeach; ?>
+    <?php foreach ($tree as $index => $node): ?>
+        <?php $id = (int) $node['structure_id']; ?>
+        <?php $isTeam = (int) $node['entity_type'] === 1; ?>
+        <div style="margin-left: <?= (int) $node['depth'] * 2 ?>em;">
+            <?php if ($isTeam): ?>
+                <strong><?= $escaper->escapeHtml($node['label']) ?></strong>
+                <?= $escaper->escapeHtml($node['description']) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml($node['label']) ?>
+            <?php endif; ?>
+            <?php if ($edit && $index > 0): ?>
+                <details>
+                    <summary><?= $escaper->escapeHtml(__('Change')) ?></summary>
+                    <form action="<?= $escaper->escapeUrl($block->getUrl('company/structure/move')) ?>" method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="structure_id" value="<?= (int) $id ?>">
+                        <label><?= $escaper->escapeHtml(__('Move under')) ?>
+                            <select name="target_id">
+                                <?php foreach ($options as $target => $label): ?>
+                                    <option value="<?= (int) $target ?>"
+                                        <?= (int) $node['parent_id'] === $target ? 'selected' : '' ?>>
+                                        <?= $escaper->escapeHtml($label) ?></option>
+                                <?php endforeach; ?>
+                            </select></label>
+                        <button type="submit" class="action">
+                            <span><?= $escaper->escapeHtml(__('Move')) ?></span></button>
+                    </form>
+                    <?php if ($isTeam): ?>
+                        <form action="<?= $escaper->escapeUrl($block->getUrl('company/structure/editTeam')) ?>"
+                              method="post">
+                            <?= $block->getBlockHtml('formkey') ?>
+                            <input type="hidden" name="structure_id" value="<?= (int) $id ?>">
+                            <input type="text" class="input-text" name="name" maxlength="40" required
+                                   value="<?= $escaper->escapeHtmlAttr($node['label']) ?>">
+                            <input type="text" class="input-text" name="description"
+                                   value="<?= $escaper->escapeHtmlAttr($node['description']) ?>">
+                            <button type="submit" class="action">
+                                <span><?= $escaper->escapeHtml(__('Save Team')) ?></span>
+                            </button>
+                            <?php $delete = $block->getUrl('company/structure/deleteTeam'); ?>
+                            <button type="submit" class="action" formaction="<?= $escaper->escapeUrl($delete) ?>">
+                                <span><?= $escaper->escapeHtml(__('Delete Team')) ?></span>
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </details>
+            <?php endif; ?>
+        </div>
+    <?php endforeach; ?>
+    <?php if ($edit): ?>
+        <h3><?= $escaper->escapeHtml(__('Add Team')) ?></h3>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('company/structure/addTeam')) ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <p><label><?= $escaper->escapeHtml(__('Team Title')) ?>
+                <input type="text" class="input-text" name="name" maxlength="40" required></label></p>
+            <p><label><?= $escaper->escapeHtml(__('Description')) ?>
+                <input type="text" class="input-text" name="description"></label></p>
+            <p><label><?= $escaper->escapeHtml(__('Place under')) ?>
+                <select name="target_id">
+                    <?php foreach ($options as $target => $label): ?>
+                        <option value="<?= (int) $target ?>"><?= $escaper->escapeHtml($label) ?></option>
+                    <?php endforeach; ?>
+                </select></label></p>
+            <button type="submit" class="action primary">
+                <span><?= $escaper->escapeHtml(__('Add Team')) ?></span></button>
+        </form>
+    <?php endif; ?>
+<?php endif; ?>

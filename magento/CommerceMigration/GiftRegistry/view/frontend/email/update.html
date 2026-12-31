@@ -1,0 +1,13 @@
+<!--@subject {{trans "Gifts were bought from %title" title=$title}} @-->
+<!--@vars {"var name":"Owner name","var title":"Title","var bought":"What was bought"} @-->
+<!--
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%name," name=$name}}</p>
+<p>{{trans "Bought from your gift registry \"%title\": %bought" title=$title bought=$bought}}</p>
+{{template config_path="design/email/footer_template"}}

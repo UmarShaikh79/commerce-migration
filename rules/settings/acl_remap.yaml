@@ -1,0 +1,9 @@
+id: settings.acl.remap
+class: automatic
+description: "Give roles the permissions of the replacement modules through a mapping file"
+page: "06"
+status: built
+when: "Permission naming a Commerce or B2B resource"
+action: "Add our permission from the mapping file, allowed only when the Commerce one was; keep the Commerce row"
+check: "Each role allowed a mapped Commerce permission is allowed ours; the Commerce rows stay"
+gap: "none"

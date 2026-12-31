@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryPermissions
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <catalog>
+            <magento_catalogpermissions>
+                <enabled>0</enabled>
+                <grant_catalog_category_view>0</grant_catalog_category_view>
+                <grant_catalog_product_price>0</grant_catalog_product_price>
+                <grant_checkout_items>0</grant_checkout_items>
+                <restricted_landing_page>no-route</restricted_landing_page>
+            </magento_catalogpermissions>
+        </catalog>
+    </default>
+</config>

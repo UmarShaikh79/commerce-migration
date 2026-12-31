@@ -1,0 +1,9 @@
+id: commerce.versions.future
+class: decision
+description: "Future version: exported with its dates"
+page: "01"
+status: built
+when: "A version starts later"
+action: "Export with its dates and list it"
+check: "Exported under removed/ before deletion"
+gap: "none"

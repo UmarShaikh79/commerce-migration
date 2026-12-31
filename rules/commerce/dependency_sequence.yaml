@@ -1,0 +1,9 @@
+id: commerce.dependency.sequence
+class: automatic
+description: "Set auto-increment above the higher of the sequence maximum and the table maximum, then drop that table"
+page: "01"
+status: built
+when: "All keys into one of the six **entity** sequences are repointed"
+action: "Set auto-increment above the higher of the sequence maximum and the table maximum, then drop that table. Never any other sequence_* table"
+check: "Convert refuses to drop a sequence a key still points at"
+gap: "none"

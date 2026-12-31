@@ -1,0 +1,9 @@
+id: custom.key.link_field
+class: ai_assisted
+description: "Uses row_id or updated_in: use the link field"
+page: "04"
+status: partly
+when: "row_id in a query on product, category, page, block or rule tables; entity_id joined to an attribute table as if it were the key"
+action: "Use the link field"
+check: "Proposal passes the forbidden word and added call checks; you review it"
+gap: "A proposal is applied on a branch and you test it. A file with a place left open gets its patch in patches-held"

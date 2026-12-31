@@ -1,0 +1,73 @@
+<?php
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\StoreCredit\Block\Adminhtml\Customer\Tab $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php if ($block->canAdjust()): ?>
+    <fieldset class="admin__fieldset">
+        <p>
+            <label><?= $escaper->escapeHtml(__('Website')) ?>
+                <select name="customerbalance[website_id]" data-form-part="customer_form" class="admin__control-select">
+                    <?php foreach ($block->getWebsiteNames() as $id => $name): ?>
+                        <option value="<?= (int) $id ?>"><?= $escaper->escapeHtml($name) ?></option>
+                    <?php endforeach; ?>
+                </select></label>
+        </p>
+        <p>
+            <label><?= $escaper->escapeHtml(__('Update Balance')) ?>
+                <input type="text" name="customerbalance[amount_delta]" data-form-part="customer_form"
+                       class="admin__control-text"></label>
+        </p>
+        <p>
+            <label><input type="checkbox" name="customerbalance[notify_by_email]" value="1"
+                          data-form-part="customer_form">
+                <?= $escaper->escapeHtml(__('Notify Customer by Email')) ?></label>
+        </p>
+        <p>
+            <label><?= $escaper->escapeHtml(__('Comment')) ?>
+                <input type="text" name="customerbalance[comment]" maxlength="255" data-form-part="customer_form"
+                       class="admin__control-text"></label>
+        </p>
+    </fieldset>
+<?php endif; ?>
+<?php $orphans = $block->getDeleteOrphansUrl(); ?>
+<?php if ($orphans !== ''): ?>
+    <p><a class="action-secondary" href="<?= $escaper->escapeUrl($orphans) ?>">
+        <?= $escaper->escapeHtml(__('Delete Orphan Balances')) ?></a></p>
+<?php endif; ?>
+<?php if ($block->getAccounts() === []): ?>
+    <p><?= $escaper->escapeHtml(__('This customer has no balance yet.')) ?></p>
+<?php endif; ?>
+<?php foreach ($block->getAccounts() as $account): ?>
+    <p><strong><?= $escaper->escapeHtml($account['website']) ?>:</strong>
+        <?= $escaper->escapeHtml($account['balance']) ?></p>
+    <table class="data-grid">
+        <thead>
+            <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Date')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Change')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Balance')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer Notified')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Note')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($account['history'] as $entry): ?>
+                <tr>
+                        <td><?= $escaper->escapeHtml((string) $entry['updated_at']) ?></td>
+                        <td><?= $escaper->escapeHtml($block->actionName((int) $entry['action'])) ?></td>
+                        <td><?= $escaper->escapeHtml((string) $entry['balance_delta']) ?></td>
+                        <td><?= $escaper->escapeHtml((string) $entry['balance_amount']) ?></td>
+                        <td><?= $escaper->escapeHtml($entry['is_customer_notified'] ? __('Yes') : __('No')) ?></td>
+                        <td><?= $escaper->escapeHtml((string) $entry['additional_info']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endforeach; ?>

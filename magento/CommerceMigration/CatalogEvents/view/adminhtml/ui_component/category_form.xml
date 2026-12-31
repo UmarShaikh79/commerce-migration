@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <fieldset name="commerce_catalog_event" sortOrder="6">
+        <settings>
+            <collapsible>true</collapsible>
+            <label translate="true">Sale Event</label>
+        </settings>
+        <container name="commerce_catalog_event_container">
+            <htmlContent name="commerce_catalog_event_link">
+                <block class="CommerceMigration\CatalogEvents\Block\Adminhtml\CategoryLink" name="commerce.events.category"/>
+            </htmlContent>
+        </container>
+    </fieldset>
+</form>

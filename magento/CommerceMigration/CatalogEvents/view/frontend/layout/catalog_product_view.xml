@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="top.container">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.events.banner" after="-"
+                   template="CommerceMigration_CatalogEvents::banner.phtml">
+                <arguments>
+                    <argument name="page" xsi:type="string">product</argument>
+                    <argument name="view_model" xsi:type="object">CommerceMigration\CatalogEvents\ViewModel\Banner</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

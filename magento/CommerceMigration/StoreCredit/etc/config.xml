@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_StoreCredit
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <customer>
+            <magento_customerbalance>
+                <is_enabled>1</is_enabled>
+                <show_history>1</show_history>
+                <refund_automatically>0</refund_automatically>
+                <email_template>customer_magento_customerbalance_email_template</email_template>
+                <email_identity>general</email_identity>
+            </magento_customerbalance>
+        </customer>
+    </default>
+</config>

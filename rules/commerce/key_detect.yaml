@@ -1,0 +1,9 @@
+id: commerce.key.detect
+class: automatic
+description: "Match the rows against both keys, using the product type where it applies"
+page: "01"
+status: built
+when: "A column may hold row_id or entity_id"
+action: "Match the rows against both keys, using the product type where it applies. Translate only if one matches every row. No rows: nothing to translate. Otherwise stop"
+check: "Every value matches exactly one of the two keys, or the run stops"
+gap: "none"

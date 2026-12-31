@@ -1,0 +1,26 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\CompanyPages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $code = (string) $block->getRequest()->getParam('code'); ?>
+<?php $company = $viewModel->getInvitingCompany($code); ?>
+<?php if ($company === ''): ?>
+    <p><?= $escaper->escapeHtml(__('This invitation is not valid for your account, or it has expired.')) ?></p>
+<?php else: ?>
+    <p><?= $escaper->escapeHtml(__('%1 invited you to join the company.', $company)) ?></p>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('company/invitation/accept')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="code" value="<?= $escaper->escapeHtmlAttr($code) ?>">
+        <button type="submit" class="action primary">
+            <span><?= $escaper->escapeHtml(__('Accept Invitation')) ?></span>
+        </button>
+    </form>
+<?php endif; ?>

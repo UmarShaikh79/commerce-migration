@@ -1,0 +1,9 @@
+id: extensions.edition.install
+class: decision
+description: "Use it, at the lowest version that supports 2.4.9"
+page: "05"
+status: not_built
+when: "Vendor has an Open Source edition supporting 2.4.9"
+action: "Use it, at the lowest version that supports 2.4.9"
+check: "The extension installs and compiles"
+gap: "By hand"

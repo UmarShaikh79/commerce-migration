@@ -1,0 +1,9 @@
+id: database.baseline.record
+class: automatic
+description: "Save counts, highest ids and checksums"
+page: "02"
+status: built
+when: "A clean or live copy is made"
+action: "Save counts, highest ids and checksums"
+check: "verify writes baseline.json for the copy"
+gap: none

@@ -1,0 +1,9 @@
+id: payment.history.keep
+class: automatic
+description: "Keep the rows"
+page: "07"
+status: partly
+when: "A test copy is prepared"
+action: "Keep the rows; check the order opens in admin"
+check: "An old order with the method opens in admin"
+gap: "Rows are kept; opening it is not tested"

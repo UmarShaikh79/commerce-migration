@@ -1,0 +1,9 @@
+id: integration.retire
+class: decision
+description: "Only if you ask for it"
+page: "10"
+status: not_built
+when: "No longer needed"
+action: "Only if you ask for it"
+check: "Only what you asked for is removed"
+gap: "Nothing is removed"

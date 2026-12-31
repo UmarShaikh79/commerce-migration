@@ -1,0 +1,9 @@
+id: integration.contract.change
+class: decision
+description: "Agree the change with the other side"
+page: "10"
+status: not_built
+when: "Response cannot be kept the same"
+action: "Agree the change with the other side"
+check: "The other side confirms in writing"
+gap: "By hand"

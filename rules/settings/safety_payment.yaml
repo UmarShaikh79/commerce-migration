@@ -1,0 +1,9 @@
+id: settings.safety.payment
+class: automatic
+description: "Switch payment methods to test mode or off"
+page: "06"
+status: built
+when: "A test copy is prepared"
+action: "Switch payment methods to test mode or off"
+check: "Every payment method outside the offline list in config/safety.yaml is inactive"
+gap: "none"

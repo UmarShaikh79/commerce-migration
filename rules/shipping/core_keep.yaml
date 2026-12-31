@@ -1,0 +1,9 @@
+id: shipping.core.keep
+class: automatic
+description: "Keep configuration and data"
+page: "08"
+status: partly
+when: "A test copy is prepared"
+action: "Keep configuration and data"
+check: "Method is offered with the same price"
+gap: "Kept, not tested"

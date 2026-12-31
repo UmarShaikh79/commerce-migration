@@ -1,0 +1,9 @@
+id: payment.restriction.keep
+class: automatic
+description: "Keep the rows and the behaviour"
+page: "07"
+status: built
+when: "A test copy is prepared"
+action: "Keep the rows and the behaviour"
+check: "A restricted company still cannot use the method"
+gap: none

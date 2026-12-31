@@ -1,0 +1,88 @@
+<?php
+/**
+ * @package CommerceMigration_CustomerAttributes
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $fields = $block->getData('view_model')->getFields($block->getData('entity'), $block->getData('form_code')); ?>
+<?php if (!$fields): ?>
+    <?php return; ?>
+<?php endif; ?>
+<div id="commerce-attributes-<?= $escaper->escapeHtmlAttr($block->getData('form_code')) ?>"
+    <?php if ($block->getData('move_to')): ?>
+        data-mage-init='<?= $escaper->escapeHtmlAttr(json_encode(
+            ['CommerceMigration_CustomerAttributes/js/move' => ['target' => $block->getData('move_to')]]
+        )) ?>'
+    <?php endif; ?>>
+    <?php foreach ($fields as $field): ?>
+        <?php $code = $field->getCode(); ?>
+        <?php $id = 'attribute-' . $code; ?>
+        <?php $rule = $field->isRequired() ? '{required:true}' : '{}'; ?>
+        <?php $many = $field->getInput() === 'multiselect'; ?>
+        <?php $input = $field->getInput(); ?>
+        <?php $upload = $input === 'file' || $input === 'image'; ?>
+        <div class="field<?= $field->isRequired() ? ' required' : '' ?>">
+            <label class="label" for="<?= $escaper->escapeHtmlAttr($id) ?>">
+                <span><?= $escaper->escapeHtml(__($field->getLabel())) ?></span>
+            </label>
+            <div class="control">
+                <?php if (in_array($field->getInput(), ['select', 'multiselect', 'boolean'], true)): ?>
+                    <select id="<?= $escaper->escapeHtmlAttr($id) ?>" <?= $many ? 'multiple' : '' ?>
+                            name="<?= $escaper->escapeHtmlAttr($many ? $code . '[]' : $code) ?>"
+                            data-validate="<?= $escaper->escapeHtmlAttr($rule) ?>">
+                        <?php if (!$many): ?>
+                            <option value=""><?= $escaper->escapeHtml(__('Please select')) ?></option>
+                        <?php endif; ?>
+                        <?php foreach ($field->getOptions() as $value => $label): ?>
+                            <?php $chosen = in_array((string) $value, $field->getValues(), true); ?>
+                            <option value="<?= $escaper->escapeHtmlAttr((string) $value) ?>"
+                                <?= $chosen ? 'selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                <?php elseif ($upload): ?>
+                    <?php $stored = $field->getValues()[0]; ?>
+                    <input id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($code) ?>"
+                           type="file" <?= $input === 'image' ? 'accept="image/*"' : '' ?>
+                           data-validate="<?= $escaper->escapeHtmlAttr($stored === '' ? $rule : '{}') ?>">
+                    <?php if ($stored !== ''): ?>
+                        <?php $where = ['code' => $code, 'entity' => $block->getData('entity'),
+                            'id' => (int) $block->getRequest()->getParam('id')]; ?>
+                        <p>
+                            <?php $link = $block->getUrl('customerattributes/file/view', $where); ?>
+                            <?php // phpcs:ignore Magento2.Functions.DiscouragedFunction ?>
+                            <?php $name = basename($stored); ?>
+                            <a href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($name) ?></a>
+                            <?php if (!$field->isRequired()): ?>
+                                <label><input type="checkbox" value="1"
+                                              name="<?= $escaper->escapeHtmlAttr($code) ?>[delete]">
+                                    <?= $escaper->escapeHtml(__('Delete')) ?></label>
+                            <?php endif; ?>
+                        </p>
+                    <?php endif; ?>
+                <?php elseif ($input === 'multiline'): ?>
+                    <?php $lines = max(1, $field->getLineCount()); ?>
+                    <?php for ($line = 0; $line < $lines; $line++): ?>
+                        <input id="<?= $escaper->escapeHtmlAttr($line ? $id . '-' . $line : $id) ?>" type="text"
+                               name="<?= $escaper->escapeHtmlAttr($code) ?>[]" class="input-text"
+                               value="<?= $escaper->escapeHtmlAttr($field->getValues()[$line] ?? '') ?>"
+                               data-validate="<?= $escaper->escapeHtmlAttr($line ? '{}' : $rule) ?>">
+                    <?php endfor; ?>
+                <?php elseif ($input === 'textarea'): ?>
+                    <textarea id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($code) ?>"
+                              data-validate="<?= $escaper->escapeHtmlAttr($rule) ?>"
+                    ><?= $escaper->escapeHtml($field->getValues()[0]) ?></textarea>
+                <?php else: ?>
+                    <?php $length = $field->getInput() === 'date' ? 10 : null; ?>
+                    <input id="<?= $escaper->escapeHtmlAttr($id) ?>" name="<?= $escaper->escapeHtmlAttr($code) ?>"
+                           type="<?= $field->getInput() === 'date' ? 'date' : 'text' ?>" class="input-text"
+                           value="<?= $escaper->escapeHtmlAttr(substr($field->getValues()[0], 0, $length)) ?>"
+                           data-validate="<?= $escaper->escapeHtmlAttr($rule) ?>">
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>

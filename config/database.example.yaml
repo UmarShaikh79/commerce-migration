@@ -1,0 +1,9 @@
+# Copy to config/database.yaml (ignored by git) and run:  chmod 600 config/database.yaml
+# Point it at a copy of the database, with a user that can only SELECT.
+host: 127.0.0.1
+port: 3306
+database: shop_copy
+user: assess_reader
+# Name of an environment variable that holds the password, so it stays out of files.
+password_env: MIGRATION_DB_PASSWORD
+table_prefix: ''

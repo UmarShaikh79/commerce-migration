@@ -1,0 +1,82 @@
+<?php
+/**
+ * @package CommerceMigration_Reminders
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Reminders\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('reminderadmin/manage/save')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><label><?= $escaper->escapeHtml(__('Name')) ?> <input type="text" name="name" required></label>
+        <label><?= $escaper->escapeHtml(__('Watch')) ?>
+            <select name="kind">
+                <option value="cart"><?= $escaper->escapeHtml(__('Cart left alone')) ?></option>
+                <option value="wishlist"><?= $escaper->escapeHtml(__('Wishlist left alone')) ?></option>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('Days')) ?> <input type="number" name="days" min="1" required></label></p>
+    <p><?= $escaper->escapeHtml(__('Only when (optional):')) ?>
+        <label><?= $escaper->escapeHtml(__('Cart subtotal at least')) ?>
+            <input type="number" name="subtotal" min="0" step="0.01"></label>
+        <label><?= $escaper->escapeHtml(__('Items in cart at least')) ?>
+            <input type="number" name="qty" min="0"></label>
+        <label><?= $escaper->escapeHtml(__('Cart holds SKU')) ?> <input type="text" name="sku"></label>
+        <label><?= $escaper->escapeHtml(__('Cart has a coupon')) ?>
+            <select name="coupon">
+                <option value=""><?= $escaper->escapeHtml(__('Either')) ?></option>
+                <option value="1"><?= $escaper->escapeHtml(__('Yes')) ?></option>
+                <option value="0"><?= $escaper->escapeHtml(__('No')) ?></option>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('Wishlist is shared')) ?>
+            <select name="shared">
+                <option value=""><?= $escaper->escapeHtml(__('Either')) ?></option>
+                <option value="1"><?= $escaper->escapeHtml(__('Yes')) ?></option>
+                <option value="0"><?= $escaper->escapeHtml(__('No')) ?></option>
+            </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Coupon from cart price rule')) ?>
+            <select name="salesrule_id">
+                <option value=""><?= $escaper->escapeHtml(__('No coupon')) ?></option>
+                <?php foreach ($viewModel->getCouponRules() as $ruleId => $ruleName): ?>
+                    <option value="<?= (int) $ruleId ?>"><?= $escaper->escapeHtml($ruleName) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('Send again after days')) ?>
+            <input type="text" name="schedule" placeholder="3,7"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Email subject')) ?> <input type="text" name="label" required></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Email text')) ?><br>
+        <textarea name="description" rows="4" cols="60"></textarea></label></p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Add')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Name'), __('Waits for'), __('Active'), ''] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getRules() as $rule): ?>
+            <?php $waits = $rule['waits'] ?: __('Conditions we cannot run; not sent'); ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $rule['name']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $waits) ?></td>
+                <td><?= $escaper->escapeHtml((int) $rule['is_active'] ? __('Yes') : __('No')) ?></td>
+                <td>
+                    <form action="<?= $escaper->escapeUrl($block->getUrl('reminderadmin/manage/delete')) ?>"
+                          method="post">
+                        <?= $block->getBlockHtml('formkey') ?>
+                        <input type="hidden" name="rule_id" value="<?= (int) $rule['rule_id'] ?>">
+                        <button type="submit" class="action-secondary">
+                            <?= $escaper->escapeHtml(__('Delete')) ?>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,9 @@
+id: database.row_id.rekey
+class: automatic
+description: "Staged table: key moves from row_id to the id"
+page: "02"
+status: built
+when: "A staged entity or its link table"
+action: "Add the id, fill it, compare counts, move the key"
+check: "Convert compares counts and values with the recorded copy"
+gap: "none"

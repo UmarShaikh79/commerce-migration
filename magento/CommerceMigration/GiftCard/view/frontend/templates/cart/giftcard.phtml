@@ -1,0 +1,44 @@
+<?php
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftCard\Block\Cart\GiftCard $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<div class="block discount giftcard"
+     data-mage-init='{"collapsible":{"active": <?= $block->getCards() ? 'true' : 'false' ?>, "openedState": "active"}}'>
+    <div class="title" data-role="title"><strong><?= $escaper->escapeHtml(__('Gift Card')) ?></strong></div>
+    <div class="content" data-role="content">
+        <?php foreach ($block->getCards() as $card): ?>
+            <form action="<?= $escaper->escapeUrl($block->getUrl('giftcard/cart/remove')) ?>" method="post">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="account_id" value="<?= (int) $card->getAccountId() ?>">
+                <span><?= $escaper->escapeHtml('...' . substr($card->getCode(), -4)) ?></span>
+                <button type="submit" class="action remove">
+                    <span><?= $escaper->escapeHtml(__('Remove')) ?></span>
+                </button>
+            </form>
+        <?php endforeach; ?>
+        <form action="<?= $escaper->escapeUrl($block->getUrl('giftcard/cart/add')) ?>" method="post">
+            <?= $block->getBlockHtml('formkey') ?>
+            <div class="field">
+                <label class="label" for="giftcard_code">
+                    <span><?= $escaper->escapeHtml(__('Gift card code')) ?></span>
+                </label>
+                <div class="control">
+                    <input type="text" class="input-text" id="giftcard_code" name="giftcard_code"
+                           autocomplete="off">
+                </div>
+            </div>
+            <?= $block->getChildHtml('recaptcha') ?>
+            <div class="actions-toolbar">
+                <button type="submit" class="action secondary">
+                    <span><?= $escaper->escapeHtml(__('Apply')) ?></span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

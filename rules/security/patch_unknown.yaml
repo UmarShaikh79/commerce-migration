@@ -1,0 +1,9 @@
+id: security.patch.unknown
+class: unsupported
+description: "Purpose or need not established"
+page: "09"
+status: built
+when: "A test copy is prepared"
+action: "Report; someone identifies it"
+check: "Listed in the assessment"
+gap: "none"

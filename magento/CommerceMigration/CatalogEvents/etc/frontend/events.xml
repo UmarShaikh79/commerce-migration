@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_is_salable_after">
+        <observer name="commerce_events_salable" instance="CommerceMigration\CatalogEvents\Observer\Salable"/>
+    </event>
+    <event name="sales_quote_product_add_after">
+        <observer name="commerce_events_mark" instance="CommerceMigration\CatalogEvents\Observer\MarkCartItem"/>
+    </event>
+    <event name="sales_quote_item_qty_set_after">
+        <observer name="commerce_events_check" instance="CommerceMigration\CatalogEvents\Observer\CheckCartItem"/>
+    </event>
+</config>

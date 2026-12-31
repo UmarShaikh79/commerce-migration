@@ -1,0 +1,122 @@
+<?php
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\RewardPoints\Block\Adminhtml\Points $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<?php $websites = $block->getWebsiteNames(); ?>
+<h2><?= $escaper->escapeHtml(__('Change points')) ?></h2>
+<form action="<?= $escaper->escapeUrl($block->getUrl('reward/points/save')) ?>" method="post">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <p>
+        <label><?= $escaper->escapeHtml(__('Customer email')) ?>
+            <input type="email" name="email" class="admin__control-text" required></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Website')) ?>
+            <select name="website_id" class="admin__control-select">
+                <?php foreach ($websites as $id => $name): ?>
+                    <option value="<?= (int) $id ?>"><?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Points to add or remove')) ?>
+            <input type="text" name="points" class="admin__control-text" required></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Comment')) ?>
+            <input type="text" name="comment" class="admin__control-text" maxlength="255"></label>
+    </p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+</form>
+<h2><?= $escaper->escapeHtml(__('Exchange rates')) ?></h2>
+<form action="<?= $escaper->escapeUrl($block->getUrl('reward/points/rate')) ?>" method="post">
+    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+    <p>
+        <label><?= $escaper->escapeHtml(__('Direction')) ?>
+            <select name="direction" class="admin__control-select">
+                <option value="1"><?= $escaper->escapeHtml(__('Points to money')) ?></option>
+                <option value="2"><?= $escaper->escapeHtml(__('Money to points')) ?></option>
+            </select></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Website')) ?>
+            <select name="website_id" class="admin__control-select">
+                <option value="0"><?= $escaper->escapeHtml(__('All')) ?></option>
+                <?php foreach ($websites as $id => $name): ?>
+                    <option value="<?= (int) $id ?>"><?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Customer group id (0 for all)')) ?>
+            <input type="number" name="customer_group_id" class="admin__control-text" value="0" min="0"></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Points')) ?>
+            <input type="number" name="points" class="admin__control-text" min="1" required></label>
+    </p>
+    <p>
+        <label><?= $escaper->escapeHtml(__('Amount')) ?>
+            <input type="text" name="currency_amount" class="admin__control-text" required></label>
+    </p>
+    <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Save rate')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+    <tr>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Direction')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Website')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer group id')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Points')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Amount')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Action')) ?></th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($block->getRates() as $rate): ?>
+        <tr>
+            <?php $isSpend = (int) $rate['direction'] === 1; ?>
+            <td><?= $escaper->escapeHtml($isSpend ? __('Points to money') : __('Money to points')) ?></td>
+            <td><?= $escaper->escapeHtml($websites[(int) $rate['website_id']] ?? __('All')) ?></td>
+            <td><?= (int) $rate['customer_group_id'] ?></td>
+            <td><?= (int) $rate['points'] ?></td>
+            <td><?= $escaper->escapeHtml(number_format((float) $rate['currency_amount'], 2)) ?></td>
+            <td>
+                <form action="<?= $escaper->escapeUrl($block->getUrl('reward/points/deleteRate')) ?>" method="post">
+                    <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
+                    <?php foreach (['website_id', 'customer_group_id', 'direction'] as $key): ?>
+                        <input type="hidden" name="<?= $escaper->escapeHtmlAttr($key) ?>"
+                               value="<?= (int) $rate[$key] ?>">
+                    <?php endforeach; ?>
+                    <button type="submit" class="action-tertiary"><?= $escaper->escapeHtml(__('Delete')) ?></button>
+                </form>
+            </td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<h2><?= $escaper->escapeHtml(__('Balances')) ?></h2>
+<table class="data-grid">
+    <thead>
+    <tr>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Website')) ?></th>
+        <th class="data-grid-th"><?= $escaper->escapeHtml(__('Points')) ?></th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($block->getBalances() as $row): ?>
+        <tr>
+            <td><?= $escaper->escapeHtml($row['email']) ?></td>
+            <td><?= $escaper->escapeHtml($websites[(int) $row['website_id']] ?? '') ?></td>
+            <td><?= (int) $row['points_balance'] ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

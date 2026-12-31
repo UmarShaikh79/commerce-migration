@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_DynamicBlocks
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_banner" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Banner">
+        <column xsi:type="int" name="banner_id" unsigned="true" identity="true" nullable="false"
+                comment="Banner Id"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="true"
+                comment="Name"/>
+        <column xsi:type="int" name="is_enabled" unsigned="false" identity="false" nullable="false"
+                comment="Is Enabled"/>
+        <column xsi:type="varchar" name="types" length="255" nullable="true"
+                comment="Types"/>
+        <column xsi:type="smallint" name="is_ga_enabled" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Is Google Analytics enabled"/>
+        <column xsi:type="text" name="ga_creative" nullable="true"
+                comment="Google Analytics code"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="banner_id"/>
+        </constraint>
+        <index referenceId="MAGENTO_BANNER_NAME" indexType="fulltext">
+            <column name="name"/>
+        </index>
+    </table>
+    <table name="magento_banner_content" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Banner Content">
+        <column xsi:type="int" name="banner_id" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Banner Id"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Store Id"/>
+        <column xsi:type="mediumtext" name="banner_content" nullable="true"
+                comment="Banner Content"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="banner_id"/>
+            <column name="store_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_CONTENT_BANNER_ID_MAGENTO_BANNER_BANNER_ID"
+                    table="magento_banner_content" column="banner_id"
+                    referenceTable="magento_banner" referenceColumn="banner_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_CONTENT_STORE_ID_STORE_STORE_ID"
+                    table="magento_banner_content" column="store_id"
+                    referenceTable="store" referenceColumn="store_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_BANNER_CONTENT_STORE_ID" indexType="btree">
+            <column name="store_id"/>
+        </index>
+    </table>
+    <table name="magento_banner_customersegment" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Banner Customersegment">
+        <column xsi:type="int" name="banner_id" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Banner Id"/>
+        <column xsi:type="int" name="segment_id" unsigned="true" identity="false" nullable="false" default="0"
+                comment="Segment Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="banner_id"/>
+            <column name="segment_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_5649B8A073C66134C719D8BA64821337"
+                    table="magento_banner_customersegment" column="segment_id"
+                    referenceTable="magento_customersegment_segment" referenceColumn="segment_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_CSTRSEGMENT_BANNER_ID_MAGENTO_BANNER_BANNER_ID"
+                    table="magento_banner_customersegment" column="banner_id"
+                    referenceTable="magento_banner" referenceColumn="banner_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_BANNER_CUSTOMERSEGMENT_SEGMENT_ID" indexType="btree">
+            <column name="segment_id"/>
+        </index>
+    </table>
+    <table name="magento_banner_catalogrule" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Banner Catalogrule">
+        <column xsi:type="int" name="banner_id" unsigned="true" identity="false" nullable="false"
+                comment="Banner Id"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Rule Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="banner_id"/>
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_CATALOGRULE_BANNER_ID_MAGENTO_BANNER_BANNER_ID"
+                    table="magento_banner_catalogrule" column="banner_id"
+                    referenceTable="magento_banner" referenceColumn="banner_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_CATRULE_RULE_ID_SEQUENCE_CATRULE_SEQUENCE_VAL"
+                    table="magento_banner_catalogrule" column="rule_id"
+                    referenceTable="catalogrule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_BANNER_CATALOGRULE_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+    </table>
+    <table name="magento_banner_salesrule" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Banner Salesrule">
+        <column xsi:type="int" name="banner_id" unsigned="true" identity="false" nullable="false"
+                comment="Banner Id"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Rule Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="banner_id"/>
+            <column name="rule_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_SALESRULE_BANNER_ID_MAGENTO_BANNER_BANNER_ID"
+                    table="magento_banner_salesrule" column="banner_id"
+                    referenceTable="magento_banner" referenceColumn="banner_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_BANNER_SALESRULE_RULE_ID_SEQUENCE_SALESRULE_SEQUENCE_VAL"
+                    table="magento_banner_salesrule" column="rule_id"
+                    referenceTable="salesrule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_BANNER_SALESRULE_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+    </table>
+</schema>

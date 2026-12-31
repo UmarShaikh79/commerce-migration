@@ -1,0 +1,9 @@
+id: settings.acl.scope
+class: decision
+description: "Add the role limit component; disable users who need more"
+page: "06"
+status: partly
+when: "Role limited to websites or stores"
+action: "Add the role limit component; disable users who need pages it refuses"
+check: "A limited admin sees only their websites"
+gap: "Only sales and customer pages are filtered; every other page and the web API are refused"

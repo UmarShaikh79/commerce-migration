@@ -1,0 +1,40 @@
+<?php
+/**
+ * @package CommerceMigration_ScheduledContent
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\ScheduledContent\Block\Adminhtml\Schedule $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$update = $block->getCurrent();
+?>
+<?php if ($update->id === 0 || $update->isOpen()): ?>
+    <form class="commerce-schedule-form" method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('scheduleadmin/manage/save')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="update_id" value="<?= (int) $update->id ?>">
+        <?php foreach (['type', 'reference'] as $kept): ?>
+            <input type="hidden" name="<?= $escaper->escapeHtmlAttr($kept) ?>"
+                   value="<?= $escaper->escapeHtmlAttr((string) $block->getRequest()->getParam($kept)) ?>">
+        <?php endforeach; ?>
+        <h2><?= $escaper->escapeHtml($update->id === 0 ? __('New update') : __('Update')) ?></h2>
+        <p><?= $escaper->escapeHtml(__('Times are in %1.', $block->getZone())) ?></p>
+        <p><label><?= $escaper->escapeHtml(__('Name')) ?>
+            <input type="text" name="name" class="admin__control-text" required maxlength="255"
+                   value="<?= $escaper->escapeHtmlAttr($update->name) ?>"></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Description')) ?>
+            <input type="text" name="description" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($update->description) ?>"></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Start')) ?>
+            <input type="datetime-local" name="start" class="admin__control-text"
+                   <?= $update->isWaiting() ? 'required' : 'disabled' ?>
+                   value="<?= $escaper->escapeHtmlAttr($block->inputTime($update->startAt)) ?>"></label>
+            <label><?= $escaper->escapeHtml(__('End, empty to keep the changes')) ?>
+                <input type="datetime-local" name="end" class="admin__control-text"
+                       value="<?= $escaper->escapeHtmlAttr($block->inputTime($update->endAt)) ?>"></label></p>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+    </form>
+<?php else: ?>
+    <p><?= $escaper->escapeHtml(trim($update->name . ': ' . $update->status . ' ' . $update->message)) ?></p>
+<?php endif; ?>

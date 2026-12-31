@@ -1,0 +1,9 @@
+id: integration.custom.port
+class: ai_assisted
+description: "Page 4"
+page: "10"
+status: partly
+when: "Own module"
+action: "Page 4"
+check: "First exchange succeeds"
+gap: "Own web API routes are listed; other outside calls are not found"

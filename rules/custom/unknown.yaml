@@ -1,0 +1,9 @@
+id: custom.unknown
+class: unsupported
+description: "Report"
+page: "04"
+status: built
+when: "Anything else naming Commerce code"
+action: "Report; extend the rules with evidence"
+check: "Every Commerce name in own code is listed with a rule or as unknown"
+gap: none

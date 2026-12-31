@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CatalogEvents
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="Magento\CatalogEvent\Block\Widget\Lister" type="CommerceMigration\CatalogEvents\Block\Widget\Lister"/>
+    <!-- CMS content may name the category page block directly. -->
+    <preference for="Magento\CatalogEvent\Block\Event\Lister" type="CommerceMigration\CatalogEvents\Block\Widget\Lister"/>
+</config>

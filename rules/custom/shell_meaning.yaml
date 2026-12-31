@@ -1,0 +1,9 @@
+id: custom.shell.meaning
+class: automatic
+description: "Offer listed words; run nothing until confirmed"
+page: "38"
+status: built
+when: "An answer is not one of the listed words"
+action: "Offer listed words; run nothing until confirmed"
+check: "The model can only pick listed words; a suggested yes is not a yes"
+gap: none

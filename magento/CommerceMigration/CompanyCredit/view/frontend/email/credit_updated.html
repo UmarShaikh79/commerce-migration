@@ -1,0 +1,8 @@
+<!--@subject {{trans "%company_name credit limit updated" company_name=$companyCredit.companyName}} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Dear %name," name=$companyCredit.customerName}}</p>
+<p>{{trans "The credit limit of %company_name is now %limit." company_name=$companyCredit.companyName limit=$companyCredit.availableCredit}}</p>
+<p>{{trans "Exceeding the limit is %state." state=$companyCredit.exceedLimit}}</p>
+<p>{{trans "Outstanding balance: %balance" balance=$companyCredit.outStandingBalance}}</p>
+<p>{{trans "The history of your credit operations is available on the Company Credit page."}}</p>
+{{template config_path="design/email/footer_template"}}

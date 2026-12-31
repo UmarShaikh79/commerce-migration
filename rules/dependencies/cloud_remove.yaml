@@ -1,0 +1,9 @@
+id: dependencies.cloud.remove
+class: decision
+description: "Cloud tooling: left out"
+page: "03"
+status: partly
+when: "A test copy is prepared"
+action: "Leave out"
+check: "composer-proposal lists what was removed"
+gap: "Proposal only"

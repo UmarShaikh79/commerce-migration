@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_CategoryPermissions
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_catalogpermissions" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Catalogpermissions">
+        <column xsi:type="int" name="permission_id" unsigned="true" identity="true" nullable="false"
+                comment="Permission Id"/>
+        <column xsi:type="int" name="category_id" unsigned="true" identity="false" nullable="false"
+                comment="Category Id"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" identity="false" nullable="true"
+                comment="Website Id"/>
+        <column xsi:type="int" name="customer_group_id" unsigned="true" identity="false" nullable="true"
+                comment="Customer Group Id"/>
+        <column xsi:type="smallint" name="grant_catalog_category_view" unsigned="false" identity="false" nullable="false"
+                comment="Grant Catalog Category View"/>
+        <column xsi:type="smallint" name="grant_catalog_product_price" unsigned="false" identity="false" nullable="false"
+                comment="Grant Catalog Product Price"/>
+        <column xsi:type="smallint" name="grant_checkout_items" unsigned="false" identity="false" nullable="false"
+                comment="Grant Checkout Items"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="permission_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MAGENTO_CATPERMISSIONS_CTGR_ID_WS_ID_CSTR_GROUP_ID">
+            <column name="category_id"/>
+            <column name="website_id"/>
+            <column name="customer_group_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_CATALOGPERMISSIONS_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID"
+                    table="magento_catalogpermissions" column="website_id"
+                    referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_CATPERMISSIONS_CSTR_GROUP_ID_CSTR_GROUP_CSTR_GROUP_ID"
+                    table="magento_catalogpermissions" column="customer_group_id"
+                    referenceTable="customer_group" referenceColumn="customer_group_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_CATPERMISSIONS_CTGR_ID_SEQUENCE_CAT_CTGR_SEQUENCE_VAL"
+                    table="magento_catalogpermissions" column="category_id"
+                    referenceTable="catalog_category_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_CATALOGPERMISSIONS_WEBSITE_ID" indexType="btree">
+            <column name="website_id"/>
+        </index>
+        <index referenceId="MAGENTO_CATALOGPERMISSIONS_CUSTOMER_GROUP_ID" indexType="btree">
+            <column name="customer_group_id"/>
+        </index>
+    </table>
+</schema>

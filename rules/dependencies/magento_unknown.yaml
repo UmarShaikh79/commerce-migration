@@ -1,0 +1,9 @@
+id: dependencies.magento.unknown
+class: unsupported
+description: "Magento package on no list"
+page: "03"
+status: built
+when: "A test copy is prepared"
+action: "Stop; the list is extended with evidence, then rerun"
+check: "The package is listed as undecided and is not carried over"
+gap: "none"

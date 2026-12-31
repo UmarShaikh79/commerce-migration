@@ -1,0 +1,9 @@
+id: extensions.commerce.bridge
+class: decision
+description: "A module of our own connects it to our component"
+page: "05"
+status: not_built
+when: "Needs a Commerce feature we rebuild"
+action: "A module of our own connects it to our component; until then the link is off and recorded"
+check: "The bridged feature works, or is listed as off"
+gap: "No bridge modules"

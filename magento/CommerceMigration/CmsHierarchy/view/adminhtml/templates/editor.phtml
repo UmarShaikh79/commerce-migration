@@ -1,0 +1,104 @@
+<?php
+/**
+ * @package CommerceMigration_CmsHierarchy
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+declare(strict_types=1);
+
+/**
+ * @var \CommerceMigration\CmsHierarchy\Block\Adminhtml\Editor $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$scopeKey = $block->getScopeKey();
+$scopes = $block->getScopes();
+$inherited = $block->isInherited();
+$canUseParent = !$block->getScope()->isDefault() && !$inherited;
+$inheritedNote = __('This place shows the hierarchy of its parent. Saving gives it its own.');
+$dragNote = __('Drag a node onto another to put it below, or onto the line above a node to put it before.');
+$actions = [
+    'copy' => [__('Please assign the current hierarchy to one or more destinations.'), __('Copy')],
+    'delete' => [__('Please select one or more hierarchies to delete.'), __('Delete')],
+];
+?>
+<div class="cms-tree" id="cms-tree-editor">
+    <div class="cms-tree-bar">
+        <label for="cms-tree-scope"><?= $escaper->escapeHtml(__('Hierarchy of')) ?></label>
+        <select id="cms-tree-scope" class="admin__control-select"
+                data-url="<?= $escaper->escapeUrl($block->getUrl('*/*/index')) ?>">
+            <?php foreach ($scopes as $key => $name): ?>
+                <option value="<?= $escaper->escapeHtmlAttr($key) ?>"
+                    <?= $key === $scopeKey ? 'selected' : '' ?>><?= $escaper->escapeHtml($name) ?></option>
+            <?php endforeach; ?>
+        </select>
+        <?php if ($inherited): ?>
+            <span class="cms-tree-note"><?= $escaper->escapeHtml($inheritedNote) ?></span>
+        <?php endif; ?>
+    </div>
+
+    <form id="cms-tree-form" method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/save')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="scope" value="<?= $escaper->escapeHtmlAttr($scopeKey) ?>"/>
+        <input type="hidden" name="nodes"/>
+        <input type="hidden" name="removed"/>
+        <input type="hidden" name="use_parent" value="0"/>
+        <div class="cms-tree-columns">
+            <div class="cms-tree-main">
+                <ul class="cms-tree-list" data-tree></ul>
+                <p class="cms-tree-note"><?= $escaper->escapeHtml($dragNote) ?></p>
+                <fieldset>
+                    <legend><?= $escaper->escapeHtml(__('Add a node without a page')) ?></legend>
+                    <input type="text" class="admin__control-text" data-new-label
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Title')) ?>"/>
+                    <input type="text" class="admin__control-text" data-new-identifier
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('URL Key')) ?>"/>
+                    <button type="button" class="action-secondary" data-add-node>
+                        <?= $escaper->escapeHtml(__('Add Node...')) ?>
+                    </button>
+                </fieldset>
+                <fieldset>
+                    <legend><?= $escaper->escapeHtml(__('CMS Pages')) ?></legend>
+                    <input type="text" class="admin__control-text" data-page-filter
+                           placeholder="<?= $escaper->escapeHtmlAttr(__('Search by title or URL key')) ?>"/>
+                    <div class="cms-tree-pages" data-pages></div>
+                    <button type="button" class="action-secondary" data-add-pages>
+                        <?= $escaper->escapeHtml(__('Add selected page(s) to the tree')) ?>
+                    </button>
+                </fieldset>
+            </div>
+            <div class="cms-tree-side" data-properties></div>
+        </div>
+        <div class="cms-tree-actions">
+            <button type="submit" class="action-primary" data-save><?= $escaper->escapeHtml(__('Save')) ?></button>
+            <?php if ($canUseParent): ?>
+                <button type="button" class="action-secondary" data-use-parent>
+                    <?= $escaper->escapeHtml(__('Use the parent node hierarchy.')) ?>
+                </button>
+            <?php endif; ?>
+        </div>
+    </form>
+
+    <div class="cms-tree-columns">
+        <?php foreach ($actions as $action => $texts): ?>
+            <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('*/*/' . $action)) ?>"
+                  data-scope-action="<?= $escaper->escapeHtmlAttr($action) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="scope" value="<?= $escaper->escapeHtmlAttr($scopeKey) ?>"/>
+                <p><?= $escaper->escapeHtml($texts[0]) ?></p>
+                <select name="targets[]" multiple size="6" class="admin__control-multiselect">
+                    <?php foreach ($scopes as $key => $name): ?>
+                        <option value="<?= $escaper->escapeHtmlAttr($key) ?>">
+                            <?= $escaper->escapeHtml($name) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <p><button type="submit" class="action-secondary"><?= $escaper->escapeHtml($texts[1]) ?></button></p>
+            </form>
+        <?php endforeach; ?>
+    </div>
+</div>
+<?php $data = json_encode($block->getEditorData(), JSON_HEX_TAG | JSON_HEX_AMP); ?>
+<script type="text/x-magento-init">
+    {"#cms-tree-editor": {"CommerceMigration_CmsHierarchy/js/tree-editor": <?= /* @noEscape */ $data ?>}}
+</script>

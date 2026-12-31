@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <title>New Company</title>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.company.register" cacheable="false"
+                   template="CommerceMigration_Company::register.phtml">
+                <arguments>
+                    <argument name="countries" xsi:type="object">CommerceMigration\Company\ViewModel\Countries</argument>
+                </arguments>
+                <block class="Magento\Framework\View\Element\Template" name="commerce.company.register.region" as="region"
+                       template="CommerceMigration_Company::region.phtml">
+                    <arguments>
+                        <argument name="countries" xsi:type="object">CommerceMigration\Company\ViewModel\Countries</argument>
+                    </arguments>
+                </block>
+                <container name="form.additional.info" as="form.additional.info">
+                    <block class="Magento\ReCaptchaUi\Block\ReCaptcha" name="recaptcha" after="-"
+                           template="Magento_ReCaptchaFrontendUi::recaptcha.phtml">
+                        <arguments>
+                            <argument name="recaptcha_for" xsi:type="string">company_create</argument>
+                            <argument name="jsLayout" xsi:type="array">
+                                <item name="components" xsi:type="array">
+                                    <item name="recaptcha" xsi:type="array">
+                                        <item name="component" xsi:type="string">Magento_ReCaptchaFrontendUi/js/reCaptcha</item>
+                                    </item>
+                                </item>
+                            </argument>
+                        </arguments>
+                    </block>
+                </container>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

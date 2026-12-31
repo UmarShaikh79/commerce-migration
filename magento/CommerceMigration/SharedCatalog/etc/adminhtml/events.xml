@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="admin_system_config_changed_section_btob">
+        <observer name="commerce_sharedcatalog_config"
+                  instance="CommerceMigration\SharedCatalog\Observer\ApplyConfig"/>
+    </event>
+    <event name="controller_action_catalog_product_save_entity_after">
+        <observer name="commerce_sharedcatalog_productform"
+                  instance="CommerceMigration\SharedCatalog\Observer\SaveProductCatalogs"/>
+    </event>
+</config>

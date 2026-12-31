@@ -1,0 +1,120 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Owner $viewModel */
+$viewModel = $block->getData('view_model');
+$registry = $viewModel->getParam('id') === '' ? null : $viewModel->getRegistry();
+$type = $viewModel->getType($registry);
+if ($type === null) {
+    echo $escaper->escapeHtml(__('The registry was not found.'));
+
+    return;
+}
+$countries = $viewModel->getCountries();
+$values = $registry === null ? [] : $registry->event + $registry->custom;
+$people = $registry === null ? [] : $registry->registrants;
+$address = $registry === null ? [] : $registry->address;
+$max = max(count($people), $viewModel->getConfig()->maxRegistrants());
+$field = static function (string $name, $attribute, string $value) use ($escaper, $countries): string {
+    $label = '<label>' . $escaper->escapeHtml($attribute->label) . ($attribute->required ? ' *' : '') . ' ';
+    if ($attribute->type === 'select' || $attribute->type === 'country') {
+        $options = $attribute->type === 'country' ? $countries : $attribute->options;
+        $value = $value === '' ? $attribute->default : $value;
+        $html = $label . '<select name="' . $escaper->escapeHtmlAttr($name) . '"><option value=""></option>';
+        foreach ($options as $code => $text) {
+            $html .= '<option value="' . $escaper->escapeHtmlAttr((string) $code) . '"'
+                . ((string) $code === $value ? ' selected' : '') . '>' . $escaper->escapeHtml($text) . '</option>';
+        }
+
+        return $html . '</select></label>';
+    }
+
+    $kind = $attribute->type === 'date' ? 'date' : 'text';
+
+    return $label . '<input type="' . $kind . '" name="' . $escaper->escapeHtmlAttr($name) . '" value="'
+        . $escaper->escapeHtmlAttr($value) . '"></label>';
+};
+$inputs = ['firstname' => __('First Name'), 'lastname' => __('Last Name'), 'company' => __('Company'),
+    'street' => __('Street Address'), 'city' => __('City'), 'region' => __('State/Province'),
+    'postcode' => __('Zip/Postal Code'), 'telephone' => __('Phone Number')];
+?>
+<form class="commerce-registry-form" method="post"
+      action="<?= $escaper->escapeUrl($block->getUrl('giftregistry/index/editPost')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="entity_id" value="<?= (int) ($registry->id ?? 0) ?>">
+    <input type="hidden" name="type_id" value="<?= (int) $type->id ?>">
+    <fieldset class="fieldset">
+        <legend class="legend"><?= $escaper->escapeHtml($type->label) ?></legend>
+        <p><label><?= $escaper->escapeHtml(__('Title')) ?> *
+            <input type="text" name="title" required
+                   value="<?= $escaper->escapeHtmlAttr($registry->title ?? '') ?>"></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Message')) ?> *
+            <textarea name="message" required><?= $escaper->escapeHtml($registry->message ?? '') ?></textarea>
+        </label></p>
+        <p><label><?= $escaper->escapeHtml(__('Privacy')) ?>
+            <select name="is_public">
+                <option value="1"><?= $escaper->escapeHtml(__('Anyone can search for it')) ?></option>
+                <option value="0" <?= $registry !== null && !$registry->public ? 'selected' : '' ?>>
+                    <?= $escaper->escapeHtml(__('Only people with the link')) ?></option>
+            </select></label></p>
+        <?php if ($registry !== null): ?>
+            <p><label><input type="checkbox" name="is_active" value="1" <?= $registry->active ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__('Active')) ?></label></p>
+        <?php endif; ?>
+        <?php foreach ($type->attributes as $attribute): ?>
+            <?php if ($attribute->group !== 'registrant'): ?>
+                <?php $name = 'registry[' . $attribute->code . ']'; ?>
+                <p><?= /* @noEscape */ $field($name, $attribute, (string) ($values[$attribute->code] ?? '')) ?></p>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    </fieldset>
+    <fieldset class="fieldset">
+        <legend class="legend"><?= $escaper->escapeHtml(__('Registrant Information')) ?></legend>
+        <?php for ($i = 0; $i < $max; $i++): ?>
+            <?php $person = $people[$i] ?? null; ?>
+            <p><input type="text" name="registrant[<?= (int) $i ?>][firstname]"
+                      placeholder="<?= $escaper->escapeHtmlAttr(__('First Name')) ?>"
+                      value="<?= $escaper->escapeHtmlAttr($person->firstname ?? '') ?>">
+                <input type="text" name="registrant[<?= (int) $i ?>][lastname]"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Last Name')) ?>"
+                       value="<?= $escaper->escapeHtmlAttr($person->lastname ?? '') ?>">
+                <input type="email" name="registrant[<?= (int) $i ?>][email]"
+                       placeholder="<?= $escaper->escapeHtmlAttr(__('Email')) ?>"
+                       value="<?= $escaper->escapeHtmlAttr($person->email ?? '') ?>">
+                <?php foreach ($type->attributes as $attribute): ?>
+                    <?php if ($attribute->group === 'registrant'): ?>
+                        <?= /* @noEscape */ $field(
+                            'registrant[' . $i . '][' . $attribute->code . ']',
+                            $attribute,
+                            (string) ($person->custom[$attribute->code] ?? '')
+                        ) ?>
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </p>
+        <?php endfor; ?>
+    </fieldset>
+    <fieldset class="fieldset">
+        <legend class="legend"><?= $escaper->escapeHtml(__('Shipping Address')) ?></legend>
+        <?php foreach ($inputs as $name => $label): ?>
+            <p><label><?= $escaper->escapeHtml($label) ?>
+                <input type="text" name="address[<?= $escaper->escapeHtmlAttr($name) ?>]"
+                       value="<?= $escaper->escapeHtmlAttr($address[$name] ?? '') ?>"></label></p>
+        <?php endforeach; ?>
+        <p><label><?= $escaper->escapeHtml(__('Country')) ?>
+            <select name="address[country_id]">
+                <option value=""></option>
+                <?php foreach ($countries as $code => $name): ?>
+                    <option value="<?= $escaper->escapeHtmlAttr($code) ?>"
+                        <?= ($address['country_id'] ?? '') === $code ? 'selected' : '' ?>>
+                        <?= $escaper->escapeHtml($name) ?></option>
+                <?php endforeach; ?>
+            </select></label></p>
+    </fieldset>
+    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+</form>

@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template" name="commerce.returns.link" cacheable="false"
+                   template="CommerceMigration_Returns::link.phtml" ifconfig="sales/magento_rma/enabled">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">CommerceMigration\Returns\ViewModel\Pages</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

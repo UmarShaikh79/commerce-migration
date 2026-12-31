@@ -1,0 +1,9 @@
+id: custom.handover.explain
+class: automatic
+description: "Explain in short simple bullets drawn by the tool, with proof from code"
+page: "36"
+status: built
+when: "A draft or a follow-up is shown"
+action: "Explain in short simple bullets drawn by the tool, with proof from code"
+check: "Long text is cut and marked; a question never changes the draft"
+gap: none

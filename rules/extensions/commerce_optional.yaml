@@ -1,0 +1,9 @@
+id: extensions.commerce.optional
+class: decision
+description: "Leave the vendor's Commerce add-on package out"
+page: "05"
+status: not_built
+when: "Optional link to a Commerce feature"
+action: "Leave the vendor's Commerce add-on package out; confirm with compile and tests"
+check: "Compile and tests pass without the add on"
+gap: "By hand"

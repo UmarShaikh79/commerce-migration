@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <magento_reward>
+            <general>
+                <is_enabled>1</is_enabled>
+                <is_enabled_on_front>1</is_enabled_on_front>
+                <publish_history>1</publish_history>
+                <min_points_balance>0</min_points_balance>
+                <max_points_balance>0</max_points_balance>
+                <deduct_automatically>1</deduct_automatically>
+                <expiration_days>0</expiration_days>
+                <expiry_calculation>static</expiry_calculation>
+                <landing_page>reward-points</landing_page>
+            </general>
+            <notification>
+                <email_sender>general</email_sender>
+                <subscribe_by_default>1</subscribe_by_default>
+                <balance_update_template>magento_reward_notification_balance_update_template</balance_update_template>
+                <expiry_warning_template>magento_reward_notification_expiry_warning_template</expiry_warning_template>
+            </notification>
+            <points>
+                <order>0</order>
+                <register>0</register>
+            </points>
+        </magento_reward>
+    </default>
+</config>

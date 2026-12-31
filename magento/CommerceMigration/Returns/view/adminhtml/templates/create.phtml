@@ -1,0 +1,66 @@
+<?php
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\Returns\Block\Adminhtml\Screen $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$order = $block->getOrder();
+$lines = $order === null ? [] : $block->getReturnable($order);
+$fields = $block->getFields();
+?>
+<form method="get" action="<?= $escaper->escapeUrl($block->getUrl('returnsadmin/manage/new')) ?>">
+    <p><label><?= $escaper->escapeHtml(__('Order Number')) ?>
+        <input type="text" name="order_number" class="admin__control-text"
+               value="<?= $escaper->escapeHtmlAttr($order === null ? '' : $order->getIncrementId()) ?>"></label>
+        <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Find')) ?></button></p>
+</form>
+<?php if ($order !== null && !$lines): ?>
+    <p><?= $escaper->escapeHtml(__('Nothing of this order can be returned.')) ?></p>
+<?php endif; ?>
+<?php if ($lines): ?>
+    <form class="commerce-return-new" method="post" enctype="multipart/form-data"
+          action="<?= $escaper->escapeUrl($block->getUrl('returnsadmin/manage/create')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="order_id" value="<?= (int) $order->getEntityId() ?>">
+        <?php foreach ($lines as $itemId => $line): ?>
+            <?php $title = __('%1 (%2), up to %3', $line['item']->getName(), $line['item']->getSku(), $line['qty']); ?>
+            <h3><?= $escaper->escapeHtml($title) ?></h3>
+            <p><label><?= $escaper->escapeHtml(__('Quantity')) ?>
+                <input type="number" min="0" step="any" class="admin__control-text"
+                       name="items[<?= (int) $itemId ?>][qty]"></label></p>
+            <?php foreach ($fields as $code => $field): ?>
+                <?php $name = 'items[' . (int) $itemId . '][' . $code . ']'; ?>
+                <?php $star = $field->required && $code !== 'reason_other' ? ' *' : ''; ?>
+                <p><label><?= $escaper->escapeHtml($field->label) ?><?= $escaper->escapeHtml($star) ?>
+                    <?php if (in_array($field->input, ['select', 'boolean'], true)): ?>
+                        <select name="<?= $escaper->escapeHtmlAttr($name) ?>" class="admin__control-select">
+                            <option value=""></option>
+                            <?php $options = $field->input === 'boolean'
+                                ? [1 => __('Yes'), 0 => __('No')] : $field->options; ?>
+                            <?php foreach ($options as $value => $label): ?>
+                                <option value="<?= $escaper->escapeHtmlAttr((string) $value) ?>">
+                                    <?= $escaper->escapeHtml($label) ?></option>
+                            <?php endforeach; ?>
+                            <?php if ($code === 'reason' && isset($fields['reason_other'])): ?>
+                                <option value="other"><?= $escaper->escapeHtml(__('Other')) ?></option>
+                            <?php endif; ?>
+                        </select>
+                    <?php elseif (in_array($field->input, ['image', 'file'], true)): ?>
+                        <input type="file" name="<?= $escaper->escapeHtmlAttr($code . '_' . (int) $itemId) ?>">
+                    <?php else: ?>
+                        <input type="<?= $field->input === 'date' ? 'date' : 'text' ?>" class="admin__control-text"
+                               name="<?= $escaper->escapeHtmlAttr($name) ?>">
+                    <?php endif; ?>
+                </label></p>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+        <p><label><?= $escaper->escapeHtml(__('Contact Email')) ?>
+            <input type="email" name="contact_email" class="admin__control-text"></label></p>
+        <p><label><?= $escaper->escapeHtml(__('Comment')) ?><br>
+            <textarea name="comment" rows="3" cols="80" class="admin__control-textarea"></textarea></label></p>
+        <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Submit Return')) ?></button>
+    </form>
+<?php endif; ?>

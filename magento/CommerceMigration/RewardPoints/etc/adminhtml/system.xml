@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="magento_reward" translate="label" sortOrder="501" showInDefault="1" showInWebsite="1">
+            <label>Reward Points</label>
+            <tab>customer</tab>
+            <resource>CommerceMigration_RewardPoints::manage</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>General</label>
+                <field id="is_enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
+                    <label>Enable Reward Points</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="is_enabled_on_front" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1">
+                    <label>Show on Storefront</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="publish_history" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1">
+                    <label>Show History to Customers</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="min_points_balance" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1">
+                    <label>Minimum Points to Redeem</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="max_points_balance" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1">
+                    <label>Maximum Points Balance (0 for no limit)</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="deduct_automatically" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1">
+                    <label>Take Back Earned Points on Refund</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="expiration_days" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1">
+                    <label>Points Expire After Days (0 for never)</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="expiry_calculation" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1">
+                    <label>Reward Points Expiry Calculation</label>
+                    <source_model>CommerceMigration\RewardPoints\Model\Source\ExpiryCalculation</source_model>
+                </field>
+                <field id="refund_automatically" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1">
+                    <label>Refund Reward Points Automatically</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="landing_page" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1">
+                    <label>Landing Page</label>
+                    <source_model>Magento\Cms\Model\Config\Source\Page</source_model>
+                </field>
+            </group>
+            <group id="points" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1">
+                <label>Points for Actions</label>
+                <field id="order" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
+                    <label>Award Points for Purchases</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="register" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1">
+                    <label>Points for Registering</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="newsletter" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1">
+                    <label>Newsletter Signup</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="invitation_customer" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1">
+                    <label>Converting Invitation to Customer</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="invitation_customer_limit" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1">
+                    <label>Invitation to Customer Conversions Quantity Limit</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="invitation_order" translate="label" type="text" sortOrder="60" showInDefault="1" showInWebsite="1">
+                    <label>Converting Invitation to Order</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="invitation_order_limit" translate="label" type="text" sortOrder="70" showInDefault="1" showInWebsite="1">
+                    <label>Invitation to Order Conversions Quantity Limit</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="invitation_order_frequency" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1">
+                    <label>Invitation Conversion to Order Reward</label>
+                    <source_model>CommerceMigration\RewardPoints\Model\Source\InvitationOrder</source_model>
+                </field>
+                <field id="review" translate="label" type="text" sortOrder="90" showInDefault="1" showInWebsite="1">
+                    <label>Review Submission</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="review_limit" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1">
+                    <label>Rewarded Reviews Submission Quantity Limit</label>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+            <group id="notification" translate="label" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Emails</label>
+                <field id="email_sender" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="subscribe_by_default" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Subscribe Customers by Default</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="balance_update_template" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Balance Update Email</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="expiry_warning_template" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Expiry Warning Email</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="expiry_day_before" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Warn This Many Days Before Expiry (empty for never)</label>
+                    <validate>validate-digits</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

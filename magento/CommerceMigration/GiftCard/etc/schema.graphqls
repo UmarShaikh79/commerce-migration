@@ -1,0 +1,128 @@
+type Mutation {
+    applyGiftCardToCart(input: ApplyGiftCardToCartInput): ApplyGiftCardToCartOutput @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\Apply")
+    removeGiftCardFromCart(input: RemoveGiftCardFromCartInput): RemoveGiftCardFromCartOutput @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\Remove")
+    redeemGiftCardBalanceAsStoreCredit(input: GiftCardAccountInput!): GiftCardAccount @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\Redeem")
+}
+
+input ApplyGiftCardToCartInput {
+    cart_id: String!
+    gift_card_code: String!
+}
+
+input RemoveGiftCardFromCartInput {
+    cart_id: String!
+    gift_card_code: String!
+}
+
+type ApplyGiftCardToCartOutput {
+    cart: Cart!
+}
+
+type RemoveGiftCardFromCartOutput {
+    cart: Cart!
+}
+
+type GiftCardProduct implements ProductInterface, PhysicalProductInterface, RoutableInterface, CustomizableProductInterface {
+    is_redeemable: Boolean @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    lifetime: Int @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    message_max_length: Int @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    gift_card_options: [CustomizableOptionInterface!]! @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    giftcard_type: GiftCardTypeEnum @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    giftcard_amounts: [GiftCardAmounts!] @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    allow_open_amount: Boolean @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    open_amount_min: Float @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    open_amount_max: Float @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+    allow_message: Boolean @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ProductField")
+}
+
+enum GiftCardTypeEnum {
+    VIRTUAL
+    PHYSICAL
+    COMBINED
+}
+
+type GiftCardAmounts {
+    uid: ID!
+    value_id: Int
+    website_id: Int
+    attribute_id: Int
+    value: Float
+    website_value: Float
+}
+
+type GiftCardCartItem implements CartItemInterface {
+    sender_name: String! @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\CartItemField")
+    sender_email: String @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\CartItemField")
+    recipient_name: String! @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\CartItemField")
+    recipient_email: String @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\CartItemField")
+    message: String @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\CartItemField")
+    amount: Money! @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\CartItemField")
+    customizable_options: [SelectedCustomizableOption]! @resolver(class: "Magento\\QuoteGraphQl\\Model\\Resolver\\CustomizableOptions")
+}
+
+type GiftCardWishlistItem implements WishlistItemInterface {
+    gift_card_options: GiftCardOptions! @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\WishlistOptions")
+}
+
+type GiftCardOptions {
+    sender_name: String
+    sender_email: String
+    recipient_name: String
+    recipient_email: String
+    amount: Money
+    custom_giftcard_amount: Money
+    message: String
+}
+
+type Query {
+    giftCardAccount(input: GiftCardAccountInput!): GiftCardAccount @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\AccountQuery")
+}
+
+input GiftCardAccountInput {
+    gift_card_code: String!
+}
+
+type GiftCardAccount {
+    code: String
+    expiration_date: String
+    balance: Money
+}
+
+type Cart {
+    applied_gift_cards: [AppliedGiftCard] @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\AppliedCards")
+}
+
+type AppliedGiftCard {
+    code: String
+    expiration_date: String
+    current_balance: Money
+    applied_balance: Money
+}
+
+type OrderTotal {
+    total_giftcard: Money
+}
+
+type GiftCardOrderItem implements OrderItemInterface {
+    gift_card: GiftCardItem @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ItemGiftCard")
+}
+
+type GiftCardInvoiceItem implements InvoiceItemInterface {
+    gift_card: GiftCardItem @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ItemGiftCard")
+}
+
+type GiftCardCreditMemoItem implements CreditMemoItemInterface {
+    gift_card: GiftCardItem @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ItemGiftCard")
+}
+
+type GiftCardShipmentItem implements ShipmentItemInterface {
+    gift_card: GiftCardItem @resolver(class: "CommerceMigration\\GiftCard\\Model\\Resolver\\ItemGiftCard")
+}
+
+type GiftCardItem {
+    sender_name: String
+    sender_email: String
+    recipient_name: String
+    recipient_email: String
+    message: String
+}

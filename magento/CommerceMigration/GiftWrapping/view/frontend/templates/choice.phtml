@@ -1,0 +1,77 @@
+<?php
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftWrapping\ViewModel\Options $viewModel */
+$viewModel = $block->getData('view_model');
+$quote = $viewModel->getQuote();
+$config = $viewModel->getConfig();
+$wrappings = $viewModel->getWrappings();
+$lines = $viewModel->getLines();
+$orderWrapping = $wrappings !== [] && $config->allowsOrder();
+if (!$orderWrapping && $lines === [] && !$config->allowsGiftReceipt() && !$config->allowsPrintedCard()) {
+    return;
+}
+?>
+<details class="commerce-gift-options">
+    <summary><?= $escaper->escapeHtml(__('Gift Options')) ?></summary>
+    <form action="<?= $escaper->escapeUrl($block->getUrl('giftwrapping/cart/choose')) ?>" method="post">
+        <?= $block->getBlockHtml('formkey') ?>
+        <?php if ($orderWrapping): ?>
+            <p><label for="commerce-wrapping"><?= $escaper->escapeHtml(__('Gift wrapping for the order')) ?></label>
+                <select name="wrapping_id" id="commerce-wrapping">
+                    <option value="0"><?= $escaper->escapeHtml(__('None')) ?></option>
+                    <?php foreach ($wrappings as $wrapping): ?>
+                        <option value="<?= (int) $wrapping->id ?>"
+                            <?= (int) $quote->getData('gw_id') === $wrapping->id ? 'selected' : '' ?>>
+                            <?php $label = $wrapping->name . ' (' . $viewModel->price($wrapping->price) . ')'; ?>
+                            <?= $escaper->escapeHtml($label) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select></p>
+        <?php endif; ?>
+        <?php foreach ($lines as $line): ?>
+            <p><label for="commerce-wrapping-<?= (int) $line->itemId ?>">
+                <?= $escaper->escapeHtml(__('Gift wrapping for %1', $line->name)) ?></label>
+                <select name="item[<?= (int) $line->itemId ?>]" id="commerce-wrapping-<?= (int) $line->itemId ?>">
+                    <option value="0"><?= $escaper->escapeHtml(__('None')) ?></option>
+                    <?php foreach ($wrappings as $wrapping): ?>
+                        <?php $price = $viewModel->price($line->price ?? $wrapping->price); ?>
+                        <option value="<?= (int) $wrapping->id ?>"
+                            <?= $line->wrappingId === $wrapping->id ? 'selected' : '' ?>>
+                            <?= $escaper->escapeHtml($wrapping->name . ' (' . $price . ')') ?></option>
+                    <?php endforeach; ?>
+                </select></p>
+        <?php endforeach; ?>
+        <?php if ($wrappings !== []): ?>
+            <p class="commerce-gift-pictures">
+                <?php foreach ($wrappings as $wrapping): ?>
+                    <?php if ($wrapping->image !== ''): ?>
+                        <img src="<?= $escaper->escapeUrl($viewModel->image($wrapping)) ?>" width="80"
+                             alt="<?= $escaper->escapeHtmlAttr($wrapping->name) ?>">
+                    <?php endif; ?>
+                <?php endforeach; ?>
+            </p>
+        <?php endif; ?>
+        <?php if ($config->allowsGiftReceipt()): ?>
+            <p><label><input type="checkbox" name="gift_receipt" value="1"
+                <?= $quote->getData('gw_allow_gift_receipt') ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__('Send a gift receipt')) ?></label></p>
+        <?php endif; ?>
+        <?php if ($config->allowsPrintedCard()): ?>
+            <p><label><input type="checkbox" name="printed_card" value="1"
+                <?= $quote->getData('gw_add_card') ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml(__(
+                    'Include a printed card (%1)',
+                    $viewModel->price($config->cardPrice())
+                )) ?></label></p>
+        <?php endif; ?>
+        <button type="submit" class="action secondary">
+            <span><?= $escaper->escapeHtml(__('Save Gift Options')) ?></span></button>
+    </form>
+</details>

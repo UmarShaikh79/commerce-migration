@@ -1,0 +1,9 @@
+id: extensions.table.key
+class: automatic
+description: "Keep and repoint it, as page 2 does"
+page: "05"
+status: built
+when: "Key from an extension table to a converted table"
+action: "Keep and repoint it, as page 2 does"
+check: "Keys are recorded, dropped and created again"
+gap: "none"

@@ -1,0 +1,9 @@
+id: extensions.missing
+class: decision
+description: "Leave out, keep tables, record a go-live blocker"
+page: "05"
+status: built
+when: "The installed version does not accept the target's PHP or Magento versions"
+action: "List it as a decision: find a newer version, or leave it out and keep its tables"
+check: "Listed by assess --target with what it asks for"
+gap: "none"

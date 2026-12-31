@@ -1,0 +1,7 @@
+<!--@subject Your sales representative @-->
+{{template config_path="design/email/header_template"}}
+
+<p>{{trans "%name," name=$name}}</p>
+<p>{{var representative}} ({{var representative_email}}) is now the sales representative of {{var company}}.</p>
+
+{{template config_path="design/email/footer_template"}}

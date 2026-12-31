@@ -1,0 +1,189 @@
+type Mutation {
+    requestReturn(input: RequestReturnInput!): RequestReturnOutput @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Change") @doc(description: "Asks to send items back.")
+    addReturnComment(input: AddReturnCommentInput!): AddReturnCommentOutput @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Change") @doc(description: "Adds a comment to a return.")
+    addReturnTracking(input: AddReturnTrackingInput!): AddReturnTrackingOutput @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Change") @doc(description: "Adds a tracking number.")
+    removeReturnTracking(input: RemoveReturnTrackingInput!): RemoveReturnTrackingOutput @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Change") @doc(description: "Removes a tracking number.")
+}
+
+input RequestReturnInput {
+    order_uid: ID!
+    contact_email: String
+    items: [RequestReturnItemInput!]!
+    comment_text: String
+}
+
+input RequestReturnItemInput {
+    order_item_uid: ID!
+    quantity_to_return: Float!
+    selected_custom_attributes: [SelectedCustomAttributeInput!]
+    entered_custom_attributes: [EnteredCustomAttributeInput!]
+}
+
+input EnteredCustomAttributeInput {
+    attribute_code: String!
+    value: String!
+}
+
+input SelectedCustomAttributeInput {
+    attribute_code: String!
+    value: ID!
+}
+
+type RequestReturnOutput {
+    return: Return
+    returns(pageSize: Int = 20, currentPage: Int = 1): Returns @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Returns") @cache(cacheable: false)
+}
+
+input AddReturnCommentInput {
+    return_uid: ID!
+    comment_text: String!
+}
+
+type AddReturnCommentOutput {
+    return: Return
+}
+
+input AddReturnTrackingInput {
+    return_uid: ID!
+    carrier_uid: ID!
+    tracking_number: String!
+}
+
+type AddReturnTrackingOutput {
+    return: Return
+    return_shipping_tracking: ReturnShippingTracking
+}
+
+input RemoveReturnTrackingInput {
+    return_shipping_tracking_uid: ID!
+}
+
+type RemoveReturnTrackingOutput {
+    return: Return
+}
+
+type Customer {
+    returns(pageSize: Int = 20, currentPage: Int = 1): Returns @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Returns") @cache(cacheable: false)
+    return(uid: ID!): Return @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\ReturnByUid") @cache(cacheable: false)
+}
+
+type CustomerOrder {
+    returns(pageSize: Int = 20, currentPage: Int = 1): Returns @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Returns") @cache(cacheable: false)
+    items_eligible_for_return: [OrderItemInterface] @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Eligible") @cache(cacheable: false)
+}
+
+interface OrderItemInterface {
+    eligible_for_return: Boolean @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\EligibleFlag")
+}
+
+type StoreConfig {
+    returns_enabled: String! @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Enabled")
+}
+
+type Returns {
+    items: [Return]
+    page_info: SearchResultPageInfo
+    total_count: Int
+}
+
+type Return {
+    uid: ID!
+    number: String!
+    order: CustomerOrder
+    created_at: String!
+    customer: ReturnCustomer!
+    status: ReturnStatus
+    shipping: ReturnShipping
+    comments: [ReturnComment]
+    items: [ReturnItem]
+    available_shipping_carriers: [ReturnShippingCarrier]
+}
+
+type ReturnCustomer {
+    email: String!
+    firstname: String
+    lastname: String
+}
+
+type ReturnItem {
+    uid: ID!
+    order_item: OrderItemInterface!
+    custom_attributes: [ReturnCustomAttribute]
+    request_quantity: Float!
+    quantity: Float!
+    status: ReturnItemStatus!
+}
+
+type ReturnCustomAttribute {
+    uid: ID!
+    label: String!
+    value: String!
+}
+
+type ReturnComment {
+    uid: ID!
+    created_at: String!
+    author_name: String!
+    text: String!
+}
+
+type ReturnShipping {
+    address: ReturnShippingAddress
+    tracking(uid: ID): [ReturnShippingTracking] @resolver(class: "CommerceMigration\\Returns\\Model\\Resolver\\Tracking")
+}
+
+type ReturnShippingCarrier {
+    uid: ID!
+    label: String!
+}
+
+type ReturnShippingTracking {
+    uid: ID!
+    carrier: ReturnShippingCarrier!
+    tracking_number: String!
+    status: ReturnShippingTrackingStatus
+}
+
+type ReturnShippingTrackingStatus {
+    text: String!
+    type: ReturnShippingTrackingStatusType!
+}
+
+enum ReturnShippingTrackingStatusType {
+    INFORMATION
+    ERROR
+}
+
+type ReturnShippingAddress {
+    contact_name: String
+    street: [String]!
+    city: String!
+    region: Region!
+    postcode: String!
+    country: Country!
+    telephone: String
+}
+
+enum ReturnStatus {
+    PENDING
+    AUTHORIZED
+    PARTIALLY_AUTHORIZED
+    RECEIVED
+    PARTIALLY_RECEIVED
+    APPROVED
+    PARTIALLY_APPROVED
+    REJECTED
+    PARTIALLY_REJECTED
+    DENIED
+    PROCESSED_AND_CLOSED
+    CLOSED
+}
+
+enum ReturnItemStatus {
+    PENDING
+    AUTHORIZED
+    RECEIVED
+    APPROVED
+    REJECTED
+    DENIED
+}

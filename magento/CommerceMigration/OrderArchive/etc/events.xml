@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_OrderArchive
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_order_process_relation">
+        <observer name="commerce_archive_restore" instance="CommerceMigration\OrderArchive\Observer\RestoreOnChange"/>
+    </event>
+</config>

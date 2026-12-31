@@ -1,0 +1,57 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Visitor $viewModel */
+$viewModel = $block->getData('view_model');
+$registry = $viewModel->getRegistry();
+if ($registry === null) {
+    echo $escaper->escapeHtml(__('The registry was not found.'));
+
+    return;
+}
+?>
+<h2><?= $escaper->escapeHtml($registry->title) ?></h2>
+<p><?= $escaper->escapeHtml($registry->message) ?></p>
+<p><?= $escaper->escapeHtml(implode(', ', array_map(
+    static fn ($p) => $p->firstname . ' ' . $p->lastname,
+    $registry->registrants
+))) ?></p>
+<?php if (!empty($registry->event['event_date'])): ?>
+    <p><?= $escaper->escapeHtml(__('Event Date: %1', $registry->event['event_date'])) ?></p>
+<?php endif; ?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('giftregistry/view/addToCart', [
+    '_query' => ['id' => $registry->key],
+])) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <table class="data table">
+        <thead><tr>
+            <?php foreach ([__('Product'), __('Note'), __('Desired'), __('Still wished'), __('To buy')] as $head): ?>
+                <th><?= $escaper->escapeHtml($head) ?></th>
+            <?php endforeach; ?>
+        </tr></thead>
+        <tbody>
+            <?php foreach ($viewModel->getLines($registry) as $line): ?>
+                <?php $item = $line['item']; ?>
+                <tr>
+                    <td><a href="<?= $escaper->escapeUrl($line['url']) ?>">
+                        <?= $escaper->escapeHtml($line['name']) ?></a></td>
+                    <td><?= $escaper->escapeHtml($item->note) ?></td>
+                    <td><?= $escaper->escapeHtml((string) $item->qty) ?></td>
+                    <td><?= $escaper->escapeHtml((string) $item->remaining()) ?></td>
+                    <td><?php if ($line['salable'] && $item->remaining() > 0): ?>
+                        <input type="number" min="0" step="any" name="qty[<?= (int) $item->id ?>]">
+                    <?php else: ?>
+                        <?= $escaper->escapeHtml($item->remaining() > 0 ? __('Out of stock') : __('Fulfilled')) ?>
+                    <?php endif; ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Add to Cart')) ?></span></button>
+</form>

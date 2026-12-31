@@ -1,0 +1,33 @@
+<?php
+/**
+ * @package CommerceMigration_MultipleWishlist
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\MultipleWishlist\ViewModel\Search $model */
+$model = $block->getData('view_model');
+?>
+<table class="data table">
+    <?php foreach ($model->items() as $item): ?>
+        <?php $product = $item->getProduct(); ?>
+        <tr>
+            <td>
+                <a href="<?= $escaper->escapeUrl($product->getProductUrl()) ?>">
+                    <?= $escaper->escapeHtml($product->getName()) ?>
+                </a>
+            </td>
+            <td><?= (float) $item->getQty() ?></td>
+            <td>
+                <?php if ($product->isSaleable()): ?>
+                    <button type="button" class="action tocart primary"
+                            data-post='<?= /* @noEscape */ $model->addToCart((int) $item->getId()) ?>'>
+                        <?= $escaper->escapeHtml(__('Add to Cart')) ?>
+                    </button>
+                <?php endif ?>
+            </td>
+        </tr>
+    <?php endforeach ?>
+</table>

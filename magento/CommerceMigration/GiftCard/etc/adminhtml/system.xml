@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="giftcard" translate="label" sortOrder="500" showInDefault="1">
+            <label>Gift Cards</label>
+            <tab>sales</tab>
+            <resource>CommerceMigration_GiftCard::config</resource>
+            <group id="general" translate="label" sortOrder="10" showInDefault="1">
+                <label>Gift Card General Settings</label>
+                <field id="is_redeemable" translate="label comment" type="select" sortOrder="10" showInDefault="1">
+                    <label>Redeemable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="lifetime" translate="label comment" type="text" sortOrder="20" showInDefault="1">
+                    <label>Lifetime (days)</label>
+                    <comment>0 for no expiry.</comment>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="allow_message" translate="label" type="select" sortOrder="30" showInDefault="1" showInStore="1">
+                    <label>Allow Gift Message</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="message_max_length" translate="label" type="text" sortOrder="35" showInDefault="1" showInStore="1">
+                    <label>Gift Message Maximum Length</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="order_item_status" translate="label" type="select" sortOrder="40" showInDefault="1" showInStore="1">
+                    <label>Create the Card Account</label>
+                    <source_model>CommerceMigration\GiftCard\Model\Source\IssueMoment</source_model>
+                </field>
+            </group>
+            <group id="email" translate="label" sortOrder="15" showInDefault="1" showInStore="1">
+                <label>Gift Card Email Settings</label>
+                <field id="identity" translate="label" type="select" sortOrder="5" showInDefault="1" showInStore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="10" showInDefault="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="giftcardaccount_email" translate="label" sortOrder="18" showInDefault="1" showInStore="1">
+                <label>Gift Card Account Email Settings</label>
+                <field id="identity" translate="label" type="select" sortOrder="10" showInDefault="1" showInStore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="20" showInDefault="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="giftcardaccount_general" translate="label" sortOrder="20" showInDefault="1">
+                <label>Gift Card Account General Settings</label>
+                <field id="code_length" translate="label comment" type="text" sortOrder="10" showInDefault="1">
+                    <label>Code Length</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="code_format" translate="label comment" type="select" sortOrder="20" showInDefault="1">
+                    <label>Code Format</label>
+                    <source_model>CommerceMigration\GiftCard\Model\Source\CodeFormat</source_model>
+                </field>
+                <field id="code_prefix" translate="label comment" type="text" sortOrder="30" showInDefault="1">
+                    <label>Code Prefix</label>
+                </field>
+                <field id="code_suffix" translate="label comment" type="text" sortOrder="40" showInDefault="1">
+                    <label>Code Suffix</label>
+                </field>
+                <field id="code_split" translate="label comment" type="text" sortOrder="50" showInDefault="1">
+                    <label>Dash Every X Characters</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="pool_size" translate="label comment" type="text" sortOrder="60" showInDefault="1">
+                    <label>New Pool Size</label>
+                    <validate>required-entry validate-digits</validate>
+                </field>
+                <field id="pool_threshold" translate="label comment" type="text" sortOrder="70" showInDefault="1">
+                    <label>Low Code Pool Threshold</label>
+                    <validate>validate-digits</validate>
+                </field>
+                <field id="pool_free" translate="label" type="button" sortOrder="80" showInDefault="1">
+                    <label>Free Codes</label>
+                    <frontend_model>CommerceMigration\GiftCard\Block\Adminhtml\System\CodePool</frontend_model>
+                </field>
+            </group>
+        </section>
+        <section id="sales">
+            <group id="totals_sort">
+                <field id="giftcardaccount" translate="label" type="text" sortOrder="70" showInDefault="1">
+                    <label>Gift Cards</label>
+                    <validate>validate-number</validate>
+                </field>
+            </group>
+        </section>
+        <section id="recaptcha_frontend">
+            <group id="type_for">
+                <field id="giftcard" translate="label" type="select" sortOrder="200" showInDefault="1"
+                       showInWebsite="1" canRestore="1">
+                    <label>Enable for Gift Cards</label>
+                    <source_model>Magento\ReCaptchaAdminUi\Model\OptionSource\Type</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

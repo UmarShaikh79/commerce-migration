@@ -1,0 +1,9 @@
+id: settings.config.pending
+class: automatic
+description: "Keep the rows"
+page: "06"
+status: partly
+when: "Configuration of a component not built yet"
+action: "Keep the rows; unused until the component exists"
+check: "Rows are still present"
+gap: "Rows are left alone but not listed"

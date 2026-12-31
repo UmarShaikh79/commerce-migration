@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <referenceBlock name="product.composite.fieldset">
+        <block class="Magento\Catalog\Block\Product\View" name="commerce.giftcard.options"
+                   template="CommerceMigration_GiftCard::product/options.phtml" before="-">
+                <arguments>
+                    <argument name="form" xsi:type="object">CommerceMigration\GiftCard\ViewModel\ProductForm</argument>
+                </arguments>
+            </block>
+    </referenceBlock>
+</layout>

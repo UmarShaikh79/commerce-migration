@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_AdminLog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_logging_event" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Logging Event">
+        <column xsi:type="int" name="log_id" unsigned="false" identity="true" nullable="false"
+                comment="Log Id"/>
+        <column xsi:type="bigint" name="ip" nullable="false" default="0"
+                comment="Ip address"/>
+        <column xsi:type="bigint" name="x_forwarded_ip" nullable="false" default="0"
+                comment="Real ip address if visitor used proxy"/>
+        <column xsi:type="varchar" name="event_code" length="100" nullable="true"
+                comment="Event Code"/>
+        <column xsi:type="timestamp" name="time" on_update="false" nullable="true"
+                comment="Even date"/>
+        <column xsi:type="varchar" name="action" length="20" nullable="true"
+                comment="Event action"/>
+        <column xsi:type="text" name="info" nullable="true"
+                comment=""/>
+        <column xsi:type="varchar" name="status" length="15" nullable="true"
+                comment="Status"/>
+        <column xsi:type="varchar" name="user" length="40" nullable="true"
+                comment="User name"/>
+        <column xsi:type="int" name="user_id" unsigned="true" identity="false" nullable="true"
+                comment="User Id"/>
+        <column xsi:type="varchar" name="fullaction" length="200" nullable="true"
+                comment="Full action description"/>
+        <column xsi:type="text" name="error_message" nullable="true"
+                comment="Error Message"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_LOGGING_EVENT_USER_ID_ADMIN_USER_USER_ID"
+                    table="magento_logging_event" column="user_id"
+                    referenceTable="admin_user" referenceColumn="user_id" onDelete="SET NULL"/>
+        <index referenceId="MAGENTO_LOGGING_EVENT_USER_ID" indexType="btree">
+            <column name="user_id"/>
+        </index>
+        <index referenceId="MAGENTO_LOGGING_EVENT_USER" indexType="btree">
+            <column name="user"/>
+        </index>
+    </table>
+    <table name="magento_logging_event_changes" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Logging Event Changes">
+        <column xsi:type="int" name="id" unsigned="false" identity="true" nullable="false"
+                comment="Enterprise logging id"/>
+        <column xsi:type="varchar" name="source_name" length="150" nullable="true"
+                comment="Logged Source Name"/>
+        <column xsi:type="int" name="event_id" unsigned="false" identity="false" nullable="true"
+                comment="Logged event id"/>
+        <column xsi:type="int" name="source_id" unsigned="false" identity="false" nullable="true"
+                comment="Logged Source Id"/>
+        <column xsi:type="text" name="original_data" nullable="true"
+                comment="Logged Original Data"/>
+        <column xsi:type="text" name="result_data" nullable="true"
+                comment="Logged Result Data"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_D29B0056693455AC9AC172C00D82F9D9"
+                    table="magento_logging_event_changes" column="event_id"
+                    referenceTable="magento_logging_event" referenceColumn="log_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_LOGGING_EVENT_CHANGES_EVENT_ID" indexType="btree">
+            <column name="event_id"/>
+        </index>
+    </table>
+</schema>

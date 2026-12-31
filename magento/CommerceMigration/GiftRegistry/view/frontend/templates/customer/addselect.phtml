@@ -1,0 +1,22 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Owner $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<form method="get" action="<?= $escaper->escapeUrl($block->getUrl('giftregistry/index/edit')) ?>">
+    <label for="registry-type"><?= $escaper->escapeHtml(__('Gift Registry Type')) ?></label>
+    <select name="type_id" id="registry-type" required>
+        <option value=""><?= $escaper->escapeHtml(__('Please Select')) ?></option>
+        <?php foreach ($viewModel->getListedTypes() as $type): ?>
+            <option value="<?= (int) $type->id ?>"><?= $escaper->escapeHtml($type->label) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Next')) ?></span></button>
+</form>

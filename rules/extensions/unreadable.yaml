@@ -1,0 +1,9 @@
+id: extensions.unreadable
+class: unsupported
+description: "Report"
+page: "05"
+status: partly
+when: "Code cannot be read, for example encoded files"
+action: "Report; the vendor must confirm support"
+check: "The vendor confirms support in writing"
+gap: "ionCube and SourceGuardian files are reported; other encoders are not recognised"

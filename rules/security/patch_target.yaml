@@ -1,0 +1,9 @@
+id: security.patch.target
+class: automatic
+description: "Check each published patch against the new store and apply the missing ones"
+page: "09"
+status: partly
+when: "The new store is installed, and after every composer install"
+action: "bin/migrate security checks the supplied patch files and applies the missing ones"
+check: "Every supplied patch reads applied or not installed"
+gap: "A person downloads the patch files; the tool works offline"

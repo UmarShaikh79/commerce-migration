@@ -1,0 +1,29 @@
+{
+    "name": "umarshaikh/commerce-migration",
+    "description": "Migrates a copy of an Adobe Commerce project to Magento Open Source or Mage-OS.",
+    "type": "project",
+    "license": "OSL-3.0",
+    "require": {
+        "php": "^8.3",
+        "ext-json": "*",
+        "composer/semver": "^3.4",
+        "symfony/console": "^7.0",
+        "symfony/yaml": "^7.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CommerceMigration\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CommerceMigration\\Test\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

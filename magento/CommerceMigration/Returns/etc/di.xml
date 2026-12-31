@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Returns
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="CommerceMigration\Returns\Api\MyReturnsInterface" type="CommerceMigration\Returns\Model\MyReturns"/>
+    <preference for="CommerceMigration\Returns\Api\Data\ReturnInterface" type="CommerceMigration\Returns\Model\Api\ReturnData"/>
+    <preference for="CommerceMigration\Returns\Api\Data\ReturnItemInterface" type="CommerceMigration\Returns\Model\Api\ReturnItemData"/>
+    <preference for="CommerceMigration\Returns\Api\Data\ReturnCommentInterface" type="CommerceMigration\Returns\Model\Api\ReturnCommentData"/>
+    <preference for="CommerceMigration\Returns\Api\Data\ReturnTrackInterface" type="CommerceMigration\Returns\Model\Api\ReturnTrackData"/>
+    <preference for="CommerceMigration\Returns\Api\Data\ReturnSearchResultsInterface" type="CommerceMigration\Returns\Model\Api\ReturnSearchResults"/>
+    <preference for="CommerceMigration\Returns\Api\ReturnManagementInterface" type="CommerceMigration\Returns\Model\ReturnManagement"/>
+    <preference for="CommerceMigration\Returns\Api\ReturnAttributesInterface" type="CommerceMigration\Returns\Model\ReturnAttributes"/>
+</config>

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="checkout.cart.totals">
+            <arguments>
+                <argument name="jsLayout" xsi:type="array">
+                    <item name="components" xsi:type="array">
+                        <item name="block-totals" xsi:type="array">
+                            <item name="children" xsi:type="array">
+                                <item name="giftcardaccount" xsi:type="array">
+                                    <item name="component" xsi:type="string">CommerceMigration_GiftCard/js/view/summary</item>
+                                    <item name="sortOrder" xsi:type="string">95</item>
+                                </item>
+                            </item>
+                        </item>
+                    </item>
+                </argument>
+            </arguments>
+        </referenceBlock>
+        <referenceContainer name="cart.summary">
+            <block class="CommerceMigration\GiftCard\Block\Cart\GiftCard" name="commerce.giftcard.cart"
+                   template="CommerceMigration_GiftCard::cart/giftcard.phtml" after="checkout.cart.totals.container">
+                <block class="Magento\ReCaptchaUi\Block\ReCaptcha" name="commerce.giftcard.cart.captcha" as="recaptcha"
+                       template="Magento_ReCaptchaFrontendUi::recaptcha.phtml" ifconfig="recaptcha_frontend/type_for/giftcard">
+                    <arguments>
+                        <argument name="recaptcha_for" xsi:type="string">giftcard</argument>
+                        <argument name="jsLayout" xsi:type="array">
+                            <item name="components" xsi:type="array">
+                                <item name="recaptcha" xsi:type="array">
+                                    <item name="component" xsi:type="string">Magento_ReCaptchaFrontendUi/js/reCaptcha</item>
+                                </item>
+                            </item>
+                        </argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

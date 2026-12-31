@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_AdminLog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="model_save_after">
+        <observer name="commerce_admin_log_saved" instance="CommerceMigration\AdminLog\Observer\ModelSaved"/>
+    </event>
+    <event name="model_delete_after">
+        <observer name="commerce_admin_log_deleted" instance="CommerceMigration\AdminLog\Observer\ModelSaved"/>
+    </event>
+    <event name="controller_action_postdispatch">
+        <observer name="commerce_admin_log" instance="CommerceMigration\AdminLog\Observer\AdminAction"/>
+    </event>
+</config>

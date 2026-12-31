@@ -1,0 +1,55 @@
+<?php
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftWrapping\Block\Adminhtml\Designs $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$design = $block->getCurrent();
+$names = $block->getNames($design->id);
+$websiteIds = $block->getWebsiteIds($design->id);
+?>
+<form class="commerce-wrapping-form" method="post" enctype="multipart/form-data"
+      action="<?= $escaper->escapeUrl($block->getUrl('wrappingadmin/manage/save')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="wrapping_id" value="<?= (int) $design->id ?>">
+    <p><label><?= $escaper->escapeHtml(__('Gift Wrapping Design')) ?>
+        <input type="text" name="names[0]" class="admin__control-text" required
+               value="<?= $escaper->escapeHtmlAttr($names[0] ?? '') ?>"></label></p>
+    <?php foreach ($block->getStoreViews() as $store): ?>
+        <p><label><?= $escaper->escapeHtml(__('Name in %1', $store->getName())) ?>
+            <input type="text" name="names[<?= (int) $store->getId() ?>]" class="admin__control-text"
+                   value="<?= $escaper->escapeHtmlAttr($names[$store->getId()] ?? '') ?>"></label></p>
+    <?php endforeach; ?>
+    <p><?= $escaper->escapeHtml(__('Websites')) ?>
+        <?php foreach ($block->getWebsites() as $website): ?>
+            <label><input type="checkbox" name="websites[]" value="<?= (int) $website->getId() ?>"
+                <?= in_array((int) $website->getId(), $websiteIds, true) ? 'checked' : '' ?>>
+                <?= $escaper->escapeHtml($website->getName()) ?></label>
+        <?php endforeach; ?></p>
+    <p><label><?= $escaper->escapeHtml(__('Status')) ?>
+        <select name="status" class="admin__control-select">
+            <option value="1"><?= $escaper->escapeHtml(__('Enabled')) ?></option>
+            <option value="0" <?= $design->enabled ? '' : 'selected' ?>>
+                <?= $escaper->escapeHtml(__('Disabled')) ?></option>
+        </select></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Price')) ?>
+        <input type="number" name="price" class="admin__control-text" min="0" step="0.01" required
+               value="<?= $escaper->escapeHtmlAttr(number_format($design->price, 2, '.', '')) ?>"></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Image')) ?> <input type="file" name="image" accept="image/*"></label></p>
+    <?php if ($design->image !== ''): ?>
+        <p><img src="<?= $escaper->escapeUrl($block->getImageUrl($design)) ?>" alt="" height="100"></p>
+    <?php endif; ?>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Save')) ?></button>
+    <a href="<?= $escaper->escapeUrl($block->getUrl('wrappingadmin/manage/index')) ?>">
+        <?= $escaper->escapeHtml(__('Back')) ?></a>
+</form>
+<?php if ($design->id !== 0): ?>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('wrappingadmin/manage/delete')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <input type="hidden" name="wrapping_id" value="<?= (int) $design->id ?>">
+        <p><button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Delete')) ?></button></p>
+    </form>
+<?php endif; ?>

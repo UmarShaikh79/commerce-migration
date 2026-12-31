@@ -1,0 +1,66 @@
+<?php
+/**
+ * @package CommerceMigration_Invitations
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Invitations\ViewModel\Screen $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<form action="<?= $escaper->escapeUrl($block->getUrl('invitationadmin/manage/send')) ?>" method="post">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><label><?= $escaper->escapeHtml(__('Email addresses')) ?><br>
+        <textarea name="emails" rows="3" cols="60" required></textarea></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Message')) ?><br>
+        <textarea name="message" rows="3" cols="60"></textarea></label></p>
+    <p><label><?= $escaper->escapeHtml(__('Store view')) ?>
+            <select name="store_id">
+                <?php foreach ($viewModel->getStores() as $storeId => $storeName): ?>
+                    <option value="<?= (int) $storeId ?>"><?= $escaper->escapeHtml($storeName) ?></option>
+                <?php endforeach; ?>
+            </select></label>
+        <label><?= $escaper->escapeHtml(__('Customer group')) ?>
+            <select name="group_id">
+                <?php foreach ($viewModel->getGroups() as $groupId => $groupName): ?>
+                    <option value="<?= (int) $groupId ?>"><?= $escaper->escapeHtml($groupName) ?></option>
+                <?php endforeach; ?>
+            </select></label></p>
+    <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Invite')) ?></button>
+</form>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('Email'), __('Invited by'), __('Sent'), __('Status'), ''] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getInvitations() as $invitation): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml((string) $invitation['email']) ?></td>
+                <td><?= (int) $invitation['customer_id'] ?></td>
+                <td><?= $escaper->escapeHtml((string) $invitation['invitation_date']) ?></td>
+                <td><?= $escaper->escapeHtml((string) $invitation['status']) ?></td>
+                <td>
+                    <?php if (in_array($invitation['status'], ['new', 'sent'], true)): ?>
+                        <?php $actions = ['resend' => __('Send again'), 'cancel' => __('Cancel')]; ?>
+                        <?php foreach ($actions as $action => $label): ?>
+                            <?php $url = $block->getUrl('invitationadmin/manage/' . $action); ?>
+                            <form action="<?= $escaper->escapeUrl($url) ?>" method="post">
+                                <?= $block->getBlockHtml('formkey') ?>
+                                <input type="hidden" name="id" value="<?= (int) $invitation['invitation_id'] ?>">
+                                <button type="submit" class="action-secondary">
+                                    <?= $escaper->escapeHtml($label) ?>
+                                </button>
+                            </form>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="Magento\Customer\Block\Account\SortLinkInterface" name="commerce.giftcard.link">
+                <arguments>
+                    <argument name="path" xsi:type="string">giftcard/account</argument>
+                    <argument name="label" xsi:type="string" translate="true">Gift Card</argument>
+                    <argument name="sortOrder" xsi:type="number">135</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

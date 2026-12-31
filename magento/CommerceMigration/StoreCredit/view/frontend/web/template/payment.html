@@ -1,0 +1,10 @@
+<!-- ko if: available -->
+<div class="payment-option storecredit">
+    <p data-bind="i18n: 'Store credit:'"></p>
+    <span data-bind="text: available"></span>
+    <button type="button" class="action secondary" data-bind="click: toggle">
+        <!-- ko if: used() --><span data-bind="i18n: 'Do not use store credit'"></span><!-- /ko -->
+        <!-- ko ifnot: used() --><span data-bind="i18n: 'Use store credit'"></span><!-- /ko -->
+    </button>
+</div>
+<!-- /ko -->

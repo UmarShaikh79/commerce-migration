@@ -1,0 +1,54 @@
+<?php
+/**
+ * @package CommerceMigration_RewardPoints
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\RewardPoints\Block\Account\Balance $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<p><strong><?= $escaper->escapeHtml(__('%1 points', $block->getPoints())) ?></strong></p>
+<?php if ($block->getWorth() !== ''): ?>
+    <p><?= $escaper->escapeHtml(__('Worth %1', $block->getWorth())) ?></p>
+<?php endif; ?>
+<?php if ($block->getRateText() !== ''): ?>
+    <p><?= $escaper->escapeHtml(__('Current exchange rate: %1', $block->getRateText())) ?></p>
+<?php endif; ?>
+<?php if ($block->getLandingUrl() !== ''): ?>
+    <p><a href="<?= $escaper->escapeUrl($block->getLandingUrl()) ?>">
+        <?= $escaper->escapeHtml(__('How do reward points work?')) ?></a></p>
+<?php endif; ?>
+<?php $history = $block->getHistory(); ?>
+<?php if ($history): ?>
+    <table class="data table">
+        <thead>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Date')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Reason')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Change')) ?></th>
+            <th><?= $escaper->escapeHtml(__('Balance')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php foreach ($history as $row): ?>
+            <tr>
+                <td><?= $escaper->escapeHtml($block->formatDate($row['created_at'])) ?></td>
+                <td><?= $escaper->escapeHtml((string) $row['message']) ?></td>
+                <td><?= (int) $row['points_delta'] ?></td>
+                <td><?= (int) $row['points_balance'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+        </tbody>
+    </table>
+<?php endif; ?>
+<form method="post" action="<?= $escaper->escapeUrl($block->getUrl('reward/customer/savesettings')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <p><label><input type="checkbox" name="subscribe_updates" value="1"
+        <?= $block->wants('reward_update_notification') ? 'checked' : '' ?>>
+        <?= $escaper->escapeHtml(__('Email me when my points change')) ?></label></p>
+    <p><label><input type="checkbox" name="subscribe_warnings" value="1"
+        <?= $block->wants('reward_warning_notification') ? 'checked' : '' ?>>
+        <?= $escaper->escapeHtml(__('Email me before my points expire')) ?></label></p>
+    <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Save')) ?></span></button>
+</form>

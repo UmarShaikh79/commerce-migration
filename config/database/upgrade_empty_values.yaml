@@ -1,0 +1,4 @@
+# Settings an Open Source upgrade script cannot read when they are NULL. An empty string means the same.
+# Vendor/Magento_Fedex UpdateFedexInternationalPriority calls explode() on them.
+- carriers/fedex/allowed_methods
+- carriers/fedex/free_method

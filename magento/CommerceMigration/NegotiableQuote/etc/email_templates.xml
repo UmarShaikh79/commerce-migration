@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_NegotiableQuote
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="sales_email_quote_updated_buyer_template" label="Quote: updated buyer" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+    <template id="sales_email_quote_declined_buyer_template" label="Quote: declined buyer" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+    <template id="sales_email_quote_new_seller_template" label="Quote: new seller" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+    <template id="sales_email_quote_updated_seller_template" label="Quote: updated seller" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+    <template id="sales_email_quote_expire_two_days_template" label="Quote: expire two days" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+    <template id="sales_email_quote_expire_one_day_template" label="Quote: expire one day" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+    <template id="sales_email_quote_expire_reset_template" label="Quote: expire reset" file="notice.html"
+              type="html" module="CommerceMigration_NegotiableQuote" area="frontend"/>
+</config>

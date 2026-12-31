@@ -1,0 +1,22 @@
+{
+  "require": {
+    "php": "~7.4.0",
+    "magento/product-enterprise-edition": "2.4.0",
+    "magento/extension-b2b": "*",
+    "acme/plain-extension": "^1.0",
+    "acme/needs-company": "^1.0"
+  },
+  "extra": {
+    "patches": {
+      "acme/plain-extension": {
+        "Fix a thing": "patches/a.patch"
+      }
+    }
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://repo.example.test/"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_ScheduledJobs
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_scheduled_operations" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Scheduled Import/Export Table">
+        <column xsi:type="int" name="id" unsigned="true" identity="true" nullable="false"
+                comment="Id"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false"
+                comment="Operation Name"/>
+        <column xsi:type="varchar" name="operation_type" length="50" nullable="false"
+                comment="Operation"/>
+        <column xsi:type="varchar" name="entity_type" length="50" nullable="false"
+                comment="Entity"/>
+        <column xsi:type="varchar" name="behavior" length="15" nullable="true"
+                comment="Behavior"/>
+        <column xsi:type="varchar" name="start_time" length="10" nullable="false"
+                comment="Start Time"/>
+        <column xsi:type="varchar" name="freq" length="1" nullable="false"
+                comment="Frequency"/>
+        <column xsi:type="smallint" name="force_import" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Force Import"/>
+        <column xsi:type="text" name="file_info" nullable="true"
+                comment="File Information"/>
+        <column xsi:type="varchar" name="details" length="255" nullable="true"
+                comment="Operation Details"/>
+        <column xsi:type="text" name="entity_attributes" nullable="true"
+                comment="Entity Attributes"/>
+        <column xsi:type="smallint" name="status" unsigned="false" identity="false" nullable="false"
+                comment="Status"/>
+        <column xsi:type="smallint" name="is_success" unsigned="false" identity="false" nullable="false" default="2"
+                comment="Is Success"/>
+        <column xsi:type="timestamp" name="last_run_date" on_update="false" nullable="true"
+                comment="Last Run Date"/>
+        <column xsi:type="varchar" name="email_receiver" length="150" nullable="false"
+                comment="Email Receiver"/>
+        <column xsi:type="varchar" name="email_sender" length="150" nullable="false"
+                comment="Email Receiver"/>
+        <column xsi:type="varchar" name="email_template" length="250" nullable="false"
+                comment="Email Template"/>
+        <column xsi:type="varchar" name="email_copy" length="255" nullable="true"
+                comment="Email Copy"/>
+        <column xsi:type="varchar" name="email_copy_method" length="10" nullable="false"
+                comment="Email Copy Method"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+    </table>
+</schema>

@@ -1,0 +1,183 @@
+{
+  "packages": [
+    {
+      "name": "magento/product-enterprise-edition",
+      "version": "1.0.0",
+      "type": "metapackage",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {
+        "magento/product-community-edition": "*",
+        "magento/module-reward": "*",
+        "magento/module-banner-staging": "*",
+        "partner/bundled": "*"
+      }
+    },
+    {
+      "name": "magento/product-community-edition",
+      "version": "1.0.0",
+      "type": "metapackage",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {
+        "magento/module-catalog": "*",
+        "magento/module-old-base": "*"
+      }
+    },
+    {
+      "name": "magento/module-catalog",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {},
+      "autoload": {
+        "psr-4": {
+          "Magento\\Catalog\\": ""
+        }
+      }
+    },
+    {
+      "name": "magento/module-old-base",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {},
+      "autoload": {
+        "psr-4": {
+          "Magento\\OldBase\\": ""
+        }
+      }
+    },
+    {
+      "name": "magento/module-reward",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {},
+      "autoload": {
+        "psr-4": {
+          "Magento\\Reward\\": ""
+        }
+      }
+    },
+    {
+      "name": "magento/module-banner-staging",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {},
+      "autoload": {
+        "psr-4": {
+          "Magento\\BannerStaging\\": ""
+        }
+      }
+    },
+    {
+      "name": "magento/extension-b2b",
+      "version": "1.0.0",
+      "type": "metapackage",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {
+        "magento/module-company": "*"
+      }
+    },
+    {
+      "name": "magento/module-company",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {},
+      "autoload": {
+        "psr-4": {
+          "Magento\\Company\\": ""
+        }
+      }
+    },
+    {
+      "name": "magento/module-mystery",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {},
+      "autoload": {
+        "psr-4": {
+          "Magento\\Mystery\\": ""
+        }
+      }
+    },
+    {
+      "name": "magento/quality-patches",
+      "version": "1.0.0",
+      "type": "library",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {}
+    },
+    {
+      "name": "acme/needs-company",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {
+        "magento/module-company": "*"
+      }
+    },
+    {
+      "name": "acme/plain-extension",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {
+        "magento/module-catalog": "*"
+      }
+    },
+    {
+      "name": "acme/local",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "path"
+      },
+      "require": {}
+    },
+    {
+      "name": "vendorlib/library",
+      "version": "1.0.0",
+      "type": "library",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {}
+    },
+    {
+      "name": "partner/bundled",
+      "version": "1.0.0",
+      "type": "magento2-module",
+      "dist": {
+        "type": "zip"
+      },
+      "require": {}
+    }
+  ]
+}

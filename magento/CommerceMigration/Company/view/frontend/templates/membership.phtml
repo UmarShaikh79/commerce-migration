@@ -1,0 +1,27 @@
+<?php
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\Company\ViewModel\CompanyPages $viewModel */
+?>
+<?php $viewModel = $block->getData('view_model'); ?>
+<?php $membership = $viewModel->getMembership(); ?>
+<?php if ($membership): ?>
+    <div class="block">
+        <div class="block-title"><strong><?= $escaper->escapeHtml(__('My Company')) ?></strong></div>
+        <div class="block-content">
+            <p><?= $escaper->escapeHtml($membership['company']) ?></p>
+            <?php if ($membership['job_title'] !== ''): ?>
+                <p><?= $escaper->escapeHtml(__('Job Title: %1', $membership['job_title'])) ?></p>
+            <?php endif; ?>
+            <?php if ($membership['role'] !== ''): ?>
+                <p><?= $escaper->escapeHtml(__('User Role: %1', $membership['role'])) ?></p>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>

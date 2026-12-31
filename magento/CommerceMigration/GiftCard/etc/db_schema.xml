@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_GiftCard
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_giftcardaccount" resource="default" engine="innodb" charset="utf8mb3" collation="utf8mb3_general_ci"
+           comment="Enterprise Giftcardaccount">
+        <column xsi:type="int" name="giftcardaccount_id" unsigned="true" identity="true" nullable="false" comment="Giftcardaccount Id"/>
+        <column xsi:type="varchar" name="code" length="255" nullable="false" comment="Code"/>
+        <column xsi:type="smallint" name="status" unsigned="false" identity="false" nullable="false" comment="Status"/>
+        <column xsi:type="date" name="date_created" nullable="false" comment="Date Created"/>
+        <column xsi:type="date" name="date_expires" nullable="true" comment="Date Expires"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" identity="false" nullable="false" default="0" comment="Website Id"/>
+        <column xsi:type="decimal" name="balance" precision="20" scale="4" unsigned="false" nullable="false" default="0" comment="Balance"/>
+        <column xsi:type="smallint" name="state" unsigned="false" identity="false" nullable="false" default="0" comment="State"/>
+        <column xsi:type="smallint" name="is_redeemable" unsigned="false" identity="false" nullable="false" default="1" comment="Is Redeemable"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="giftcardaccount_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_GIFTCARDACCOUNT_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID"
+                    table="magento_giftcardaccount" column="website_id"
+                    referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_GIFTCARDACCOUNT_WEBSITE_ID" indexType="btree">
+            <column name="website_id"/>
+        </index>
+        <index referenceId="MAGENTO_GIFTCARDACCOUNT_CODE" indexType="btree">
+            <column name="code"/>
+        </index>
+    </table>
+    <table name="magento_giftcardaccount_history" resource="default" engine="innodb" charset="utf8mb3" collation="utf8mb3_general_ci"
+           comment="Enterprise Giftcardaccount History">
+        <column xsi:type="int" name="history_id" unsigned="true" identity="true" nullable="false" comment="History Id"/>
+        <column xsi:type="int" name="giftcardaccount_id" unsigned="true" identity="false" nullable="false" default="0" comment="Giftcardaccount Id"/>
+        <column xsi:type="timestamp" name="updated_at" on_update="false" nullable="true" comment="Updated At"/>
+        <column xsi:type="smallint" name="action" unsigned="true" identity="false" nullable="false" default="0" comment="Action"/>
+        <column xsi:type="decimal" name="balance_amount" precision="20" scale="4" unsigned="false" nullable="false" default="0" comment="Balance Amount"/>
+        <column xsi:type="decimal" name="balance_delta" precision="20" scale="4" unsigned="false" nullable="false" default="0" comment="Balance Delta"/>
+        <column xsi:type="varchar" name="additional_info" length="255" nullable="true" comment="Additional Info"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_245B3CFF19EAF3077D3E0C5416773ECA"
+                    table="magento_giftcardaccount_history" column="giftcardaccount_id"
+                    referenceTable="magento_giftcardaccount" referenceColumn="giftcardaccount_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_GIFTCARDACCOUNT_HISTORY_GIFTCARDACCOUNT_ID" indexType="btree">
+            <column name="giftcardaccount_id"/>
+        </index>
+    </table>
+    <table name="magento_giftcardaccount_pool" resource="default" engine="innodb" charset="utf8mb3" collation="utf8mb3_general_ci"
+           comment="Enterprise Giftcardaccount Pool">
+        <column xsi:type="varchar" name="code" length="255" nullable="false" comment="Code"/>
+        <column xsi:type="smallint" name="status" unsigned="false" identity="false" nullable="false" default="0" comment="Status"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="code"/>
+        </constraint>
+    </table>
+    <table name="magento_giftcard_amount" resource="default" engine="innodb" charset="utf8mb3" collation="utf8mb3_general_ci"
+           comment="Enterprise Giftcard Amount">
+        <column xsi:type="int" name="value_id" unsigned="false" identity="true" nullable="false" comment="Value Id"/>
+        <column xsi:type="smallint" name="website_id" unsigned="true" identity="false" nullable="false" default="0" comment="Website Id"/>
+        <column xsi:type="decimal" name="value" precision="12" scale="4" unsigned="false" nullable="false" default="0" comment="Value"/>
+        <column xsi:type="int" name="entity_id" unsigned="true" identity="false" nullable="false" default="0"/>
+        <column xsi:type="smallint" name="attribute_id" unsigned="true" identity="false" nullable="false" comment="Attribute Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="value_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_GIFTCARD_AMOUNT_ATTRIBUTE_ID_EAV_ATTRIBUTE_ATTRIBUTE_ID"
+                    table="magento_giftcard_amount" column="attribute_id"
+                    referenceTable="eav_attribute" referenceColumn="attribute_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_GIFTCARD_AMOUNT_ENTT_ID_CAT_PRD_ENTT_ENTT_ID"
+                    table="magento_giftcard_amount" column="entity_id"
+                    referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_GIFTCARD_AMOUNT_WEBSITE_ID_STORE_WEBSITE_WEBSITE_ID"
+                    table="magento_giftcard_amount" column="website_id"
+                    referenceTable="store_website" referenceColumn="website_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_GIFTCARD_AMOUNT_ENTITY_ID" indexType="btree">
+            <column name="entity_id"/>
+        </index>
+        <index referenceId="MAGENTO_GIFTCARD_AMOUNT_WEBSITE_ID" indexType="btree">
+            <column name="website_id"/>
+        </index>
+        <index referenceId="MAGENTO_GIFTCARD_AMOUNT_ATTRIBUTE_ID" indexType="btree">
+            <column name="attribute_id"/>
+        </index>
+    </table>
+    <table name="quote" resource="checkout">
+        <column xsi:type="text" name="gift_cards" nullable="true" comment="Gift Cards"/>
+        <column xsi:type="decimal" name="gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Amount"/>
+        <column xsi:type="decimal" name="base_gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Amount"/>
+        <column xsi:type="decimal" name="gift_cards_amount_used" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Amount Used"/>
+        <column xsi:type="decimal" name="base_gift_cards_amount_used" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Amount Used"/>
+    </table>
+    <table name="quote_address" resource="checkout">
+        <column xsi:type="text" name="used_gift_cards" nullable="true" comment="Used Gift Cards"/>
+        <column xsi:type="text" name="gift_cards" nullable="true" comment="Gift Cards"/>
+        <column xsi:type="decimal" name="base_gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Amount"/>
+        <column xsi:type="decimal" name="gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Amount"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="text" name="gift_cards" nullable="true" comment="Gift Cards"/>
+        <column xsi:type="decimal" name="base_gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Amount"/>
+        <column xsi:type="decimal" name="gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Amount"/>
+        <column xsi:type="decimal" name="base_gift_cards_invoiced" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Invoiced"/>
+        <column xsi:type="decimal" name="gift_cards_invoiced" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Invoiced"/>
+        <column xsi:type="decimal" name="base_gift_cards_refunded" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Refunded"/>
+        <column xsi:type="decimal" name="gift_cards_refunded" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Refunded"/>
+    </table>
+    <table name="sales_invoice" resource="sales">
+        <column xsi:type="decimal" name="base_gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Amount"/>
+        <column xsi:type="decimal" name="gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Amount"/>
+    </table>
+    <table name="sales_creditmemo" resource="sales">
+        <column xsi:type="decimal" name="base_gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Base Gift Cards Amount"/>
+        <column xsi:type="decimal" name="gift_cards_amount" precision="20" scale="4" unsigned="false" nullable="true" comment="Gift Cards Amount"/>
+    </table>
+</schema>

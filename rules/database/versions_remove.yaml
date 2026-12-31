@@ -1,0 +1,9 @@
+id: database.versions.remove
+class: decision
+description: "Non-live versions: exported, then removed"
+page: "02"
+status: built
+when: "Non-live versions exist"
+action: "Export, then delete, under the commerce.versions.* decisions"
+check: "Exported, then removed only with --approve-removals"
+gap: "none"

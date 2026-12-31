@@ -1,0 +1,26 @@
+<?php
+/**
+ * @package CommerceMigration_GiftRegistry
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \CommerceMigration\GiftRegistry\ViewModel\Owner $viewModel */
+$viewModel = $block->getData('view_model');
+$registries = $viewModel->getRegistries();
+if ($registries === []) {
+    return;
+}
+?>
+<div class="commerce-registry-add">
+    <select id="commerce-registry-product">
+        <?php foreach ($registries as $registry): ?>
+            <option value="<?= (int) $registry->id ?>"><?= $escaper->escapeHtml($registry->title) ?></option>
+        <?php endforeach; ?>
+    </select>
+    <button type="button" class="action secondary" data-mage-init='{"CommerceMigration_GiftRegistry/js/add-product":
+        {"url": "<?= $escaper->escapeJs($block->getUrl('giftregistry/index/cart')) ?>"}}'>
+        <span><?= $escaper->escapeHtml(__('Add to Gift Registry')) ?></span></button>
+</div>

@@ -1,0 +1,9 @@
+id: database.versions.protect
+class: automatic
+description: "Drop it before deleting versions"
+page: "02"
+status: built
+when: "A foreign key points at entity_id, or another id that is not unique before conversion"
+action: "Drop it before deleting versions; recreate it at step 10"
+check: "Keys into a non unique id are dropped before any delete"
+gap: "none"

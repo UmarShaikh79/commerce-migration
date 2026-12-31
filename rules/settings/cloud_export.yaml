@@ -1,0 +1,9 @@
+id: settings.cloud.export
+class: decision
+description: "Write them into the target configuration"
+page: "06"
+status: built
+when: "Values set by Cloud environment variables"
+action: "Write them into the target configuration; list each"
+check: "assess lists each CONFIG__ variable of the Cloud files by name"
+gap: "none"

@@ -1,0 +1,44 @@
+<?php
+/**
+ * @package CommerceMigration_SharedCatalog
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+use CommerceMigration\SharedCatalog\ViewModel\Screen;
+use Magento\Backend\Block\Template;
+use Magento\Framework\Escaper;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Screen $viewModel */
+$viewModel = $block->getData('view_model');
+?>
+<p>
+    <a class="action-primary" href="<?= $escaper->escapeUrl($block->getUrl('sharedcatalogs/manage/edit')) ?>">
+        <?= $escaper->escapeHtml(__('Add Shared Catalog')) ?>
+    </a>
+</p>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('ID'), __('Name'), __('Type'), __('Products'), __('Companies')] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($viewModel->getCatalogs() as $catalog): ?>
+            <?php $url = $block->getUrl('sharedcatalogs/manage/edit', ['entity_id' => $catalog['entity_id']]); ?>
+            <tr>
+                <td><?= (int) $catalog['entity_id'] ?></td>
+                <td>
+                    <a href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($catalog['name']) ?></a>
+                </td>
+                <td><?= $escaper->escapeHtml((int) $catalog['type'] === 1 ? __('Public') : __('Custom')) ?></td>
+                <td><?= (int) $catalog['products'] ?></td>
+                <td><?= (int) $catalog['companies'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

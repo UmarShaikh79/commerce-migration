@@ -1,0 +1,32 @@
+<?php
+/**
+ * @package CommerceMigration_GiftWrapping
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+
+/** @var \CommerceMigration\GiftWrapping\Block\Adminhtml\Designs $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<p><a class="action-primary" href="<?= $escaper->escapeUrl($block->getUrl('wrappingadmin/manage/edit')) ?>">
+    <?= $escaper->escapeHtml(__('Add Gift Wrapping')) ?></a></p>
+<table class="data-grid">
+    <thead>
+        <tr>
+            <?php foreach ([__('ID'), __('Design'), __('Price'), __('Status')] as $heading): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml($heading) ?></th>
+            <?php endforeach; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach ($block->getDesigns() as $design): ?>
+            <?php $link = $block->getUrl('wrappingadmin/manage/edit', ['wrapping_id' => $design->id]); ?>
+            <tr>
+                <td><?= (int) $design->id ?></td>
+                <td><a href="<?= $escaper->escapeUrl($link) ?>"><?= $escaper->escapeHtml($design->name) ?></a></td>
+                <td><?= $escaper->escapeHtml(number_format($design->price, 2)) ?></td>
+                <td><?= $escaper->escapeHtml($design->enabled ? __('Enabled') : __('Disabled')) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>

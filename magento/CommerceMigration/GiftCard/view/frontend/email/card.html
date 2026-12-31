@@ -1,0 +1,15 @@
+<!--@subject {{trans "You've been sent a gift from %store_name" store_name=$store.frontend_name}} @-->
+<!--@vars {"var name":"Recipient name","var sender_name":"Sender name","var sender_name_with_email":"Sender name and email","var balance":"Amount of one card","var giftcards|raw":"Codes","var gift_message":"Message","var store_name":"Store name"} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "%name," name=$name}}</p>
+<p>{{trans "%sender sent you a gift card worth %balance." sender=$sender_name balance=$balance}}</p>
+{{depend gift_message}}
+<p>{{trans "Message from %sender_name:" sender_name=$sender_name}}</p>
+<p>{{var gift_message|escape|nl2br}}</p>
+{{/depend}}
+{{if is_multiple_codes}}<p>{{trans "Gift Card Codes:"}}</p>{{else}}<p>{{trans "Gift Card Code:"}}</p>{{/if}}
+{{var giftcards|raw}}
+{{depend is_redeemable}}
+<p><a href="{{store url='giftcard/account/index'}}">{{trans "Redeem into store credit or check the balance"}}</a></p>
+{{/depend}}
+{{template config_path="design/email/footer_template"}}

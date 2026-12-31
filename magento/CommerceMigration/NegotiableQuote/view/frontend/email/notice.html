@@ -1,0 +1,6 @@
+<!--@subject {{var subject}}: {{var reference}} @-->
+{{template config_path="design/email/header_template"}}
+<p>{{trans "Hello %name," name=$name}}</p>
+<p>{{var subject}}: {{var reference}}</p>
+{{depend expires}}<p>{{trans "Valid until %expires." expires=$expires}}</p>{{/depend}}
+{{template config_path="design/email/footer_template"}}

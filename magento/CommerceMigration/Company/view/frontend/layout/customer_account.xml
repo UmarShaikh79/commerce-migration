@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_Company
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <block class="CommerceMigration\Company\Block\AccountLink" name="commerce-company-profile">
+                <arguments>
+                    <argument name="path" xsi:type="string">company/profile/index</argument>
+                    <argument name="label" xsi:type="string" translate="true">Company Profile</argument>
+                    <argument name="sortOrder" xsi:type="number">80</argument>
+                    <argument name="rights" xsi:type="string">view_account,view_address,contacts</argument>
+                </arguments>
+            </block>
+            <block class="CommerceMigration\Company\Block\AccountLink" name="commerce-company-users">
+                <arguments>
+                    <argument name="path" xsi:type="string">company/users/index</argument>
+                    <argument name="label" xsi:type="string" translate="true">Company Users</argument>
+                    <argument name="sortOrder" xsi:type="number">79</argument>
+                    <argument name="rights" xsi:type="string">users_view</argument>
+                </arguments>
+            </block>
+            <block class="CommerceMigration\Company\Block\AccountLink" name="commerce-company-roles">
+                <arguments>
+                    <argument name="path" xsi:type="string">company/roles/index</argument>
+                    <argument name="label" xsi:type="string" translate="true">Roles and Permissions</argument>
+                    <argument name="sortOrder" xsi:type="number">78</argument>
+                    <argument name="rights" xsi:type="string">roles_view</argument>
+                </arguments>
+            </block>
+            <block class="CommerceMigration\Company\Block\AccountLink" name="commerce-company-structure">
+                <arguments>
+                    <argument name="path" xsi:type="string">company/structure/index</argument>
+                    <argument name="label" xsi:type="string" translate="true">Company Structure</argument>
+                    <argument name="sortOrder" xsi:type="number">77</argument>
+                    <argument name="rights" xsi:type="string">users_view</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+    </body>
+</page>

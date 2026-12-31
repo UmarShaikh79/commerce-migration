@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @package CommerceMigration_TargetRules
+ * @author Muhammad Umar
+ * @license https://opensource.org/licenses/OSL-3.0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magento_targetrule" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Targetrule">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="true" nullable="false"
+                comment="Rule Id"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="true"
+                comment="Name"/>
+        <column xsi:type="date" name="from_date" nullable="true"
+                comment="From"/>
+        <column xsi:type="date" name="to_date" nullable="true"
+                comment="To"/>
+        <column xsi:type="smallint" name="is_active" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Is Active"/>
+        <column xsi:type="text" name="conditions_serialized" nullable="false"
+                comment="Conditions Serialized"/>
+        <column xsi:type="text" name="actions_serialized" nullable="false"
+                comment="Actions Serialized"/>
+        <column xsi:type="int" name="positions_limit" unsigned="false" identity="false" nullable="false" default="0"
+                comment="Positions Limit"/>
+        <column xsi:type="smallint" name="apply_to" unsigned="true" identity="false" nullable="false"
+                comment="Apply To"/>
+        <column xsi:type="int" name="sort_order" unsigned="false" identity="false" nullable="true"
+                comment="Sort Order"/>
+        <column xsi:type="text" name="action_select" nullable="true"
+                comment="Action Select"/>
+        <column xsi:type="text" name="action_select_bind" nullable="true"
+                comment="Action Select Bind"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+        <index referenceId="MAGENTO_TARGETRULE_IS_ACTIVE" indexType="btree">
+            <column name="is_active"/>
+        </index>
+        <index referenceId="MAGENTO_TARGETRULE_APPLY_TO" indexType="btree">
+            <column name="apply_to"/>
+        </index>
+        <index referenceId="MAGENTO_TARGETRULE_SORT_ORDER" indexType="btree">
+            <column name="sort_order"/>
+        </index>
+        <index referenceId="MAGENTO_TARGETRULE_FROM_DATE_TO_DATE" indexType="btree">
+            <column name="from_date"/>
+            <column name="to_date"/>
+        </index>
+    </table>
+    <table name="magento_targetrule_customersegment" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Targetrule Customersegment">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Rule Id"/>
+        <column xsi:type="int" name="segment_id" unsigned="true" identity="false" nullable="false"
+                comment="Segment Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+            <column name="segment_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_B8814D55D65E69A6594EEA15177ADE79"
+                    table="magento_targetrule_customersegment" column="segment_id"
+                    referenceTable="magento_customersegment_segment" referenceColumn="segment_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="FK_C8689D7B7075ACE9DF3E95CB5CE36E91"
+                    table="magento_targetrule_customersegment" column="rule_id"
+                    referenceTable="magento_targetrule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_TARGETRULE_CUSTOMERSEGMENT_SEGMENT_ID" indexType="btree">
+            <column name="segment_id"/>
+        </index>
+    </table>
+    <table name="magento_targetrule_product" resource="default" engine="innodb" charset="utf8mb3"
+           collation="utf8mb3_general_ci" comment="Enterprise Targetrule Product">
+        <column xsi:type="int" name="rule_id" unsigned="true" identity="false" nullable="false"
+                comment="Rule Id"/>
+        <column xsi:type="int" name="product_id" unsigned="true" identity="false" nullable="false"
+                comment="Product Id"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+            <column name="product_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_TARGETRULE_PRD_PRD_ID_SEQUENCE_PRD_SEQUENCE_VAL"
+                    table="magento_targetrule_product" column="product_id"
+                    referenceTable="catalog_product_entity" referenceColumn="entity_id" onDelete="CASCADE"/>
+        <constraint xsi:type="foreign" referenceId="MAGENTO_TARGETRULE_PRODUCT_RULE_ID_MAGENTO_TARGETRULE_RULE_ID"
+                    table="magento_targetrule_product" column="rule_id"
+                    referenceTable="magento_targetrule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="MAGENTO_TARGETRULE_PRODUCT_PRODUCT_ID" indexType="btree">
+            <column name="product_id"/>
+        </index>
+    </table>
+</schema>
