@@ -25,6 +25,11 @@
 | A draft is written to the project only when a person accepts it | `Command/ApproveCommand` |
 | A test copy run by the tool cannot connect to other machines (macOS) | `Service/Safety/NetworkBlock` |
 
+## Measuring the model step
+
+[Evals](../evals/README.md) run made-up cases through `code --patches` and run the result. Use them after changing
+a rule, the prompt, a check or the model. See also [Your data: where it goes](data-safety.md).
+
 ## Limits
 
 - The checks control where and what the model may change, not whether the logic is right.

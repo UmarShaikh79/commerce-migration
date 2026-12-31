@@ -5,6 +5,8 @@
 - [How it works, in diagrams](diagrams.md)
 - [Architecture](architecture.md)
 - [AI boundaries](boundaries.md)
+- [Your data: where it goes](data-safety.md)
+- [Evals for the model step](../evals/README.md)
 - [Keeping the new store patched](patch-routine.md)
 - [Module guides](modules/README.md)
 - [Components to build](components.yaml)

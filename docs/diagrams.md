@@ -99,6 +99,28 @@ flowchart TB
 
 The model has no tools. It cannot read a file, run a command or reach the database: it only answers the text it is sent.
 
+### What leaves the machine
+
+```mermaid
+flowchart LR
+    subgraph machine["Your machine"]
+        tool["bin/migrate"]
+        model["Ollama on 127.0.0.1<br/>local model"]
+        db[("MySQL: old, copy, new")]
+    end
+
+    net(["Internet"])
+    install["composer install<br/>ollama pull"]
+
+    tool <-->|"code lines, a sentence"| model
+    tool <-->|"store data"| db
+    tool x--x|"sends nothing"| net
+    net -->|"downloads, before the run"| install
+```
+
+This holds when the databases are on your machine. The details and their limits are in
+[Your data: where it goes](data-safety.md).
+
 ## 3. Modules inside the tool
 
 ```mermaid

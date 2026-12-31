@@ -67,7 +67,7 @@ it are left for a person.
 | PHP 8.3 or later, Composer | The tool |
 | MySQL 8.0 and 8.4 | Convert, then upgrade (page 2) |
 | Ollama with `gpt-oss:20b` | About 13 GB to download once; the model then runs offline |
-| Memory and disk | 16 GB ran the model slowly, more slowly with containers running. Disk: about three times the database |
+| Memory and disk | 16 GB ran the model slowly, more slowly with containers running. Disk: about 13 GB for the model, plus four times the database |
 
 ```bash
 composer install

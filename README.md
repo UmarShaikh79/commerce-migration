@@ -3,6 +3,21 @@
 Moves a **copy** of an Adobe Commerce store to Magento Open Source, step by step, and checks each step before the
 next one may start. Your live store is never changed. Early work.
 
+**Works with a local AI model, no cloud AI.** The model (`gpt-oss:20b`, through Ollama) runs on your own computer,
+so your code is not sent to an AI service and no API key is needed. Read
+[Your data: where it goes](docs/data-safety.md) before using it near customer or payment data.
+
+## What you need at least
+
+| Need | Minimum | Note |
+|---|---|---|
+| Memory | 16 GB | Tested on an Apple M1: the model is slow, from seconds to minutes for each answer |
+| Free disk | About 13 GB for the model, plus 4 times the database size | |
+| System | macOS | Linux and Windows are not tested. Cutting test stores off from the network needs macOS |
+| Software | PHP 8.3, Composer, MySQL, OpenSearch or Elasticsearch, Ollama | Details under [Before you start](#before-you-start) |
+
+More memory should help; larger machines have not been measured. Without the model, the other steps still work.
+
 ## The problem
 
 Leaving Adobe Commerce is not a change of licence. The database keys its content differently, the Commerce
@@ -290,6 +305,14 @@ decisions, reads typed sentences and, with `--patches`, proposes code changes. W
 ollama pull gpt-oss:20b
 ```
 
+To switch off Ollama's own cloud features, start it like this:
+
+```bash
+OLLAMA_NO_CLOUD=1 ollama serve
+```
+
+Why this model, and what it is given: [Your data: where it goes](docs/data-safety.md).
+
 ### Opening a test copy
 
 ```bash
@@ -571,6 +594,8 @@ keep them private.
 - [Architecture](docs/architecture.md)
 - [Module guides](docs/modules/README.md): one per replacement module, and where business logic goes
 - [AI boundaries](docs/boundaries.md)
+- [Your data: where it goes](docs/data-safety.md)
+- [Evals](evals/README.md): check the model step after changing a rule, the prompt or a check
 - [Existing tools review](docs/existing-tools-review.md)
 
 ## Licence
