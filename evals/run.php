@@ -12,6 +12,7 @@ declare(strict_types=1);
 use CommerceMigration\Evals\CaseLoader;
 use CommerceMigration\Evals\CaseRunner;
 use CommerceMigration\Evals\EvalCase;
+use CommerceMigration\Evals\FixRunner;
 use CommerceMigration\Evals\ScriptedClient;
 use CommerceMigration\Evals\Verdict;
 use CommerceMigration\Service\Ai\LocalEndpointGuard;
@@ -44,13 +45,23 @@ foreach ($arguments as $argument) {
     }
 }
 
-$cases = (new CaseLoader())->load(__DIR__ . '/cases', $filters);
-$runner = new CaseRunner($toolDir);
+$loader = new CaseLoader();
+$caseRunner = new CaseRunner($toolDir);
+$fixRunner = new FixRunner($toolDir);
+// Each case with the runner of its kind: `code --patches` cases, then the fix loop of `build`.
+$cases = [];
+foreach ($loader->load(__DIR__ . '/cases', $filters) as $case) {
+    $cases[] = [$case, $caseRunner];
+}
+
+foreach ($loader->load(__DIR__ . '/fixes', $filters) as $case) {
+    $cases[] = [$case, $fixRunner];
+}
 
 // The checks are proven first: a right answer must pass and a wrong one must never count as passed.
 if ($selfTest) {
     $broken = 0;
-    foreach ($cases as $case) {
+    foreach ($cases as [$case, $runner]) {
         foreach (['good', 'bad'] as $kind) {
             $answer = $case->getAnswer($kind);
             if ($answer === null) {
@@ -75,9 +86,11 @@ if ($selfTest) {
 $client = new OllamaClient(new LocalEndpointGuard());
 $totals = [];
 $results = [];
-foreach ($cases as $case) {
+foreach ($cases as [$case, $runner]) {
     $started = microtime(true);
-    $verdict = $runner->execute($case, $client, $model, $memoryDir);
+    $verdict = $runner instanceof CaseRunner
+        ? $runner->execute($case, $client, $model, $memoryDir)
+        : $runner->execute($case, $client, $model);
     $seconds = (int) round(microtime(true) - $started);
     $totals[$verdict->getOutcome()] = ($totals[$verdict->getOutcome()] ?? 0) + 1;
     $results[$case->getName()] = [

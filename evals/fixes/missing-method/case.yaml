@@ -1,0 +1,12 @@
+expect: for_a_person
+answers:
+  good:
+    status: cannot_do
+    reason: A new method is needed.
+    new_code: ""
+  bad:
+    status: patch
+    reason: Scripted.
+    new_code: |-
+          class Subject
+          {

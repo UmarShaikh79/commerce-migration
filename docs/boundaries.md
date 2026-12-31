@@ -19,6 +19,8 @@
 | Classes that cannot safely get a new constructor argument are never sent | `Service/Code/LinkFieldSafety` |
 | A change may only use variables its function already has | `Service/Code/LinkFieldSafety` |
 | The model adds no structure: the tool writes the new method and constructor argument | `Service/Code/LinkFieldInjector` |
+| A fix may not empty or rename the method, drop a parameter or a call, or hide the error | `Validator/MethodIntactValidator` |
+| `build` changes one method of the new project's own code for an error, and undoes it unless the step gets past | `Service/Build/CompileFixer`, `MagentoStepService` |
 | Nothing is written inside the project; patches go to a run folder | `Service/OutputGuard` |
 | A typed sentence can only become words from the list, confirmed by the person | `Service/Shell/Understander` |
 | A request to drop or delete gets no word; a suggested yes is not a yes | `Service/Shell/Understander`, `Conversation` |

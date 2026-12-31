@@ -1,0 +1,15 @@
+id: code.compile.fix
+description: Make the store's own code load on Magento Open Source 2.4.9 and PHP 8.3 or later.
+handler: ai_assisted
+instruction: |
+  A step of the upgrade stopped on the ERROR below. Change the marked method only as far as needed to remove it.
+  Keep the method's name, visibility and parameters, and keep every call it makes. Keep the behaviour and the style.
+  Never make the error go away by deleting or commenting out code, emptying the method, using exit or @, or adding
+  a catch. Start no new feature.
+  If a method must declare a return type, every path must return a value of that type; a console command's
+  execute returns 0 for success and 1 for failure.
+  If the error cannot be removed this way by changing only these lines, answer cannot_do.
+allowed_paths:
+  - app/code/**/*.php
+max_changed_lines: 120
+forbidden_residue: []

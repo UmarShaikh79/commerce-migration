@@ -1,0 +1,9 @@
+id: custom.build.compile
+class: ai_assisted
+description: "Fix, one method at a time, what stops the new project from switching on modules or compiling"
+page: "40"
+status: built
+when: "A bin/magento step of build stops on an error in the store's own code"
+action: "The local model changes that method; the change stays only if the step gets past the error"
+check: "The step passes or stops elsewhere, the method keeps its parameters and calls, and the change is a commit"
+gap: none

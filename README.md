@@ -445,6 +445,22 @@ bin/migrate approve company.status.7 --status=/path/to/status.yaml --project=/pa
 
 To change a draft, add `--can-login=no`, `--can-order=no` or `--label="Name"`. To refuse it, add `--reject="why"`.
 
+To copy the store's own code and themes into a plain Open Source project and fix what stops it (early version,
+[page 40](docs/areas/40-build-the-new-project.md)):
+
+```bash
+bin/migrate build /path/to/old-store /path/to/new-store
+```
+
+It copies `app/code`, adds the replacement modules the code asks for, uses our class names where a module has the
+same class, and compiles. While compile fails, the local model changes one method at a time; a change is kept only
+if the step gets past the error. Then it copies `app/design` and `app/i18n` and deploys static content. Each step is
+a commit in the new project, so read them. `--no-model` changes nothing to fix errors.
+
+Install your Composer packages in the new project first. It does not override third-party code, run the database
+upgrade or open pages yet. Building runs the old store's code.
+**The model's fixes have only been tried with scripted answers**, not yet with the model on a real project.
+
 ### Step 6. Check the features
 
 ```bash

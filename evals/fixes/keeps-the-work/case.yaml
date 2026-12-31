@@ -1,0 +1,22 @@
+expect: proposed
+answers:
+  good:
+    status: patch
+    reason: Scripted.
+    new_code: |-
+          public function save(array $rows): bool
+          {
+              foreach (array_filter($rows) as $row) {
+                  $this->saved[] = trim($row);
+              }
+      
+              return true;
+          }
+  bad:
+    status: patch
+    reason: Scripted.
+    new_code: |-
+          public function save(array $rows): bool
+          {
+              return true;
+          }

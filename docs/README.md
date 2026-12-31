@@ -55,3 +55,4 @@ The rules in `rules/` follow these pages.
 - [37. Guided run](areas/37-guided-run.md)
 - [38. The conversation window](areas/38-conversation-shell.md)
 - [39. Failure memory](areas/39-failure-memory.md)
+- [40. Build the new project](areas/40-build-the-new-project.md) (approved)

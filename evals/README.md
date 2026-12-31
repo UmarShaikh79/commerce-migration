@@ -42,3 +42,10 @@ Made-up cases are cleaner than real code. A high score does not mean that much o
 
 This repository is public: write every case from scratch. Code copied from a real project, even to show a bug,
 must never be added.
+
+## Fix cases
+
+`evals/fixes/` holds errors for the fix loop of `build`: a made-up class and a step that fails until the class is
+right **and still does its work**. `missing-method` cannot be fixed that way and must be left. The same command runs
+them; name starts filter them too.
+

@@ -1,0 +1,22 @@
+expect: proposed
+answers:
+  good:
+    status: patch
+    reason: Scripted.
+    new_code: |-
+          protected function execute(array $input): int
+          {
+              foreach ($input as $item) {
+                  $this->done[] = strtoupper($item);
+              }
+      
+              return 0;
+          }
+  bad:
+    status: patch
+    reason: Scripted.
+    new_code: |-
+          protected function execute(array $input): int
+          {
+              return 0;
+          }
